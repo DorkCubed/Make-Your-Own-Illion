@@ -8,8 +8,9 @@
 
   const app = document.getElementById('app');
   const params = new URLSearchParams(location.search);
-  const state = { day: null, started: false, qIndex: 0, timer: null, deadline: 0, pausedAt: 0, busy: false };
+  const state = { day: null, started: false, qIndex: 0, timer: null, deadline: 0, pausedAt: 0, busy: false, lastSecond: null };
   const local = document.body.dataset.mode === 'static' ? window.IllionLocal : null;
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------------------------------------------------------------- text
 
@@ -26,6 +27,94 @@
   // tn('attempts_left', 2) picks attempts_left_one or attempts_left_other.
   const tn = (key, n, vars) => t(`${key}_${n === 1 ? 'one' : 'other'}`, { n, ...vars });
   const errText = (data) => (data && data.code && S[`err_${data.code}`] ? t(`err_${data.code}`) : (data && data.error) || t('err_generic'));
+
+  // --------------------------------------------------------------- sound
+  // Little synthesized beeps (Web Audio) - no audio files to download or
+  // license. Everything goes through play(), which does nothing when muted.
+
+  const sound = (() => {
+    let ctx = null;
+    let muted = false;
+    try { muted = localStorage.getItem('illion:muted') === '1'; } catch { /* storage blocked */ }
+
+    function audio() {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    }
+
+    // tone plays one note: frequency (Hz), when (s from now), length (s).
+    function tone(freq, when, length, { type = 'sine', gain = 0.1, slide = 1 } = {}) {
+      const c = audio();
+      if (!c) return;
+      const t0 = c.currentTime + when;
+      const osc = c.createOscillator();
+      const amp = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      if (slide !== 1) osc.frequency.exponentialRampToValueAtTime(freq * slide, t0 + length);
+      amp.gain.setValueAtTime(0.0001, t0);
+      amp.gain.exponentialRampToValueAtTime(gain, t0 + 0.012);
+      amp.gain.exponentialRampToValueAtTime(0.0001, t0 + length);
+      osc.connect(amp).connect(c.destination);
+      osc.start(t0);
+      osc.stop(t0 + length + 0.03);
+    }
+    const play = (fn) => { if (!muted) { try { fn(); } catch { /* audio unavailable */ } } };
+    const notes = (freqs, gap, length, opts) => freqs.forEach((f, i) => tone(f, i * gap, length, opts));
+
+    return {
+      get muted() { return muted; },
+      setMuted(m) {
+        muted = m;
+        try { localStorage.setItem('illion:muted', m ? '1' : '0'); } catch { /* storage blocked */ }
+      },
+      // Browsers only allow sound after a click; call this from one.
+      unlock() { if (!muted) audio(); },
+      start: () => play(() => notes([523, 659, 784], 0.08, 0.16, { type: 'triangle', gain: 0.09 })),
+      question: () => play(() => tone(880, 0, 0.07, { gain: 0.05 })),
+      tick: (urgent) => play(() => tone(urgent ? 1320 : 990, 0, 0.045, { type: 'square', gain: urgent ? 0.045 : 0.03 })),
+      wrong: () => play(() => { tone(200, 0, 0.22, { type: 'sawtooth', gain: 0.05, slide: 0.75 }); tone(150, 0.02, 0.2, { type: 'square', gain: 0.03, slide: 0.8 }); }),
+      ambiguous: () => play(() => notes([587, 784], 0.1, 0.12, { type: 'triangle', gain: 0.07 })),
+      duplicate: () => play(() => notes([523, 523], 0.09, 0.06, { gain: 0.05 })),
+      timeout: () => play(() => notes([523, 392, 262], 0.12, 0.22, { type: 'triangle', gain: 0.08 })),
+      skip: () => play(() => tone(330, 0, 0.18, { type: 'triangle', gain: 0.06, slide: 0.7 })),
+      count: (step, when = 0) => play(() => tone(600 + step * 45, when, 0.035, { type: 'square', gain: 0.025 })),
+      // rank: 0 = most common tier ... higher = rarer, for a bigger fanfare.
+      correct: (rank) => play(() => notes([523, 659, 784, 1047, 1319].slice(0, 2 + Math.min(rank, 3)), 0.07, 0.2, { type: 'triangle', gain: 0.08 })),
+      elite: () => play(() => {
+        notes([784, 988, 1175, 1568], 0.075, 0.3, { type: 'triangle', gain: 0.08 });
+        notes([2093, 2637], 0.08, 0.25, { gain: 0.03 });
+      }),
+      finish: () => play(() => notes([392, 523, 659, 784, 1047], 0.08, 0.45, { gain: 0.07 })),
+      click: () => play(() => tone(1200, 0, 0.03, { type: 'square', gain: 0.02 })),
+    };
+  })();
+
+  // A short buzz on phones that support it (and only when sound is on).
+  const buzz = (ms) => { if (!sound.muted && navigator.vibrate && navigator.userActivation?.hasBeenActive !== false) { try { navigator.vibrate(ms); } catch { /* not allowed */ } } };
+
+  function setupMute() {
+    const btn = document.getElementById('mute-btn');
+    if (!btn) return;
+    const paint = () => {
+      btn.textContent = sound.muted ? '🔇' : '🔊';
+      btn.setAttribute('aria-pressed', String(sound.muted));
+      btn.setAttribute('aria-label', sound.muted ? t('unmute') : t('mute'));
+      btn.title = btn.getAttribute('aria-label');
+    };
+    btn.addEventListener('click', () => {
+      sound.setMuted(!sound.muted);
+      paint();
+      sound.unlock();
+      sound.click();
+    });
+    paint();
+  }
 
   // ------------------------------------------------------------ helpers
 
@@ -46,9 +135,17 @@
     return el;
   }
 
+  // render swaps the screen, with a short entrance animation.
   function render(...nodes) {
-    app.replaceChildren(...nodes.filter(Boolean));
-    window.scrollTo({ top: 0 });
+    const kept = nodes.filter(Boolean);
+    kept.forEach((n, i) => {
+      if (n.classList) {
+        n.classList.add('enter');
+        n.style.setProperty('--delay', `${i * 60}ms`);
+      }
+    });
+    app.replaceChildren(...kept);
+    window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
   }
 
   // api('api/day') talks to the server - or, in a static export, to local.js.
@@ -69,6 +166,9 @@
     const el = document.getElementById('toast');
     el.textContent = msg;
     el.hidden = false;
+    el.classList.remove('show');
+    void el.offsetWidth; // restart the animation
+    el.classList.add('show');
     clearTimeout(toast.t);
     toast.t = setTimeout(() => { el.hidden = true; }, 2200);
   }
@@ -78,10 +178,63 @@
     return d.toLocaleDateString(lang, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
   }
 
+  // countUp animates a number from 0 to `to` in el, ticking as it goes,
+  // then calls done. Instant when the player prefers reduced motion.
+  function countUp(el, to, { prefix = '', duration = 700, ticks = true, done } = {}) {
+    if (reducedMotion || to <= 0) {
+      el.textContent = `${prefix}${to}`;
+      if (done) done();
+      return;
+    }
+    const start = performance.now();
+    let shown = -1;
+    // The ticks are scheduled on the audio clock up front, matching the
+    // eased count, so they keep their rhythm even if frames are dropped.
+    if (ticks) {
+      const n = Math.min(10, to);
+      for (let k = 1; k <= n; k++) {
+        const p = 1 - Math.cbrt(1 - k / n); // when the eased count passes k/n
+        sound.count(k - 1, (p * duration) / 1000);
+      }
+    }
+    const frame = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      const v = Math.round(to * (1 - Math.pow(1 - p, 3))); // ease out
+      if (v !== shown) {
+        shown = v;
+        el.textContent = `${prefix}${v}`;
+      }
+      if (p < 1) requestAnimationFrame(frame);
+      else if (done) done();
+    };
+    el.textContent = `${prefix}0`;
+    requestAnimationFrame(frame);
+  }
+
+  // burst throws a few emoji out from an element (elite celebrations).
+  function burst(host, emoji) {
+    if (reducedMotion || !host) return;
+    for (let i = 0; i < 14; i++) {
+      const angle = (Math.PI * 2 * i) / 14 + Math.random() * 0.4;
+      const dist = 70 + Math.random() * 70;
+      const p = h('span', {
+        class: 'particle', 'aria-hidden': 'true',
+        '--dx': `${Math.cos(angle) * dist}px`, '--dy': `${Math.sin(angle) * dist - 20}px`, '--spin': `${Math.random() * 360 - 180}deg`,
+      }, emoji);
+      host.append(p);
+      setTimeout(() => p.remove(), 1100);
+    }
+  }
+
   const dayLink = (date) => `./?date=${encodeURIComponent(date)}`;
   const g = () => state.day.game;
   const tier = (id) => state.day.tiers.find((x) => x.id === id);
   const tierVar = (id) => (id ? `var(--tier-${id})` : null);
+  // tierRank: 0 for the most common tier, higher for rarer ones.
+  const tierRank = (id) => {
+    const sorted = [...state.day.tiers].sort((a, b) => a.points - b.points);
+    return Math.max(0, sorted.findIndex((x) => x.id === id));
+  };
   const guessesFor = (qid) => state.day.guesses.filter((x) => x.question === qid);
   const validFor = (qid) => guessesFor(qid).filter((x) => x.outcome === 'match');
   const currentQ = () => state.day.questions[state.qIndex];
@@ -122,7 +275,7 @@
 
   function route() {
     const d = state.day;
-    if (d.finished) return renderResults();
+    if (d.finished) return renderResults(false);
     const anyProgress = d.questions.some((q) => q.ended || q.attempts > 0 || q.remaining >= 0);
     if (!state.started && !anyProgress) return renderIntro();
     state.qIndex = d.questions.findIndex((q) => !q.ended);
@@ -142,14 +295,18 @@
 
   function ladder() {
     return h('ul', { class: 'ladder' },
-      [...state.day.tiers].sort((a, b) => b.points - a.points).map((x) =>
-        h('li', { '--tier': tierVar(x.id) },
+      [...state.day.tiers].sort((a, b) => b.points - a.points).map((x, i) =>
+        h('li', { '--tier': tierVar(x.id), '--i': i },
           h('span', {}, `${x.emoji || ''} ${x.label}`),
           h('span', { class: 'pts' }, t('points_short', { n: x.points })))));
   }
 
+  // rulesText describes today's game - the number of questions and answers
+  // come from the day itself, so a short day reads naturally too.
   function rulesText() {
-    const parts = [tn('rules_questions', state.day.questions.length), tn('rules_answer', g().answersPerQuestion)];
+    const n = state.day.questions.length;
+    const k = g().answersPerQuestion;
+    const parts = [t(`rules_intro_${n === 1 ? '1' : 'n'}_${k === 1 ? '1' : 'n'}`, { n, k }), t('rules_rarer')];
     parts.push(g().maxAttempts > 0 ? tn('rules_attempts', g().maxAttempts) : t('rules_unlimited'));
     if (g().timeLimit) parts.push(t('rules_timer', { n: g().timeLimit }));
     return parts.join(' ');
@@ -165,13 +322,20 @@
 
   function renderIntro() {
     const d = state.day;
+    const play = h('button', { class: 'btn primary block big', type: 'button', onclick: () => {
+      sound.unlock();
+      sound.start();
+      state.started = true;
+      route();
+    } }, t('play'));
     render(h('div', { class: 'card stack' },
       h('div', { class: 'eyebrow' }, `#${d.number} · ${prettyDate(d.date)}`),
       d.rerun && h('div', { class: 'notice' }, t('rerun_day')),
       h('h1', {}, g().tagline || g().name),
       h('p', {}, rulesText()),
       ladder(),
-      h('button', { class: 'btn primary block', type: 'button', onclick: () => { state.started = true; route(); } }, t('play'))));
+      play));
+    play.focus({ preventScroll: true });
   }
 
   // ------------------------------------------------------------ question
@@ -209,6 +373,7 @@
         e.preventDefault();
         const v = input.value.trim();
         if (v) submit({ input: v }, extra);
+        else { input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake'); }
       },
     }, input, h('button', { class: 'btn primary', type: 'submit' }, t('submit')));
 
@@ -232,7 +397,8 @@
       attemptsLine(q),
       extra,
       h('button', { class: 'link-btn', type: 'button', onclick: () => submit({ giveUp: true }, extra) }, t('give_up'))));
-    input.focus();
+    input.focus({ preventScroll: true });
+    if (!message) sound.question();
     startTimer(timerBox, extra);
   }
 
@@ -248,6 +414,7 @@
     if (currentQ() !== q || !box.isConnected) return; // moved on meanwhile
     state.deadline = Date.now() + remaining * 1000;
     state.pausedAt = 0;
+    state.lastSecond = null;
     const bar = box.querySelector('.timer');
     const fill = bar.firstChild;
     const label = box.querySelector('.timer-label');
@@ -255,9 +422,15 @@
     const tick = () => {
       if (state.pausedAt) return;
       const left = Math.max(0, state.deadline - Date.now());
+      const secs = Math.ceil(left / 1000);
       fill.style.width = `${Math.min(100, (100 * left) / limit)}%`;
       bar.classList.toggle('low', left < 5000);
-      label.textContent = t('seconds_left', { n: Math.ceil(left / 1000) });
+      label.textContent = t('seconds_left', { n: secs });
+      // Tick-tock for the last five seconds, more urgent for the last three.
+      if (secs !== state.lastSecond) {
+        if (state.lastSecond !== null && secs <= 5 && secs > 0) sound.tick(secs <= 3);
+        state.lastSecond = secs;
+      }
       if (left <= 0) {
         stopTimer();
         submit({ timedOut: true }, extra);
@@ -288,10 +461,12 @@
     state.busy = true;
     pauseTimer();
     app.querySelectorAll('button, input').forEach((el) => { el.disabled = true; });
+    app.classList.add('checking');
     const d = state.day;
     const q = currentQ();
     const r = await api('api/guess', { date: d.date, question: q.id, ...body });
     state.busy = false;
+    app.classList.remove('checking');
     app.querySelectorAll('button, input').forEach((el) => { el.disabled = false; });
     resumeTimer();
 
@@ -303,14 +478,16 @@
     const res = r.data;
     const input = app.querySelector('input[name=answer]');
     if (res.outcome === 'ambiguous') {
+      sound.ambiguous();
       extra.replaceChildren(
-        h('div', { class: 'notice' }, t('ambiguous', { input: res.input })),
+        h('div', { class: 'notice pop' }, t('ambiguous', { input: res.input })),
         h('div', { class: 'choices' }, res.candidates.map((c) =>
           h('button', { class: 'btn', type: 'button', onclick: () => submit({ input: c }, extra) }, c))));
       return;
     }
     if (res.outcome === 'duplicate') {
-      extra.replaceChildren(h('div', { class: 'notice' }, t('duplicate', { answer: res.display })));
+      sound.duplicate();
+      extra.replaceChildren(h('div', { class: 'notice pop' }, t('duplicate', { answer: res.display })));
       input?.select();
       return;
     }
@@ -329,9 +506,12 @@
     }
     // Still going: say what happened and keep the clock running.
     if (res.outcome === 'match') {
-      return renderQuestion(h('div', { class: 'notice good', '--tier': tierVar(res.tier) },
+      sound.correct(tierRank(res.tier));
+      return renderQuestion(h('div', { class: 'notice good pop', '--tier': tierVar(res.tier) },
         t('more_to_go', { answer: res.display, tier: res.tierLabel || res.tier, points: res.points, n: res.answersLeft })));
     }
+    sound.wrong();
+    buzz(60);
     const left = res.attemptsLeft >= 0 ? tn('attempts_left', res.attemptsLeft) + '.' : t('try_again');
     const msg = res.outcome === 'wrong'
       ? [h('strong', {}, t('not_quite', { answer: res.display })), ' ', res.reason || '', ' ', left]
@@ -340,7 +520,13 @@
     const tries = app.querySelector('.tries');
     const fresh = attemptsLine(q);
     if (tries) tries.replaceWith(fresh); else extra.before(fresh);
-    if (input) { input.value = ''; input.focus(); }
+    if (input) {
+      input.value = '';
+      input.classList.remove('shake');
+      void input.offsetWidth;
+      input.classList.add('shake');
+      input.focus();
+    }
   }
 
   // ------------------------------------------------------------ feedback
@@ -348,32 +534,62 @@
   function renderFeedback(q) {
     const d = state.day;
     const got = validFor(q.id);
-    let body;
-    if (got.length) {
-      const best = got.reduce((a, b) => (b.points > a.points ? b : a));
-      const bt = tier(best.tier);
-      body = h('div', { class: `result stack${bt && bt.elite ? ' elite' : ''}`, '--tier': tierVar(best.tier) },
-        got.map((x) => {
-          const xt = tier(x.tier);
-          return h('div', { class: 'stack', '--tier': tierVar(x.tier) },
-            h('div', {}, h('span', { class: 'chip big-chip' }, xt ? `${xt.emoji || ''} ${xt.label}` : x.tier)),
-            h('div', { class: 'answer' }, x.display),
-            x.corrected && h('div', { class: 'corrected' }, t('you_typed', { input: x.input })),
-            x.note && h('div', { class: 'note' }, x.note));
-        }),
-        h('div', { class: 'points' }, `+${got.reduce((s, x) => s + x.points, 0)}`),
-        q.attempts > got.length && h('div', { class: 'muted small' }, tn('after_tries', q.attempts)));
-    } else {
-      body = h('div', { class: 'result stack', '--tier': 'var(--bad)' },
-        h('div', {}, h('span', { class: 'chip big-chip miss' }, endLabel(q.endReason))),
-        h('div', { class: 'points' }, '+0'),
-        h('div', { class: 'corrected' }, t('see_all_later')));
-    }
     const next = d.finished
-      ? h('button', { class: 'btn primary block', type: 'button', onclick: renderResults }, t('see_results'))
+      ? h('button', { class: 'btn primary block', type: 'button', onclick: () => renderResults(true) }, t('see_results'))
       : h('button', { class: 'btn primary block', type: 'button', onclick: route }, t('next_question'));
-    render(h('div', { class: 'card stack' }, progressBar(), body, next));
-    next.focus();
+
+    if (!got.length) {
+      if (q.endReason === 'timeout') { sound.timeout(); buzz(120); } else sound.skip();
+      render(h('div', { class: 'card stack' }, progressBar(),
+        h('div', { class: 'result stack', '--tier': 'var(--bad)' },
+          h('div', {}, h('span', { class: 'chip big-chip miss pop' }, endLabel(q.endReason))),
+          h('div', { class: 'points' }, '+0'),
+          h('div', { class: 'corrected' }, t('see_all_later'))),
+        next));
+      next.focus({ preventScroll: true });
+      return;
+    }
+
+    // Count the points up first, then reveal which tier they came from.
+    const total = got.reduce((s, x) => s + x.points, 0);
+    const best = got.reduce((a, b) => (b.points > a.points ? b : a));
+    const bt = tier(best.tier);
+    const points = h('div', { class: 'points counting' }, '+0');
+    const reveals = [];
+    const blocks = got.map((x) => {
+      const xt = tier(x.tier);
+      const chipEl = h('div', { class: 'later' }, h('span', { class: 'chip big-chip' }, xt ? `${xt.emoji || ''} ${xt.label} · ${x.points}` : x.tier));
+      const noteEl = x.note ? h('div', { class: 'note later' }, x.note) : null;
+      reveals.push(chipEl, noteEl);
+      return h('div', { class: 'stack', '--tier': tierVar(x.tier) },
+        h('div', { class: 'answer' }, x.display),
+        x.corrected && h('div', { class: 'corrected' }, t('you_typed', { input: x.input })),
+        chipEl,
+        noteEl);
+    });
+    const tries = q.attempts > got.length ? h('div', { class: 'muted small later' }, tn('after_tries', q.attempts)) : null;
+    reveals.push(tries);
+    const result = h('div', { class: `result stack${bt && bt.elite ? ' elite' : ''}`, '--tier': tierVar(best.tier) },
+      blocks, points, tries);
+    render(h('div', { class: 'card stack' }, progressBar(), result, next));
+    next.focus({ preventScroll: true });
+
+    countUp(points, total, {
+      prefix: '+',
+      duration: 500 + Math.min(total, 100) * 6,
+      done: () => {
+        points.classList.remove('counting');
+        points.classList.add('landed');
+        reveals.filter(Boolean).forEach((el, i) => setTimeout(() => el.classList.add('shown'), i * 90));
+        if (bt && bt.elite) {
+          sound.elite();
+          burst(result, bt.emoji || '✨');
+          buzz([40, 40, 80]);
+        } else {
+          sound.correct(tierRank(best.tier));
+        }
+      },
+    });
   }
 
   // ------------------------------------------------------------- results
@@ -403,6 +619,7 @@
   }
 
   async function share() {
+    sound.click();
     const text = shareText();
     const touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
     if (navigator.share && touch) {
@@ -451,34 +668,52 @@
     return h('div', { class: 'card stack' }, h('div', { class: 'eyebrow' }, t('archive')), select);
   }
 
-  async function renderResults() {
+  // renderResults shows the day's score. celebrate: count it up with sound
+  // (straight after the last question), rather than on a later visit.
+  async function renderResults(celebrate) {
     stopTimer();
     const d = state.day;
     saveScore();
-    const rows = h('ul', { class: 'rows' }, d.questions.map((q) => {
+    const rows = h('ul', { class: 'rows' }, d.questions.map((q, i) => {
       const got = validFor(q.id);
       const wrong = q.attempts - got.length;
-      return h('li', {},
+      return h('li', { '--i': i },
         h('div', { class: 'q' }, q.prompt),
         got.length
           ? got.map((x) => h('div', { class: 'a' }, h('span', {}, x.display), chip(x)))
           : h('div', { class: 'a' }, h('span', { class: 'muted' }, '-'), chip({ outcome: q.endReason })),
         wrong > 0 && h('div', { class: 'muted small' }, tn('wrong_first', wrong)));
     }));
+    const num = h('div', { class: 'num' }, celebrate ? '0' : String(d.score));
+    const line = h('div', { class: 'emoji-line', 'aria-hidden': 'true' },
+      [...emojiLines().join(' ')].map((ch, i) => h('span', { '--i': i, class: celebrate ? 'later' : '' }, ch)));
     render(
       h('div', { class: 'card stack' },
         h('div', { class: 'eyebrow', style: { textAlign: 'center' } }, `${g().name} #${d.number} · ${prettyDate(d.date)}`),
-        h('div', { class: 'score' }, h('div', { class: 'num' }, d.score), h('div', { class: 'muted' }, t('out_of', { n: d.maxScore }))),
-        h('div', { class: 'emoji-line', 'aria-hidden': 'true' }, emojiLines().join(' ')),
+        h('div', { class: 'score' }, num, h('div', { class: 'muted' }, t('out_of', { n: d.maxScore }))),
+        line,
         d.provisional && h('div', { class: 'notice small' }, t('provisional')),
         d.settled && h('div', { class: 'notice small' }, t('settled')),
         h('div', { class: 'btn-row' },
           h('button', { class: 'btn primary', type: 'button', onclick: share }, t('share')),
-          h('button', { class: 'btn', type: 'button', onclick: renderReveal }, t('see_all')))),
+          h('button', { class: 'btn', type: 'button', onclick: () => { sound.click(); renderReveal(); } }, t('see_all')))),
       h('div', { class: 'card' }, rows),
       h('div', { class: 'card' }, stats()));
+    if (celebrate) {
+      countUp(num, d.score, {
+        duration: 900,
+        done: () => {
+          num.classList.add('landed');
+          sound.finish();
+          line.querySelectorAll('.later').forEach((el, i) => setTimeout(() => el.classList.add('shown'), i * 70));
+        },
+      });
+    }
     const arch = await archive();
-    if (arch) app.append(arch);
+    if (arch) {
+      arch.classList.add('enter');
+      app.append(arch);
+    }
   }
 
   // -------------------------------------------------------------- reveal
@@ -487,15 +722,15 @@
     const d = state.day;
     const r = await api(`api/reveal?date=${d.date}`);
     if (!r.ok) return toast(t('reveal_error'));
-    const back = h('button', { class: 'btn block', type: 'button', onclick: renderResults }, t('back_to_results'));
+    const back = h('button', { class: 'btn block', type: 'button', onclick: () => { sound.click(); renderResults(false); } }, t('back_to_results'));
     const cards = r.data.questions.map((q) => h('div', { class: 'card stack' },
       h('h2', { class: 'prompt', style: { fontSize: '1.15rem' } }, q.prompt),
       h('div', { class: 'muted small' }, q.players
         ? tn('players_answered', q.players) + (d.playerData ? ` · ${t('tiers_adjust')}` : '')
         : t('no_players')),
-      h('ul', { class: 'reveal-list' }, q.answers.map((a) => {
+      h('ul', { class: 'reveal-list' }, q.answers.map((a, i) => {
         const at = tier(a.tier);
-        return h('li', { class: a.yours ? 'yours' : '' },
+        return h('li', { class: a.yours ? 'yours' : '', '--i': Math.min(i, 20) },
           h('span', { class: 'chip', '--tier': tierVar(a.tier) }, at ? at.label : a.tier),
           h('span', { class: 'nm' }, a.name, a.yours && h('span', { class: 'you' }, ` ← ${t('you')}`)),
           q.players > 0 && h('span', { class: 'pct' }, `${a.percent < 1 && a.percent > 0 ? '<1' : Math.round(a.percent)}%`),
@@ -513,8 +748,10 @@
   document.getElementById('help-btn').addEventListener('click', () => {
     const dlg = document.getElementById('help');
     if (!state.day) return;
+    sound.click();
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   });
+  setupMute();
 
   load();
 })();
