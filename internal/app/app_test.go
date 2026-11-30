@@ -95,6 +95,21 @@ func TestHost(t *testing.T) {
 		t.Errorf("upcoming days = %d (%s)", list.Total, body)
 	}
 
+	// Nov 30 - Dec 2 are scheduled and the 3-question pool covers Dec 3:
+	// four days of new questions, so no warning.
+	var ov struct {
+		Runway struct {
+			Days int    `json:"days"`
+			Last string `json:"last"`
+			Warn bool   `json:"warn"`
+		} `json:"runway"`
+	}
+	_, body = get(prefix + "/api/overview")
+	json.Unmarshal([]byte(body), &ov)
+	if ov.Runway.Days != 4 || ov.Runway.Last != "2026-12-03" || ov.Runway.Warn {
+		t.Errorf("runway = %+v", ov.Runway)
+	}
+
 	// Add a question through the admin API: it goes to the end of the pool.
 	req, _ := http.NewRequest("POST", ts.URL+prefix+"/api/questions", bytes.NewBufferString(
 		`{"prompt":"Name a Brazilian World Cup winning captain","candidates":"Bellini\nCafu\nDunga"}`))

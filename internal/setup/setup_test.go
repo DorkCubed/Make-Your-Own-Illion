@@ -81,8 +81,7 @@ func TestHTTPSAndEditGame(t *testing.T) {
 		"",                 // DNS ready
 		"",                 // no email
 		"y",                // agree to Let's Encrypt
-		"",                 // use Brazillion
-		"y",                // change its settings
+		"y",                // change Brazillion's settings (the only game, so no "which game?")
 		"Futebolllion", "Quiz!", "🥅", "emoji", "4", "0", "Europe/Lisbon", "pt", "pt",
 		"n", // no git push
 	)
@@ -116,7 +115,7 @@ func TestHTTPSAndEditGame(t *testing.T) {
 
 func TestSecondRunMakesANewGame(t *testing.T) {
 	root := setupRoot(t)
-	w, _ := wizard(t, root, "2", "8099", "n", "", "", "n") // proxy on :8099, Brazillion as is, no push
+	w, _ := wizard(t, root, "2", "8099", "n", "", "n") // proxy on :8099, Brazillion as is, no push
 	if _, err := w.Run(context.Background()); err != nil {
 		t.Fatal(err)
 	}
@@ -144,7 +143,7 @@ func TestSecondRunMakesANewGame(t *testing.T) {
 func TestSelfHostedMarker(t *testing.T) {
 	root := setupRoot(t)
 	marker := filepath.Join(root, SelfHostedMarker)
-	w, _ := wizard(t, root, "2", "8080", "n", "", "", "n") // proxy
+	w, _ := wizard(t, root, "2", "8080", "n", "", "n") // proxy
 	if _, err := w.Run(context.Background()); err != nil {
 		t.Fatal(err)
 	}
@@ -157,5 +156,33 @@ func TestSelfHostedMarker(t *testing.T) {
 	}
 	if _, err := os.Stat(marker); err == nil {
 		t.Fatal("switching to Pages should remove the marker")
+	}
+}
+
+func TestOneGameIsntAChoice(t *testing.T) {
+	root := setupRoot(t)
+	w, out := wizard(t, root, "", "", "")
+	if _, err := w.Run(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(out.String(), "Which game") {
+		t.Errorf("with one game, setup shouldn't ask which:\n%s", out)
+	}
+	if !strings.Contains(out.String(), "Your game is ⚽ Brazillion") {
+		t.Errorf("should say which game it's using:\n%s", out)
+	}
+}
+
+func TestNoGamesMakesOne(t *testing.T) {
+	root := t.TempDir()
+	os.MkdirAll(filepath.Join(root, "illions"), 0o755)
+	w, out := wizard(t, root, "", // Pages
+		"Quizillion", "", "", "", "", "", "UTC", "", "")
+	res, err := w.Run(context.Background())
+	if err != nil {
+		t.Fatalf("%v\n%s", err, out)
+	}
+	if res.Created == "" || strings.Contains(out.String(), "Which game") {
+		t.Fatalf("should have made a game without asking which: %+v\n%s", res, out)
 	}
 }

@@ -122,7 +122,16 @@ func (s *Server) handleOverview(w http.ResponseWriter, _ *http.Request) {
 		"counts": map[string]int{"upcoming": upcoming, "past": past, "pool": len(ill.Questions.Pool),
 			"all": countQuestions(ill)},
 		"pageSize": PageSize, "auth": s.Auth,
+		"runway": runwayJSON(ill, today),
 	})
+}
+
+// runwayJSON says how many days of new questions are left, and whether
+// that's few enough to warn about.
+func runwayJSON(ill *content.Illion, today string) map[string]any {
+	days, last := ill.QuestionRunway(today)
+	return map[string]any{"days": days, "last": last, "warn": days < content.RunwayWarnDays,
+		"warnBelow": content.RunwayWarnDays, "pool": len(ill.Questions.Pool)}
 }
 
 func countQuestions(ill *content.Illion) int {

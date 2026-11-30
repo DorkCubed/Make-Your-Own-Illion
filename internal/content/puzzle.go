@@ -154,3 +154,29 @@ func addDaysTo(date string, n int) string {
 	}
 	return t.AddDate(0, 0, n).Format(DateLayout)
 }
+
+// RunwayWarnDays: warn when fewer days than this have new questions.
+const RunwayWarnDays = 3
+
+// QuestionRunway counts the days, starting today, that will get new
+// questions - scheduled days, then pool questions filling the empty dates a
+// day's worth at a time - and the last such date. After that, players get
+// reruns of past questions.
+func (ill *Illion) QuestionRunway(today string) (days int, last string) {
+	scheduled := map[string]bool{}
+	for _, d := range ill.Questions.Days {
+		scheduled[d.Date] = true
+	}
+	pool, per := len(ill.Questions.Pool), ill.QuestionsPerDay()
+	for d, i := today, 0; i < 3660; d, i = addDaysTo(d, 1), i+1 {
+		switch {
+		case scheduled[d]:
+		case pool > 0:
+			pool -= per
+		default:
+			return days, last
+		}
+		days, last = days+1, d
+	}
+	return days, last
+}

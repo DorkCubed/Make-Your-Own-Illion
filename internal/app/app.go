@@ -44,6 +44,7 @@ type Host struct {
 	Dirs    []string // illion folders
 	Handler http.Handler
 	Wiki    *wiki.Client
+	now     func() time.Time // the pinned "today", or nil for the real clock
 
 	closers []func() error
 }
@@ -122,6 +123,7 @@ func Build(dataDir string, opts Options) (*Host, error) {
 	if opts.Today != "" {
 		t, _ := time.Parse(content.DateLayout, opts.Today)
 		now = func() time.Time { return t.Add(12 * time.Hour) }
+		h.now = now
 	}
 	var fetch autofill.Wiki = h.Wiki
 	if opts.Offline {
@@ -251,7 +253,7 @@ func (h *Host) upkeep(ctx context.Context) {
 			if h.Wiki != nil {
 				fetch = h.Wiki
 			}
-			rep, err := manage.Maintain(ctx, dir, manage.Options{Wiki: fetch})
+			rep, err := manage.Maintain(ctx, dir, manage.Options{Wiki: fetch, Now: h.clock()})
 			switch {
 			case err != nil:
 				h.Logger.Printf("upkeep %s: %v", filepath.Base(dir), err)
@@ -260,6 +262,12 @@ func (h *Host) upkeep(ctx context.Context) {
 			}
 			for _, w := range rep.Warnings {
 				h.Logger.Printf("upkeep %s: warning: %s", filepath.Base(dir), w)
+			}
+			if ill, err := content.Load(dir); err == nil {
+				if days, last := ill.QuestionRunway(ill.Today(h.clock())); days < content.RunwayWarnDays {
+					h.Logger.Printf("upkeep %s: warning: only %d day(s) of new questions left (through %s) - add some with `illion questions add`",
+						filepath.Base(dir), days, last)
+				}
 			}
 		}
 		if h.Site.Sync.Git == "push" {
@@ -275,4 +283,12 @@ func (h *Host) upkeep(ctx context.Context) {
 		case <-time.After(time.Hour):
 		}
 	}
+}
+
+// clock is the pinned time (--today) or the real one.
+func (h *Host) clock() time.Time {
+	if h.now != nil {
+		return h.now()
+	}
+	return time.Now()
 }
