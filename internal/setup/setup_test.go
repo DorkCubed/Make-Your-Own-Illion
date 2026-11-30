@@ -62,7 +62,7 @@ func TestDefaultsGiveBrazillionOnPages(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if ill.Config.URL != "https://someone.github.io/my-games/brazillion/" || ill.Config.Name != "Brazillion" {
+	if ill.Config.URL != "https://someone.github.io/my-games/" || ill.Config.Name != "Brazillion" {
 		t.Errorf("url = %q", ill.Config.URL)
 	}
 	if !strings.Contains(out.String(), "drawbacks") {

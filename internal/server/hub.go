@@ -83,6 +83,20 @@ func NewHub(root, dataDir string, opts Options) (*Hub, error) {
 			return nil, fmt.Errorf("%s: %w", dir, err)
 		}
 		prefix := "/" + slug
+		if len(dirs) == 1 {
+			// Just one game: serve it at / (no list to pick from), and send
+			// its /<name>/ address there too.
+			h.mux.Handle("/", srv.Handler())
+			h.mux.HandleFunc("GET "+prefix+"/", func(w http.ResponseWriter, r *http.Request) {
+				target := "/"
+				if r.URL.RawQuery != "" {
+					target += "?" + r.URL.RawQuery
+				}
+				http.Redirect(w, r, target, http.StatusMovedPermanently)
+			})
+			h.games = append(h.games, HubEntry(ill))
+			return h, nil
+		}
 		inner := http.StripPrefix(prefix, srv.Handler())
 		h.mux.Handle(prefix+"/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			inner.ServeHTTP(w, withPrefix(r, prefix))

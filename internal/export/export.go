@@ -209,6 +209,22 @@ func All(root, out string, opts Options) ([]Result, error) {
 	if len(dirs) == 0 {
 		return nil, fmt.Errorf("no illions in %s", root)
 	}
+	if len(dirs) == 1 {
+		// Just one game: put it at the root of the site - no list to pick
+		// from. Its old /<name>/ address redirects there, so links keep working.
+		ill, err := content.Load(dirs[0])
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", dirs[0], err)
+		}
+		r, err := Game(ill, out, opts)
+		if err != nil {
+			return nil, fmt.Errorf("%s: %w", dirs[0], err)
+		}
+		if err := writeRedirect(filepath.Join(out, ill.Slug()), "../"); err != nil {
+			return nil, err
+		}
+		return []Result{r}, nil
+	}
 	var results []Result
 	var games []server.HubGame
 	for _, dir := range dirs {
@@ -278,4 +294,18 @@ func writeFrom(dst string, r io.Reader) error {
 		return err
 	}
 	return f.Close()
+}
+
+// writeRedirect puts an index.html in dir that sends visitors to target
+// (relative), keeping any ?date= in the address.
+func writeRedirect(dir, target string) error {
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
+	page := `<!doctype html><meta charset="utf-8"><title>Moved</title>
+<meta http-equiv="refresh" content="0; url=` + target + `">
+<script>location.replace(` + "`" + target + "${location.search}${location.hash}`" + `)</script>
+<a href="` + target + `">This game has moved - continue</a>
+`
+	return os.WriteFile(filepath.Join(dir, "index.html"), []byte(page), 0o644)
 }
