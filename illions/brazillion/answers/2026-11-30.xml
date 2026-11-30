@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Answers for 2026-11-30.
+  tier:     which rarity band the answer is in (see illion.xml)
+  reviewed: set to true once you've checked it; autofill won't change its tier again
+  locked:   set to true to freeze it completely (autofill and player data leave it alone)
+-->
+<answers date="2026-11-30" source="manual">
+  <question id="wc-hosts">
+    <answer id="brazil" tier="common" share="0.17" reviewed="true">
+      <name>Brazil</name>
+      <alias>Brasil</alias>
+    </answer>
+    <answer id="qatar" tier="common" share="0.14" reviewed="true">
+      <name>Qatar</name>
+    </answer>
+    <answer id="russia" tier="common" share="0.09" reviewed="true">
+      <name>Russia</name>
+    </answer>
+    <answer id="united-states" tier="common" share="0.09" reviewed="true">
+      <name>United States</name>
+      <alias>USA</alias>
+      <alias>US</alias>
+      <alias>United States of America</alias>
+      <alias>America</alias>
+    </answer>
+    <answer id="germany" tier="common" share="0.08" reviewed="true">
+      <name>Germany</name>
+      <alias>West Germany</alias>
+      <alias>Deutschland</alias>
+    </answer>
+    <answer id="south-africa" tier="common" share="0.07" reviewed="true">
+      <name>South Africa</name>
+    </answer>
+    <answer id="france" tier="uncommon" share="0.05" reviewed="true">
+      <name>France</name>
+    </answer>
+    <answer id="mexico" tier="uncommon" share="0.05" reviewed="true">
+      <name>Mexico</name>
+    </answer>
+    <answer id="italy" tier="uncommon" share="0.04" reviewed="true">
+      <name>Italy</name>
+      <alias>Italia</alias>
+    </answer>
+    <answer id="spain" tier="uncommon" share="0.035" reviewed="true">
+      <name>Spain</name>
+      <alias>España</alias>
+    </answer>
+    <answer id="england" tier="uncommon" share="0.03" reviewed="true">
+      <name>England</name>
+    </answer>
+    <answer id="argentina" tier="uncommon" share="0.03" reviewed="true">
+      <name>Argentina</name>
+    </answer>
+    <answer id="canada" tier="uncommon" share="0.025" reviewed="true">
+      <name>Canada</name>
+    </answer>
+    <answer id="japan" tier="uncommon" share="0.025" reviewed="true">
+      <name>Japan</name>
+    </answer>
+    <answer id="south-korea" tier="uncommon" share="0.02" reviewed="true">
+      <name>South Korea</name>
+      <alias>Korea</alias>
+      <alias>Korea Republic</alias>
+      <alias>Republic of Korea</alias>
+    </answer>
+    <answer id="uruguay" tier="rare" share="0.012" reviewed="true">
+      <name>Uruguay</name>
+      <note>Hosted - and won - the very first World Cup, in 1930.</note>
+    </answer>
+    <answer id="sweden" tier="rare" share="0.009" reviewed="true">
+      <name>Sweden</name>
+      <note>1958: the tournament where a 17-year-old Pelé announced himself.</note>
+    </answer>
+    <answer id="switzerland" tier="elite" share="0.004" reviewed="true">
+      <name>Switzerland</name>
+      <note>Hosted in 1954: the "Miracle of Bern" final, and still the highest-scoring World Cup ever at 5.38 goals a game.</note>
+    </answer>
+    <answer id="chile" tier="elite" share="0.004" reviewed="true">
+      <name>Chile</name>
+      <note>Hosted in 1962, just two years after the 1960 Valdivia earthquake - the most powerful ever recorded.</note>
+    </answer>
+    <wrong reason="Co-hosting in 2030 - not yet!"><name>Portugal</name></wrong>
+    <wrong reason="Co-hosting in 2030 - not yet!"><name>Morocco</name></wrong>
+    <wrong reason="Hosting in 2034 - not yet!"><name>Saudi Arabia</name></wrong>
+    <wrong reason="Co-hosted the 2023 Women's World Cup, but never the men's."><name>Australia</name></wrong>
+    <wrong reason="Co-hosted Euro 2008, but never a World Cup."><name>Austria</name></wrong>
+    <wrong reason="Never hosted - it was South Korea that co-hosted in 2002."><name>North Korea</name></wrong>
+    <wrong reason="Never hosted a men's World Cup."><name>Netherlands</name><alias>Holland</alias></wrong>
+  </question>
+  <question id="ballon-dor">
+    <answer id="lionel-messi" tier="common" share="0.2" reviewed="true">
+      <name>Lionel Messi</name>
+      <alias>Leo Messi</alias>
+    </answer>
+    <answer id="cristiano-ronaldo" tier="common" share="0.18" reviewed="true">
+      <name>Cristiano Ronaldo</name>
+      <alias>CR7</alias>
+    </answer>
+    <answer id="ronaldinho" tier="common" share="0.06" reviewed="true">
+      <name>Ronaldinho</name>
+      <alias>Ronaldinho Gaúcho</alias>
+    </answer>
+    <answer id="kaka" tier="common" share="0.06" reviewed="true">
+      <name>Kaká</name>
+      <alias>Ricardo Kaká</alias>
+    </answer>
+    <answer id="ronaldo-nazario" tier="common" share="0.06" reviewed="true">
+      <name>Ronaldo Nazário</name>
+      <alias>R9</alias>
+      <alias>Ronaldo Fenômeno</alias>
+    </answer>
+    <answer id="luka-modric" tier="common" share="0.06" reviewed="true">
+      <name>Luka Modrić</name>
+    </answer>
+    <answer id="karim-benzema" tier="common" share="0.06" reviewed="true">
+      <name>Karim Benzema</name>
+    </answer>
+    <answer id="zinedine-zidane" tier="common" share="0.06" reviewed="true">
+      <name>Zinedine Zidane</name>
+      <alias>Zizou</alias>
+    </answer>
+    <answer id="johan-cruyff" tier="uncommon" share="0.03" reviewed="true">
+      <name>Johan Cruyff</name>
+      <alias>Johan Cruijff</alias>
+    </answer>
+    <answer id="rodri" tier="uncommon" share="0.03" reviewed="true">
+      <name>Rodri</name>
+      <alias>Rodrigo Hernández</alias>
+    </answer>
+    <answer id="ousmane-dembele" tier="uncommon" share="0.03" reviewed="true">
+      <name>Ousmane Dembélé</name>
+    </answer>
+    <answer id="michel-platini" tier="uncommon" share="0.025" reviewed="true">
+      <name>Michel Platini</name>
+    </answer>
+    <answer id="marco-van-basten" tier="uncommon" share="0.025" reviewed="true">
+      <name>Marco van Basten</name>
+    </answer>
+    <answer id="rivaldo" tier="uncommon" share="0.02" reviewed="true">
+      <name>Rivaldo</name>
+    </answer>
+    <answer id="luis-figo" tier="uncommon" share="0.02" reviewed="true">
+      <name>Luís Figo</name>
+    </answer>
+    <answer id="franz-beckenbauer" tier="uncommon" share="0.02" reviewed="true">
+      <name>Franz Beckenbauer</name>
+      <alias>Der Kaiser</alias>
+    </answer>
+    <answer id="andriy-shevchenko" tier="rare" share="0.012" reviewed="true">
+      <name>Andriy Shevchenko</name>
+      <alias>Andrei Shevchenko</alias>
+    </answer>
+    <answer id="roberto-baggio" tier="rare" share="0.012" reviewed="true">
+      <name>Roberto Baggio</name>
+    </answer>
+    <answer id="michael-owen" tier="rare" share="0.01" reviewed="true">
+      <name>Michael Owen</name>
+    </answer>
+    <answer id="pavel-nedved" tier="rare" share="0.01" reviewed="true">
+      <name>Pavel Nedvěd</name>
+    </answer>
+    <answer id="fabio-cannavaro" tier="rare" share="0.01" reviewed="true">
+      <name>Fabio Cannavaro</name>
+    </answer>
+    <answer id="ruud-gullit" tier="rare" share="0.01" reviewed="true">
+      <name>Ruud Gullit</name>
+    </answer>
+    <answer id="lothar-matthaus" tier="rare" share="0.01" reviewed="true">
+      <name>Lothar Matthäus</name>
+    </answer>
+    <answer id="alfredo-di-stefano" tier="rare" share="0.01" reviewed="true">
+      <name>Alfredo Di Stéfano</name>
+    </answer>
+    <answer id="george-best" tier="rare" share="0.01" reviewed="true">
+      <name>George Best</name>
+    </answer>
+    <answer id="hristo-stoichkov" tier="rare" share="0.008" reviewed="true">
+      <name>Hristo Stoichkov</name>
+    </answer>
+    <answer id="paolo-rossi" tier="rare" share="0.008" reviewed="true">
+      <name>Paolo Rossi</name>
+    </answer>
+    <answer id="eusebio" tier="rare" share="0.008" reviewed="true">
+      <name>Eusébio</name>
+    </answer>
+    <answer id="bobby-charlton" tier="rare" share="0.008" reviewed="true">
+      <name>Bobby Charlton</name>
+    </answer>
+    <answer id="gerd-muller" tier="rare" share="0.008" reviewed="true">
+      <name>Gerd Müller</name>
+    </answer>
+    <answer id="kevin-keegan" tier="rare" share="0.007" reviewed="true">
+      <name>Kevin Keegan</name>
+    </answer>
+    <answer id="karl-heinz-rummenigge" tier="rare" share="0.007" reviewed="true">
+      <name>Karl-Heinz Rummenigge</name>
+    </answer>
+    <answer id="jean-pierre-papin" tier="rare" share="0.007" reviewed="true">
+      <name>Jean-Pierre Papin</name>
+    </answer>
+    <answer id="luis-suarez" tier="deep" share="0.005" reviewed="true">
+      <name>Luis Suárez</name>
+      <alias>Luis Suárez Miramontes</alias>
+      <note>Not the Uruguayan striker - Luis Suárez Miramontes, Barcelona's Spanish playmaker, won it in 1960.</note>
+    </answer>
+    <answer id="matthias-sammer" tier="deep" share="0.004" reviewed="true">
+      <name>Matthias Sammer</name>
+    </answer>
+    <answer id="denis-law" tier="deep" share="0.004" reviewed="true">
+      <name>Denis Law</name>
+    </answer>
+    <answer id="raymond-kopa" tier="deep" share="0.003" reviewed="true">
+      <name>Raymond Kopa</name>
+    </answer>
+    <answer id="omar-sivori" tier="deep" share="0.003" reviewed="true">
+      <name>Omar Sívori</name>
+    </answer>
+    <answer id="gianni-rivera" tier="deep" share="0.003" reviewed="true">
+      <name>Gianni Rivera</name>
+    </answer>
+    <answer id="oleg-blokhin" tier="deep" share="0.003" reviewed="true">
+      <name>Oleg Blokhin</name>
+    </answer>
+    <answer id="josef-masopust" tier="deep" share="0.002" reviewed="true">
+      <name>Josef Masopust</name>
+    </answer>
+    <answer id="florian-albert" tier="deep" share="0.002" reviewed="true">
+      <name>Flórián Albert</name>
+    </answer>
+    <answer id="allan-simonsen" tier="deep" share="0.002" reviewed="true">
+      <name>Allan Simonsen</name>
+    </answer>
+    <answer id="igor-belanov" tier="deep" share="0.002" reviewed="true">
+      <name>Igor Belanov</name>
+    </answer>
+    <answer id="george-weah" tier="elite" share="0.006" reviewed="true">
+      <name>George Weah</name>
+      <note>The only African winner (1995) - and later President of Liberia.</note>
+    </answer>
+    <answer id="lev-yashin" tier="elite" share="0.005" reviewed="true">
+      <name>Lev Yashin</name>
+      <note>The only goalkeeper ever to win it (1963).</note>
+    </answer>
+    <answer id="stanley-matthews" tier="elite" share="0.003" reviewed="true">
+      <name>Stanley Matthews</name>
+      <note>The very first winner, in 1956 - at the age of 41.</note>
+    </answer>
+    <wrong reason="Never won it - his best finish was third, in 2015 and 2017."><name>Neymar</name><alias>Neymar Jr</alias></wrong>
+    <wrong reason="Runner-up in 2010, behind Messi."><name>Andrés Iniesta</name></wrong>
+    <wrong reason="Third three years running, 2009 to 2011."><name>Xavi</name><alias>Xavi Hernández</alias></wrong>
+    <wrong reason="The 2020 award - when he was the favourite - was cancelled. Runner-up in 2021."><name>Robert Lewandowski</name></wrong>
+    <wrong reason="Runner-up in 2003, behind Nedvěd."><name>Thierry Henry</name></wrong>
+    <wrong reason="Runner-up in 2023, behind Messi."><name>Erling Haaland</name></wrong>
+    <wrong reason="Runner-up in 2025, behind Dembélé."><name>Lamine Yamal</name></wrong>
+    <wrong reason="Third twice, in 1994 and 2003 - never the winner."><name>Paolo Maldini</name></wrong>
+  </question>
+  <question id="final-2002">
+    <answer id="ronaldo" tier="common" share="0.3" reviewed="true">
+      <name>Ronaldo</name>
+      <alias>Ronaldo Nazário</alias>
+      <alias>R9</alias>
+    </answer>
+    <answer id="ronaldinho" tier="common" share="0.2" reviewed="true">
+      <name>Ronaldinho</name>
+    </answer>
+    <answer id="rivaldo" tier="common" share="0.14" reviewed="true">
+      <name>Rivaldo</name>
+    </answer>
+    <answer id="roberto-carlos" tier="common" share="0.14" reviewed="true">
+      <name>Roberto Carlos</name>
+    </answer>
+    <answer id="cafu" tier="common" share="0.1" reviewed="true">
+      <name>Cafu</name>
+      <note>The captain who lifted the trophy - in his third World Cup final in a row.</note>
+    </answer>
+    <answer id="marcos" tier="uncommon" share="0.03" reviewed="true">
+      <name>Marcos</name>
+    </answer>
+    <answer id="lucio" tier="uncommon" share="0.03" reviewed="true">
+      <name>Lúcio</name>
+    </answer>
+    <answer id="gilberto-silva" tier="uncommon" share="0.03" reviewed="true">
+      <name>Gilberto Silva</name>
+    </answer>
+    <answer id="roque-junior" tier="rare" share="0.012" reviewed="true">
+      <name>Roque Júnior</name>
+    </answer>
+    <answer id="edmilson" tier="rare" share="0.01" reviewed="true">
+      <name>Edmílson</name>
+    </answer>
+    <answer id="denilson" tier="rare" share="0.01" reviewed="true">
+      <name>Denílson</name>
+      <note>Came on for Ronaldo in the final minute.</note>
+    </answer>
+    <answer id="juninho-paulista" tier="deep" share="0.006" reviewed="true">
+      <name>Juninho Paulista</name>
+      <note>Came on for Ronaldinho with five minutes to go.</note>
+    </answer>
+    <answer id="kleberson" tier="elite" share="0.005" reviewed="true">
+      <name>Kléberson</name>
+      <note>The 23-year-old's run and pass set up Ronaldo's second goal - via Rivaldo's famous dummy.</note>
+    </answer>
+    <wrong reason="In the squad, but didn't play in the final."><name>Kaká</name></wrong>
+    <wrong reason="In the squad, but didn't play in the final."><name>Edílson</name></wrong>
+    <wrong reason="Back-up goalkeeper - Marcos started."><name>Dida</name></wrong>
+    <wrong reason="Famously left out of the 2002 squad by Scolari."><name>Romário</name></wrong>
+    <wrong reason="Not in the 2002 squad - it was Juninho Paulista who came off the bench."><name>Juninho Pernambucano</name></wrong>
+  </question>
+</answers>

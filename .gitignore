@@ -1,0 +1,21 @@
+# Player data (guesses) - never commit it
+*.db
+*.db-shm
+*.db-wal
+
+# Wikimedia response cache
+.illion-cache/
+
+# Built binaries
+/illion
+/illion.exe
+
+# CI scratch files
+autofill.log
+validate.log
+pr-body.md
+issue.md
+
+# Local Claude Code settings
+.claude/settings.local.json
+schedule.log

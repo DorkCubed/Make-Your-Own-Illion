@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Name}}</title>
+  <meta name="description" content="{{.Tagline}}">
+  <meta property="og:title" content="{{.Name}}">
+  <meta property="og:description" content="{{.Tagline}}">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{.LogoEmoji}}</text></svg>">
+  {{if .FontImport}}<link rel="stylesheet" href="{{.FontImport}}">{{end}}
+  <link rel="stylesheet" href="/static/style.css">
+  <style>{{.Vars}}</style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">
+      {{if .LogoImage}}<img class="logo-img" src="/logo" alt="">{{else}}<span class="logo" aria-hidden="true">{{.LogoEmoji}}</span>{{end}}
+      <span class="name">{{.Name}}</span>
+    </a>
+    <button class="icon-btn" id="help-btn" type="button" aria-label="How to play">?</button>
+  </header>
+
+  <main id="app" aria-live="polite">
+    <div class="card"><p class="muted">Loading…</p></div>
+  </main>
+
+  <footer class="foot">
+    Built with <a href="https://github.com/dorkcubed/Make-Your-Own-Illion" rel="noopener">Make-Your-Own-Illion</a>
+    · inspired by <a href="https://krillion.io" rel="noopener">Krillion</a>
+  </footer>
+
+  <dialog id="help" aria-labelledby="help-title">
+    <form method="dialog" class="help-inner">
+      <h2 id="help-title">How to play</h2>
+      <div id="help-body"></div>
+      <button class="btn primary" value="close">Got it</button>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

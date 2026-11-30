@@ -1,0 +1,140 @@
+# Every morning: move <pool> questions onto empty dates, draft answers for the
+# next week using the Wikimedia sources in illion.xml, and open a pull request
+# so a human can review them (locally: `illion review`).
+#
+# One-time setup (repo Settings -> Actions -> General -> Workflow permissions):
+#   - "Read and write permissions"
+#   - tick "Allow GitHub Actions to create and approve pull requests"
+name: Daily autofill
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # 06:17 UTC daily (off the hour, when GitHub's scheduler is less busy)
+  workflow_dispatch:
+    inputs:
+      ahead:
+        description: "Fill today and this many days ahead"
+        default: "7"
+      refresh:
+        description: "Re-score questions that already have answers (reviewed/locked answers keep their tiers)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: daily-autofill
+  cancel-in-progress: false
+
+jobs:
+  autofill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+
+      # Wikimedia responses are cached between runs so we don't re-ask for the
+      # same numbers every day.
+      - uses: actions/cache@v4
+        with:
+          path: .illion-cache
+          key: wikimedia-${{ github.run_id }}
+          restore-keys: wikimedia-
+
+      - name: Build
+        run: go build -o illion ./cmd/illion
+
+      - name: Schedule pool questions onto empty dates
+        env:
+          AHEAD: ${{ inputs.ahead || '7' }}
+        run: |
+          case "$AHEAD" in ''|*[!0-9]*) echo "ahead must be a number"; exit 1 ;; esac
+          : > schedule.log
+          for dir in illions/*/; do
+            ./illion schedule --dir "$dir" --ahead "$AHEAD" 2>&1 | tee -a schedule.log
+          done
+
+      - name: Draft answers for upcoming days
+        env:
+          # Wikimedia asks API clients for a way to contact them.
+          ILLION_CONTACT: ${{ github.server_url }}/${{ github.repository }}
+          AHEAD: ${{ inputs.ahead || '7' }}
+          REFRESH: ${{ inputs.refresh || false }}
+        run: |
+          case "$AHEAD" in ''|*[!0-9]*) echo "ahead must be a number"; exit 1 ;; esac
+          flags="--ahead $AHEAD"
+          if [ "$REFRESH" = "true" ]; then flags="$flags --refresh"; fi
+          : > autofill.log
+          for dir in illions/*/; do
+            echo "::group::$dir"
+            ./illion autofill --dir "$dir" $flags 2>&1 | tee -a autofill.log
+            echo "::endgroup::"
+          done
+
+      - name: Validate
+        run: |
+          : > validate.log
+          for dir in illions/*/; do
+            ./illion validate --dir "$dir" | tee -a validate.log || true
+          done
+
+      - name: Write the pull request description
+        run: |
+          {
+            echo "The daily autofill scheduled pool questions and drafted answers for upcoming days from Wikimedia."
+            echo "New answers start with \`reviewed=\"false\"\`. The easiest way to check them: check out this branch and run \`illion review\`."
+            echo
+            echo "**Before merging**, for each new answers file:"
+            echo "- [ ] check the tiers look right (move anything that feels off)"
+            echo "- [ ] add a \`<note>\` to every elite answer saying why it's worth knowing"
+            echo "- [ ] add common \`<wrong>\` answers with a reason"
+            echo "- [ ] remove junk aliases, then set \`reviewed=\"true\"\`"
+            echo
+            echo "### Scheduled from the pool"
+            echo '```'
+            cat schedule.log
+            echo '```'
+            echo "### Autofill log"
+            echo '```'
+            cat autofill.log
+            echo '```'
+            echo "### Validation"
+            echo '```'
+            sed -E 's/^::(warning|error) file=([^:]*)::/\1: \2: /' validate.log
+            echo '```'
+          } > pr-body.md
+
+      - name: Open a pull request for review
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: autofill/daily
+          delete-branch: true
+          add-paths: |
+            illions/*/answers/*.xml
+            illions/*/questions.xml
+          commit-message: "Schedule questions and draft answers for upcoming days"
+          title: "Review scheduled questions and drafted answers"
+          body-path: pr-body.md
+
+      - name: Open an issue if the schedule is running out
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if grep -q "nothing is scheduled" validate.log; then
+            title="Question schedule is running out"
+            open=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq 'length')
+            if [ "$open" = "0" ]; then
+              {
+                echo "Add more \`<day>\`s or \`<pool>\` questions to questions.xml (until then, past questions are rerun):"
+                echo
+                sed -E 's/^::(warning|error) file=([^:]*)::/- \2: /' validate.log | grep "nothing is scheduled"
+              } > issue.md
+              gh issue create --title "$title" --body-file issue.md
+            fi
+          fi

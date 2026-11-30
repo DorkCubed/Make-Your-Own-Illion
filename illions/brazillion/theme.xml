@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  How Brazillion looks. Colours must be hex (#rgb or #rrggbb).
+  logo: an emoji, or image="logo.png" (a file in this folder).
+  fonts: CSS font stacks; import is an optional https:// stylesheet.
+-->
+<theme>
+  <logo emoji="⚽"/>
+  <fonts heading="'Archivo Black', system-ui, sans-serif"
+         body="system-ui, -apple-system, 'Segoe UI', sans-serif"
+         import="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;display=swap"/>
+  <colors>
+    <light background="#f3f8f0" surface="#ffffff" text="#0d2416" muted="#55705f" border="#d6e6d4"
+           accent="#009c3b" accentText="#ffffff" good="#0f8a3c" bad="#d23c3c"/>
+    <dark  background="#07170e" surface="#0f2618" text="#eef7ee" muted="#9bb8a3" border="#1f3d2a"
+           accent="#ffdf00" accentText="#0a1f10" good="#4cd38a" bad="#ff7a7a"/>
+  </colors>
+  <!-- One entry per tier in illion.xml: its colour and its emoji in the share text. -->
+  <tiers>
+    <tier id="common"   color="#9aa5a0" emoji="⚪"/>
+    <tier id="uncommon" color="#00a650" emoji="🟢"/>
+    <tier id="rare"     color="#2f6fe4" emoji="🔵"/>
+    <tier id="deep"     color="#8e44ad" emoji="🟣"/>
+    <tier id="elite"    color="#f2c200" emoji="🏆"/>
+  </tiers>
+  <share miss="❌" hashtag="#Brazillion"/>
+</theme>
