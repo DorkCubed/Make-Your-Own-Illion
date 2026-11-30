@@ -104,6 +104,9 @@ func (ill *Illion) rerun(date string) (*Puzzle, error) {
 
 // rerunSize is the configured number of rerun questions, or the size of a
 // typical (median) scheduled day.
+// QuestionsPerDay is <schedule questions>, or the size of a typical day.
+func (ill *Illion) QuestionsPerDay() int { return ill.rerunSize() }
+
 func (ill *Illion) rerunSize() int {
 	if n := ill.Config.Schedule.Questions; n > 0 {
 		return n

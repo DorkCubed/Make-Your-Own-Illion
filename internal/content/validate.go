@@ -8,6 +8,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/dorkcubed/Make-Your-Own-Illion/internal/i18n"
 	"github.com/dorkcubed/Make-Your-Own-Illion/internal/textnorm"
 )
 
@@ -118,8 +119,23 @@ func (v *validator) config() {
 		v.add(Error, f, "rarity curve=%v is too steep (use 0.3-1; 0.5 is a good default)", r.Curve)
 	}
 	for _, s := range r.Sources {
-		if s.Kind != "pageviews" && s.Kind != "clickstream" {
-			v.add(Error, f, "rarity source kind %q is not supported (use pageviews or clickstream)", s.Kind)
+		switch {
+		case s.Kind == "command" && strings.TrimSpace(s.Command) == "":
+			v.add(Error, f, "rarity source kind=\"command\" needs command=\"...\" (e.g. python3 rarity.py)")
+			continue
+		case s.Kind == "http" && !strings.HasPrefix(s.URL, "http://") && !strings.HasPrefix(s.URL, "https://"):
+			v.add(Error, f, "rarity source kind=\"http\" needs url=\"https://...\"")
+			continue
+		case s.Kind == "go" && s.Name == "":
+			v.add(Error, f, "rarity source kind=\"go\" needs the name it was registered under")
+			continue
+		case s.Hook():
+			if s.Weight < 0 {
+				v.add(Error, f, "rarity source %s weight can't be negative", s.Key())
+			}
+			continue
+		case s.Kind != "pageviews" && s.Kind != "clickstream":
+			v.add(Error, f, "rarity source kind %q is not supported (use pageviews, clickstream, command, http or go)", s.Kind)
 		}
 		if !project.MatchString(s.Project) {
 			v.add(Error, f, "rarity source project %q should look like en.wikipedia or pt.wikipedia", s.Project)
@@ -152,6 +168,15 @@ func (v *validator) config() {
 	}
 	if fb := c.Schedule.Fallback; fb != "rerun" && fb != "none" {
 		v.add(Error, f, "schedule fallback=%q must be rerun or none", fb)
+	}
+	if !i18n.Has(c.UI.Lang) {
+		v.add(Warning, f, "no built-in translation for ui lang=%q (have %s) - English is used for anything you don't override with <text>",
+			c.UI.Lang, strings.Join(i18n.Languages(), ", "))
+	}
+	for _, t := range c.UI.Texts {
+		if !i18n.Known(t.Key) {
+			v.add(Warning, f, "<text key=%q> isn't an interface string, so it does nothing", t.Key)
+		}
 	}
 }
 
@@ -189,6 +214,19 @@ func (v *validator) theme() {
 	}
 	if t.Fonts.Import != "" && !strings.HasPrefix(t.Fonts.Import, "https://") {
 		v.add(Error, f, "font import must be an https:// URL")
+	}
+	if f := t.Logo.Favicon; f != "" {
+		ext := strings.ToLower(filepath.Ext(f))
+		switch {
+		case strings.Contains(f, "..") || filepath.IsAbs(f):
+			v.add(Error, ThemeFile, "favicon must be a path inside the illion folder")
+		case ext != ".png" && ext != ".ico" && ext != ".svg":
+			v.add(Error, ThemeFile, "favicon should be a .png, .ico or .svg file")
+		default:
+			if _, err := os.Stat(filepath.Join(v.ill.Dir, f)); err != nil {
+				v.add(Error, ThemeFile, "favicon %q not found", f)
+			}
+		}
 	}
 	if t.Logo.Image != "" {
 		if strings.Contains(t.Logo.Image, "..") || filepath.IsAbs(t.Logo.Image) {
@@ -246,6 +284,9 @@ func (v *validator) questions() {
 		}
 		poolIDs[q.ID] = true
 		v.question("pool", q, true)
+		if pa := v.ill.PoolAnswers; (pa == nil || pa.Question(q.ID) == nil) && len(q.Candidates)+len(q.Sources) == 0 {
+			v.add(Warning, f, "pool/%s has no answers and no <candidates> to autofill from", q.ID)
+		}
 	}
 	if v.today != "" {
 		tomorrow := addDays(v.today, 1)

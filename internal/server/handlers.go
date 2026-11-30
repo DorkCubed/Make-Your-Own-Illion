@@ -3,9 +3,7 @@ package server
 import (
 	"context"
 	"encoding/json"
-	"html/template"
 	"net/http"
-	"path/filepath"
 	"sort"
 	"strings"
 	"unicode/utf8"
@@ -15,87 +13,6 @@ import (
 	"github.com/dorkcubed/Make-Your-Own-Illion/internal/match"
 	"github.com/dorkcubed/Make-Your-Own-Illion/internal/store"
 )
-
-// ------------------------------------------------------------------ page
-
-type pageData struct {
-	Name       string
-	Tagline    string
-	LogoEmoji  string
-	LogoImage  bool
-	FontImport string
-	Vars       template.CSS
-}
-
-func (s *Server) handleIndex(w http.ResponseWriter, r *http.Request) {
-	ill, _ := s.snapshot()
-	player(w, r)
-	t := ill.Theme
-	data := pageData{
-		Name:      ill.Config.Name,
-		Tagline:   ill.Config.Tagline,
-		LogoEmoji: t.Logo.Emoji,
-		LogoImage: t.Logo.Image != "",
-		Vars:      template.CSS(cssVars(ill)),
-	}
-	if strings.HasPrefix(t.Fonts.Import, "https://") {
-		data.FontImport = t.Fonts.Import
-	}
-	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	if err := s.tmpl.Execute(w, data); err != nil {
-		s.opts.Logger.Printf("index: %v", err)
-	}
-}
-
-// cssVars turns theme.xml into CSS custom properties. Anything that isn't a
-// plain hex colour / font list falls back to the default theme, so a typo in
-// theme.xml can never inject CSS.
-func cssVars(ill *content.Illion) string {
-	def := content.DefaultTheme()
-	t := ill.Theme
-	var b strings.Builder
-	palette := func(p, fallback content.Palette) {
-		pf, ff := p.Fields(), fallback.Fields()
-		for i, kv := range pf {
-			v := kv[1]
-			if !content.IsHexColor(v) {
-				v = ff[i][1]
-			}
-			b.WriteString("--" + kv[0] + ":" + v + ";")
-		}
-	}
-	font := func(v, fallback string) string {
-		if content.IsFontStack(v) {
-			return v
-		}
-		return fallback
-	}
-	b.WriteString(":root{")
-	palette(t.Light, def.Light)
-	b.WriteString("--font-heading:" + font(t.Fonts.Heading, def.Fonts.Heading) + ";")
-	b.WriteString("--font-body:" + font(t.Fonts.Body, def.Fonts.Body) + ";")
-	for _, tier := range ill.Config.Tiers {
-		c := t.TierStyle(tier.ID).Color
-		if !content.IsHexColor(c) {
-			c = "#888888"
-		}
-		b.WriteString("--tier-" + tier.ID + ":" + c + ";")
-	}
-	b.WriteString("}@media (prefers-color-scheme: dark){:root{")
-	palette(t.Dark, def.Dark)
-	b.WriteString("}}")
-	return b.String()
-}
-
-func (s *Server) handleLogo(w http.ResponseWriter, r *http.Request) {
-	ill, _ := s.snapshot()
-	img := ill.Theme.Logo.Image
-	if img == "" || strings.Contains(img, "..") || filepath.IsAbs(img) {
-		http.NotFound(w, r)
-		return
-	}
-	http.ServeFile(w, r, filepath.Join(ill.Dir, img))
-}
 
 // ------------------------------------------------------------------- API
 
@@ -176,6 +93,7 @@ func (s *Server) resolveDate(w http.ResponseWriter, ill *content.Illion, raw str
 		}
 		writeJSON(w, http.StatusNotFound, map[string]string{
 			"error":  "There's no puzzle for " + date + " (yet).",
+			"code":   "no_puzzle",
 			"latest": latest,
 		})
 		return "", false
@@ -473,7 +391,7 @@ func (s *Server) handleGuess(w http.ResponseWriter, r *http.Request) {
 		input = string([]rune(input)[:100])
 	}
 	if input == "" && !req.TimedOut && !req.GiveUp {
-		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "type an answer"})
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "type an answer", "code": "empty"})
 		return
 	}
 
@@ -489,7 +407,7 @@ func (s *Server) handleGuess(w http.ResponseWriter, r *http.Request) {
 	}
 	st := stateOf(all, q.ID, rules)
 	if st.ended {
-		writeJSON(w, http.StatusConflict, map[string]string{"error": "this question is over"})
+		writeJSON(w, http.StatusConflict, map[string]string{"error": "this question is over", "code": "question_over"})
 		return
 	}
 	now := s.opts.Now()
@@ -613,7 +531,7 @@ func (s *Server) handleReveal(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if date == s.today(ill) && !finished(day, mine, ill.Config.Rules) {
-		writeJSON(w, http.StatusForbidden, map[string]string{"error": "finish today's puzzle first"})
+		writeJSON(w, http.StatusForbidden, map[string]string{"error": "finish today's puzzle first", "code": "finish_first"})
 		return
 	}
 	yours := map[string]bool{}
@@ -665,7 +583,7 @@ func (s *Server) handleReveal(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) fail(w http.ResponseWriter, err error) {
 	s.opts.Logger.Printf("error: %v", err)
-	writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "something went wrong"})
+	writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "something went wrong", "code": "generic"})
 }
 
 func writeJSON(w http.ResponseWriter, status int, v any) {

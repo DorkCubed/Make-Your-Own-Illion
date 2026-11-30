@@ -313,3 +313,54 @@ func copyDir(t *testing.T, src, dst string) {
 		t.Fatal(err)
 	}
 }
+
+func TestHubServesSeveralGames(t *testing.T) {
+	root := t.TempDir()
+	copyDir(t, sample, filepath.Join(root, "brazillion"))
+	copyDir(t, sample, filepath.Join(root, "other"))
+	cfgPath := filepath.Join(root, "other", "illion.xml")
+	raw, _ := os.ReadFile(cfgPath)
+	cfg := strings.Replace(string(raw), `<illion name="Brazillion"`, `<illion name="Brasilhão"`, 1)
+	cfg = strings.Replace(cfg, `</illion>`, `<ui lang="pt"><text key="play">Bora!</text></ui></illion>`, 1)
+	os.WriteFile(cfgPath, []byte(cfg), 0o644)
+
+	hub, err := NewHub(root, t.TempDir(), Options{Today: "2026-11-30", Logger: log.New(io.Discard, "", 0)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer hub.Close()
+	ts := httptest.NewServer(hub.Handler())
+	defer ts.Close()
+	c := client()
+	c.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+
+	body := func(path string) (int, string) {
+		resp, err := c.Get(ts.URL + path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer resp.Body.Close()
+		b, _ := io.ReadAll(resp.Body)
+		return resp.StatusCode, string(b)
+	}
+	if code, page := body("/"); code != 200 || !strings.Contains(page, `href="brazillion/"`) || !strings.Contains(page, `href="brasilhao/"`) {
+		t.Fatalf("index = %d\n%s", code, page)
+	}
+	if code, _ := body("/brasilhao"); code != http.StatusMovedPermanently {
+		t.Errorf("/brasilhao = %d, want a redirect to the trailing-slash URL", code)
+	}
+	code, page := body("/brasilhao/")
+	if code != 200 || !strings.Contains(page, `lang="pt"`) || !strings.Contains(page, "Bora!") || !strings.Contains(page, "Como jogar") {
+		t.Fatalf("Portuguese game page = %d", code)
+	}
+	if !strings.Contains(page, `content="http://`+strings.TrimPrefix(ts.URL, "http://")+`/brasilhao/og.png"`) {
+		t.Errorf("og:image should be an absolute URL under the game's prefix")
+	}
+	var day dayJSON
+	if code := getJSON(t, c, ts.URL+"/brazillion/api/day", &day); code != 200 || day.Game.Name != "Brazillion" {
+		t.Fatalf("brazillion api = %d %+v", code, day.Game)
+	}
+	if code, png := body("/brazillion/og.png"); code != 200 || !strings.HasPrefix(png, "\x89PNG") {
+		t.Errorf("og.png = %d", code)
+	}
+}

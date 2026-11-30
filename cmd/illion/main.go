@@ -1,11 +1,20 @@
 // Command illion builds and serves rarity trivia games ("illions").
 //
+// Run `illion` with no arguments: the first time it walks you through setup,
+// after that it starts your games.
+//
+//	illion setup                              set up hosting, the admin page and your game
+//	illion start                              run everything configured by setup
+//	illion questions add                      add a question (answers are filled automatically)
+//	illion service install                    run as a system service (Linux)
+//
 //	illion new       <dir> --name Myillion    scaffold a new illion
 //	illion validate  --dir <dir>              check every file for mistakes
 //	illion schedule  --dir <dir>              move pool questions onto empty dates
 //	illion autofill  --dir <dir> [--ahead 7]  draft answers/<date>.xml from questions.xml
 //	illion review    --dir <dir>              edit drafted answers in your browser
 //	illion serve     --dir <dir>              play it at http://localhost:8080
+//	illion export    --dir <dir> --out site   write a static website (GitHub Pages etc.)
 //	illion report    --dir <dir> --date D     predicted vs actual tiers, and missed answers
 package main
 
@@ -25,6 +34,7 @@ import (
 
 	"github.com/dorkcubed/Make-Your-Own-Illion/internal/autofill"
 	"github.com/dorkcubed/Make-Your-Own-Illion/internal/content"
+	"github.com/dorkcubed/Make-Your-Own-Illion/internal/export"
 	"github.com/dorkcubed/Make-Your-Own-Illion/internal/report"
 	"github.com/dorkcubed/Make-Your-Own-Illion/internal/review"
 	"github.com/dorkcubed/Make-Your-Own-Illion/internal/scaffold"
@@ -33,17 +43,27 @@ import (
 	"github.com/dorkcubed/Make-Your-Own-Illion/internal/wiki"
 )
 
-const version = "0.2.0"
+const version = "0.4.0"
 
 const usage = `illion - build your own rarity trivia game
 
-Usage:
+Getting started:
+  illion                             first run: set up; afterwards: start your games
+  illion setup                       set up (or change) hosting, the admin page and your games
+  illion start                       run everything setup configured
+  illion questions add               add a question - its answers are filled in automatically
+  illion questions list              what's waiting in the pool
+  illion service install|uninstall|status   run illion as a system service (Linux, systemd)
+
+Tools:
+  illion maintain [--dir D]          schedule pool questions for today/tomorrow and fill answers
   illion new <dir> --name <Name>     scaffold a new illion
   illion validate [--dir D]          check an illion for mistakes
   illion schedule [--dir D]          move <pool> questions onto empty dates
   illion autofill [--dir D] [flags]  draft answers from questions.xml using Wikimedia
   illion review [--dir D]            check and edit drafted answers in your browser
-  illion serve [--dir D] [flags]     run the game
+  illion serve [--dir D] [flags]     run the game (or every game in a folder)
+  illion export [--dir D] --out site write a static website (GitHub Pages etc.)
   illion report [--dir D] --date D   predicted vs actual tiers, source accuracy, missed answers
   illion misses --date D             just the missed answers
   illion version
@@ -53,13 +73,24 @@ Run "illion <command> -h" for a command's flags.
 
 func main() {
 	log.SetFlags(0)
-	if len(os.Args) < 2 {
-		fmt.Fprint(os.Stderr, usage)
-		os.Exit(2)
+	cmd, args := "", []string(nil)
+	if len(os.Args) >= 2 {
+		cmd, args = os.Args[1], os.Args[2:]
 	}
-	cmd, args := os.Args[1], os.Args[2:]
 	var err error
 	switch cmd {
+	case "":
+		err = cmdDefault()
+	case "setup":
+		err = cmdSetup(args)
+	case "start":
+		err = cmdStart(args)
+	case "service":
+		err = cmdService(args)
+	case "questions":
+		err = cmdQuestions(args)
+	case "maintain":
+		err = cmdMaintain(args)
 	case "new":
 		err = cmdNew(args)
 	case "validate", "lint":
@@ -72,6 +103,8 @@ func main() {
 		err = cmdReview(args)
 	case "report":
 		err = cmdReport(args)
+	case "export":
+		err = cmdExport(args)
 	case "serve":
 		err = cmdServe(args)
 	case "misses":
@@ -286,6 +319,73 @@ func cmdReview(args []string) error {
 	return nil
 }
 
+// ---------------------------------------------------------------- export
+
+func cmdExport(args []string) error {
+	fs := flag.NewFlagSet("export", flag.ExitOnError)
+	dir := fs.String("dir", defaultDir(), "an illion folder, or a folder of illions")
+	out := fs.String("out", "site", "folder to write the website into")
+	through := fs.String("through", "", "last date to publish (default: today in each game's timezone) - never publish the future")
+	force := fs.Bool("force", false, "export even if validation finds errors")
+	fs.Parse(args)
+
+	var dirs []string
+	single := false
+	if _, err := os.Stat(filepath.Join(*dir, content.ConfigFile)); err == nil {
+		dirs, single = []string{*dir}, true
+	} else {
+		var err error
+		if dirs, err = server.FindIllions(*dir); err != nil {
+			return err
+		}
+	}
+	for _, d := range dirs {
+		ill, err := content.Load(d)
+		if err != nil {
+			return err
+		}
+		day := *through
+		if day == "" {
+			day = ill.Today(time.Now())
+		}
+		if issues := ill.Validate(day); content.HasErrors(issues) && !*force {
+			for _, i := range issues {
+				if i.Level == content.Error {
+					fmt.Println(i)
+				}
+			}
+			return fmt.Errorf("%s has errors - fix them or pass --force", d)
+		}
+	}
+	opts := export.Options{Through: *through}
+	var results []export.Result
+	if single {
+		ill, err := content.Load(*dir)
+		if err != nil {
+			return err
+		}
+		r, err := export.Game(ill, *out, opts)
+		if err != nil {
+			return err
+		}
+		results = append(results, r)
+	} else {
+		var err error
+		if results, err = export.All(*dir, *out, opts); err != nil {
+			return err
+		}
+	}
+	for _, r := range results {
+		days := "days"
+		if r.Days == 1 {
+			days = "day"
+		}
+		fmt.Printf("%s: %d %s (latest %s) -> %s\n", r.Name, r.Days, days, r.Last, filepath.ToSlash(r.Dir))
+	}
+	fmt.Printf("\nUpload %s to any static host, or try it locally:  python -m http.server -d %s\n", filepath.ToSlash(*out), filepath.ToSlash(*out))
+	return nil
+}
+
 // ---------------------------------------------------------------- report
 
 func cmdReport(args []string) error {
@@ -318,9 +418,10 @@ func cmdReport(args []string) error {
 
 func cmdServe(args []string) error {
 	fs := flag.NewFlagSet("serve", flag.ExitOnError)
-	dir := fs.String("dir", defaultDir(), "illion folder")
+	dir := fs.String("dir", defaultDir(), "an illion folder, or a folder of illions to serve them all")
 	addr := fs.String("addr", "", "listen address (default :$PORT or :8080)")
-	db := fs.String("db", "illion.db", "SQLite file for guesses and player data")
+	db := fs.String("db", "illion.db", "SQLite file for guesses and player data (one game)")
+	data := fs.String("data", "data", "folder for each game's SQLite file (several games)")
 	today := fs.String("today", "", "pin today to a date (YYYY-MM-DD) - handy for previews")
 	fs.Parse(args)
 
@@ -330,16 +431,34 @@ func cmdServe(args []string) error {
 			*addr = ":" + p
 		}
 	}
-	st, err := store.Open(*db)
-	if err != nil {
-		return err
+	opts := server.Options{Today: *today}
+	var handler http.Handler
+	what := *dir
+	if _, err := os.Stat(filepath.Join(*dir, content.ConfigFile)); err == nil {
+		st, err := store.Open(*db)
+		if err != nil {
+			return err
+		}
+		defer st.Close()
+		srv, err := server.New(*dir, st, opts)
+		if err != nil {
+			return err
+		}
+		handler = srv.Handler()
+	} else {
+		hub, err := server.NewHub(*dir, *data, opts)
+		if err != nil {
+			return err
+		}
+		defer hub.Close()
+		handler = hub.Handler()
+		var names []string
+		for _, g := range hub.Games() {
+			names = append(names, "/"+g.Slug+"/")
+		}
+		what = fmt.Sprintf("%d games (%s)", len(names), strings.Join(names, ", "))
 	}
-	defer st.Close()
-	srv, err := server.New(*dir, st, server.Options{Today: *today})
-	if err != nil {
-		return err
-	}
-	hs := &http.Server{Addr: *addr, Handler: srv.Handler(), ReadHeaderTimeout: 10 * time.Second}
+	hs := &http.Server{Addr: *addr, Handler: handler, ReadHeaderTimeout: 10 * time.Second}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
 	go func() {
@@ -352,7 +471,7 @@ func cmdServe(args []string) error {
 	if strings.HasPrefix(host, ":") {
 		host = "localhost" + host
 	}
-	log.Printf("serving %s on http://%s (Ctrl+C to stop)", *dir, host)
+	log.Printf("serving %s on http://%s (Ctrl+C to stop)", what, host)
 	if err := hs.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}

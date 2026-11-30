@@ -71,4 +71,11 @@
     first played in the last `cooldown` days.
   -->
   <schedule fallback="rerun" questions="3" cooldown="7"/>
+
+  <!--
+    The page's language: en, pt or es are built in. Override any line with
+    <text key="...">, e.g. <text key="play">Kick off</text>. The keys are in
+    internal/i18n/locales/en.json. Tier labels above are yours to translate.
+  -->
+  <ui lang="en"/>
 </illion>

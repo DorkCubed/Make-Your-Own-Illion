@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily rarity games</title>
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root { --bg: #f7f7f5; --surface: #fff; --text: #1b1b1f; --muted: #64646e; --border: #e2e2e6; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #111114; --surface: #1c1c21; --text: #f1f1f4; --muted: #a0a0ab; --border: #2e2e36; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 640px; margin: 0 auto; padding: 32px 16px 48px; }
+    h1 { font-size: 1.6rem; margin: 0 0 4px; }
+    p { margin: 0 0 20px; color: var(--muted); }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    a.game { display: flex; gap: 16px; align-items: center; padding: 16px 18px; border-radius: 16px; text-decoration: none;
+      color: inherit; background: var(--surface); border: 1px solid var(--border); border-left: 6px solid var(--accent); }
+    a.game:hover { transform: translateY(-1px); }
+    a.game:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .emoji { font-size: 2rem; width: 2.5rem; text-align: center; }
+    .name { font-weight: 800; font-size: 1.2rem; }
+    .tag { color: var(--muted); font-size: 0.95rem; }
+    footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 32px; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Daily rarity games</h1>
+    <p>Name something - the rarer your answer, the more it scores.</p>
+    <ul>
+      {{range .}}
+      <li><a class="game" href="{{.Slug}}/" style="--accent: {{.Accent}}">
+        <span class="emoji" aria-hidden="true">{{.Emoji}}</span>
+        <span><span class="name">{{.Name}}</span><br><span class="tag">{{.Tagline}}</span></span>
+      </a></li>
+      {{end}}
+    </ul>
+    <footer>
+      Built with <a href="https://github.com/dorkcubed/Make-Your-Own-Illion" rel="noopener">Make-Your-Own-Illion</a>
+      · inspired by <a href="https://krillion.io" rel="noopener">Krillion</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -25,9 +25,37 @@
 - **Review:** `illion review`, a local page for checking and editing answers
 - **License:** GPL-3.0-or-later
 
+## ✅ v0.3: Polish and deployment
+- **Static export:** `illion export`, with a JavaScript port of the matcher that runs in the
+  browser and is parity-tested against Go on 1,467 inputs, plus a GitHub Pages workflow
+- **Several games, one server:** `illion serve --dir illions` serves each at `/<name>/` with an
+  index page, each game with its own database
+- **Translations:** English, Brazilian Portuguese and Spanish, with per-line overrides in `illion.xml`
+- **Link previews:** an image drawn from the theme, plus Open Graph and Twitter tags
+- **Deployment:** a guide covering Pages and your own machine
+
+## ✅ v0.4: Ready for real people
+- **Setup:** `illion setup` walks through hosting and the admin secrets, and creates or edits
+  games. Running `illion` for the first time starts it.
+- **Self-hosting:** behind your own proxy, or automatic HTTPS from Let's Encrypt (after checking
+  DNS), installed with `illion service install` (systemd). It keeps a size-limited log, and API
+  keys stay in environment variables.
+- **Hands-off questions:** `illion questions add` fills answers straight away; the pool is played
+  oldest-first, short days catch leftovers, then reruns. The server prepares today and tomorrow
+  every hour.
+- **Admin page:** a secret link plus a password, rate-limited logins, tabs (upcoming, past,
+  waiting pool, all questions, add), lists of 20, filtering, editing pool answers, and removing
+  pool questions
+- **Your own rarity sources:** hooks via a command, HTTP or Go. They return numbers, tiers or
+  notes, with Reddit and Claude examples.
+- **One writer at a time:** self-hosted games can push hourly to a private repo; Pages games
+  are fully automated by one workflow (optional review PRs)
+- **Favicon** setting; the Dockerfile was dropped in favour of the single binary as a service
+
 ## Next
 - **Optional AI familiarity source:** "what % of people would name X?", with an API key
 - **Reddit mentions** (official API, cached) and **word-frequency lists** for word questions
 - **Automatic weight tuning** from `illion report` correlations across many days
-- **Static export** (e.g. GitHub Pages), which trades hidden answers and player data for free hosting
-- **Multiple illions on one server,** preview images for shared links, translations
+- **Hiding answers in static exports:** answers could be stored hashed, at the cost of typo
+  tolerance before the reveal
+- **Per-result share images** ("I scored 245 on Brazillion #12")

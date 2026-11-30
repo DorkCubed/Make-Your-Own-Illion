@@ -19,8 +19,14 @@ type Illion struct {
 	Theme     Theme
 	Questions QuestionsFile
 	Answers   map[string]*AnswersFile // keyed by date
-	Location  *time.Location
+	// PoolAnswers holds answers for <pool> questions (answers/pool.xml), so
+	// questions are ready to play the moment they're scheduled.
+	PoolAnswers *AnswersFile
+	Location    *time.Location
 }
+
+// PoolDate is the "date" of answers/pool.xml.
+const PoolDate = "pool"
 
 // File names inside an illion folder.
 const (
@@ -85,6 +91,10 @@ func Load(dir string) (*Illion, error) {
 		af.trim()
 		if af.Date == "" {
 			af.Date = strings.TrimSuffix(e.Name(), ".xml")
+		}
+		if af.Date == PoolDate {
+			ill.PoolAnswers = &af
+			continue
 		}
 		ill.Answers[af.Date] = &af
 	}

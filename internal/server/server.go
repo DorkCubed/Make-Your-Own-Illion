@@ -7,7 +7,6 @@ import (
 	"embed"
 	"encoding/hex"
 	"fmt"
-	"html/template"
 	"io/fs"
 	"log"
 	"net/http"
@@ -41,7 +40,6 @@ type Server struct {
 	dir   string
 	store *store.Store
 	opts  Options
-	tmpl  *template.Template
 
 	mu          sync.Mutex // guards everything below, and serialises guesses
 	ill         *content.Illion
@@ -55,6 +53,10 @@ type Server struct {
 	settledMu  sync.Mutex
 	settledFor *content.Illion
 	settled    map[string]map[string]map[string]game.Scored // date -> question -> answer
+
+	ogMu  sync.Mutex
+	ogFor *content.Illion
+	ogPNG []byte
 }
 
 // New loads the illion and prepares the server.
@@ -65,11 +67,7 @@ func New(dir string, st *store.Store, opts Options) (*Server, error) {
 	if opts.Logger == nil {
 		opts.Logger = log.Default()
 	}
-	tmpl, err := template.ParseFS(webFS, "web/index.html")
-	if err != nil {
-		return nil, err
-	}
-	s := &Server{dir: dir, store: st, opts: opts, tmpl: tmpl}
+	s := &Server{dir: dir, store: st, opts: opts}
 	if err := s.reload(true); err != nil {
 		return nil, err
 	}
@@ -82,7 +80,9 @@ func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", s.handleIndex)
 	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServerFS(static)))
-	mux.HandleFunc("GET /logo", s.handleLogo)
+	mux.HandleFunc("GET /logo/{name}", s.handleLogo)
+	mux.HandleFunc("GET /favicon/{name}", s.handleFavicon)
+	mux.HandleFunc("GET /og.png", s.handleOG)
 	mux.HandleFunc("GET /api/day", s.handleDay)
 	mux.HandleFunc("GET /api/days", s.handleDays)
 	mux.HandleFunc("POST /api/start", s.handleStart)

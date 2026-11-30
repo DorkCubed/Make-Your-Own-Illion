@@ -24,6 +24,15 @@ jobs:
       - name: Test
         run: go test ./...
 
+      # The static export judges answers in the browser with a JavaScript
+      # port of the matcher; it must agree with the Go one.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test the in-browser matcher
+        run: node --test internal/server/jstest/local.test.mjs
+
       - name: Validate every illion
         # Problems show up as annotations on the offending file.
         run: |
