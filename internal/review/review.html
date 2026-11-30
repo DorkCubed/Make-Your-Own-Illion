@@ -68,6 +68,9 @@
   form.add label { display: grid; gap: 4px; font-weight: 600; }
   form.add label span { font-weight: 400; color: var(--muted); font-size: 12px; }
   .search { max-width: 280px; }
+  .runway { padding: 10px 20px; background: color-mix(in srgb, var(--warn) 16%, var(--surface)); border-bottom: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); }
+  .runway.empty { background: color-mix(in srgb, var(--bad) 14%, var(--surface)); border-bottom-color: color-mix(in srgb, var(--bad) 40%, transparent); }
+  .runway a { color: inherit; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -79,6 +82,7 @@
   <form id="logout" method="post" hidden><button>Sign out</button></form>
 </header>
 <nav class="tabs" id="tabs"></nav>
+<div id="runway" class="runway" role="alert" hidden></div>
 <main id="main"><div class="empty muted">Loading…</div></main>
 <script>
 (() => {
@@ -180,10 +184,25 @@
     } }, `${errors.length} errors · ${warnings.length} warnings`);
     $('summary').replaceChildren(h('span', { class: `badge ${errors.length ? 'bad' : 'good'}` }, errors.length ? 'needs fixing' : 'valid'), ' ', toggle,
       h('span', { class: 'muted' }, ` · today ${o.today} · ${o.perDay} a day`));
+    renderRunway(o.runway);
     $('logout').hidden = !o.auth;
     $('logout').action = `/${location.pathname.split('/')[1]}/logout`;
     $('maintain').hidden = !o.canAutofill;
     return true;
+  }
+
+  // A banner when fewer than warnBelow days have new questions left.
+  function renderRunway(r) {
+    const el = $('runway');
+    el.hidden = !(r && r.warn);
+    if (el.hidden) return;
+    const add = h('a', { href: '#add', onclick: (e) => { e.preventDefault(); go('add'); } }, 'Add questions →');
+    const fmt = (d) => new Date(d + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+    el.className = `runway${r.days === 0 ? ' empty' : ''}`;
+    el.replaceChildren(r.days === 0
+      ? h('span', {}, h('strong', {}, 'No new questions left. '), 'Players are getting reruns of past questions until you add more. ', add)
+      : h('span', {}, h('strong', {}, `Only ${r.days} day${r.days === 1 ? '' : 's'} of new questions left`),
+        ` (through ${fmt(r.last)}). After that, players get reruns of past questions. `, add));
   }
 
   function renderTabs() {

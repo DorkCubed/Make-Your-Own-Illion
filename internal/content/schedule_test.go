@@ -111,3 +111,20 @@ func TestAppendToPool(t *testing.T) {
 		t.Fatalf("no-pool file: %v\n%s", err, out3)
 	}
 }
+
+func TestQuestionRunway(t *testing.T) {
+	ill := &Illion{Config: Config{Schedule: Schedule{Questions: 2}}}
+	ill.Questions.Days = []Day{{Date: "2030-01-01"}, {Date: "2030-01-02"}, {Date: "2030-01-05"}}
+	if days, last := ill.QuestionRunway("2030-01-01"); days != 2 || last != "2030-01-02" {
+		t.Errorf("no pool: %d %s", days, last)
+	}
+	// Three pool questions at two a day fill the 3rd and (a short) 4th, which
+	// joins up with the scheduled 5th.
+	ill.Questions.Pool = []Question{{ID: "a"}, {ID: "b"}, {ID: "c"}}
+	if days, last := ill.QuestionRunway("2030-01-01"); days != 5 || last != "2030-01-05" {
+		t.Errorf("with pool: %d %s", days, last)
+	}
+	if days, _ := ill.QuestionRunway("2030-02-01"); days != 2 {
+		t.Errorf("past the schedule, only the pool counts: %d", days)
+	}
+}

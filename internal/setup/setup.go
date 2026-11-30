@@ -282,30 +282,40 @@ func (w *Wizard) games(ctx context.Context, s *site.Site, res *Result) error {
 	p := w.P
 	p.Say("\n── 2. Your game ──")
 	dirs, _ := server.FindIllions(w.GamesDir)
-	var options []string
-	def := 0
-	for i, d := range dirs {
-		g, err := ReadGame(d)
-		if err != nil {
-			options = append(options, filepath.Base(d)+" (has errors)")
-			continue
-		}
-		options = append(options, fmt.Sprintf("Use %s %s (%s)", g.Emoji, g.Name, filepath.ToSlash(d)))
-		if filepath.Base(d) == "brazillion" {
-			def = i
-		}
-	}
-	options = append(options, "Make a new illion")
-	choice := p.Choose("Which game?", options, def)
-	if choice == len(dirs) {
+	var dir string
+	switch len(dirs) {
+	case 0:
+		// Nothing to choose from: make one.
+		p.Say("There are no games in %s yet, so let's make one.", filepath.ToSlash(w.GamesDir))
 		dir, err := w.newGame(ctx, s)
 		res.Created, res.GamesDirty = dir, err == nil
 		if err == nil {
 			w.afterNewGame(s)
 		}
 		return err
+	case 1:
+		// Only one game: use it without asking.
+		dir = dirs[0]
+		if g, err := ReadGame(dir); err == nil {
+			p.Say("Your game is %s %s (%s).", g.Emoji, g.Name, filepath.ToSlash(dir))
+		}
+		p.Say("(To add another illion later, run `illion setup` again.)")
+	default:
+		var options []string
+		def := 0
+		for i, d := range dirs {
+			g, err := ReadGame(d)
+			if err != nil {
+				options = append(options, filepath.Base(d)+" (has errors)")
+				continue
+			}
+			options = append(options, fmt.Sprintf("%s %s (%s)", g.Emoji, g.Name, filepath.ToSlash(d)))
+			if filepath.Base(d) == "brazillion" {
+				def = i
+			}
+		}
+		dir = dirs[p.Choose("Which game do you want to set up?", options, def)]
 	}
-	dir := dirs[choice]
 	if !p.YesNo("Change its settings (name, emoji, questions per day…)?", false) {
 		return w.setPagesURL(s, dir, res)
 	}
