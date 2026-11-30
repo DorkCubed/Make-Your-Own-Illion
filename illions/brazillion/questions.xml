@@ -11,8 +11,14 @@
   <candidate wiki="..."> picks the Wikipedia article whose pageviews best
   represent the answer *in this question's context*: for "a country Brazil beat
   in a final", the article about that final, not about the country.
+  <context> is the article that represents the whole question; the clickstream
+  source counts clicks from it to each answer.
   <source kind="wikipedia-category" name="Category:..."/> pulls every article
   in a category as candidates.
+
+  <pool> holds questions without a date. `illion schedule` (and the daily
+  GitHub Action) moves them onto empty dates. Dates with nothing scheduled
+  rerun a random mix of past questions instead.
 -->
 <questions>
 
@@ -47,6 +53,7 @@
     <question id="libertadores-br">
       <prompt>Name a Brazilian club that has won the Copa Libertadores</prompt>
       <hint>Any year up to 2025.</hint>
+      <context>Copa Libertadores</context>
       <candidates>
         <candidate wiki="Santos FC">Santos</candidate>
         <candidate wiki="Cruzeiro Esporte Clube">Cruzeiro</candidate>
@@ -64,6 +71,7 @@
     </question>
     <question id="final-opponents">
       <prompt>Name a country Brazil beat in a men's World Cup final</prompt>
+      <context>FIFA World Cup final</context>
       <candidates>
         <candidate wiki="1958 FIFA World Cup final">Sweden</candidate>
         <candidate wiki="1962 FIFA World Cup final">Czechoslovakia</candidate>
@@ -74,6 +82,7 @@
     <question id="wc-managers">
       <prompt>Name a manager who won the men's World Cup with Brazil</prompt>
       <hint>1958 to 2002.</hint>
+      <context>List of Brazil national football team managers</context>
       <candidates>
         <candidate aliases="Feola">Vicente Feola</candidate>
         <candidate aliases="Aymoré">Aymoré Moreira</candidate>
@@ -83,5 +92,49 @@
       </candidates>
     </question>
   </day>
+
+  <pool>
+    <question id="brazil-ballon-dor">
+      <prompt>Name a Brazilian who won the Ballon d'Or</prompt>
+      <hint>Up to 2025.</hint>
+      <context>Ballon d'Or</context>
+      <candidates>
+        <candidate wiki="Ronaldo (Brazilian footballer)" aliases="Ronaldo Nazário|R9">Ronaldo</candidate>
+        <candidate>Rivaldo</candidate>
+        <candidate aliases="Ronaldinho Gaúcho">Ronaldinho</candidate>
+        <candidate>Kaká</candidate>
+      </candidates>
+    </question>
+    <question id="wc2014-cities">
+      <prompt>Name a host city of the 2014 World Cup</prompt>
+      <context>2014 FIFA World Cup</context>
+      <candidates>
+        <candidate aliases="Rio">Rio de Janeiro</candidate>
+        <candidate>São Paulo</candidate>
+        <candidate>Brasília</candidate>
+        <candidate aliases="BH">Belo Horizonte</candidate>
+        <candidate>Fortaleza</candidate>
+        <candidate wiki="Salvador, Bahia">Salvador</candidate>
+        <candidate>Recife</candidate>
+        <candidate>Porto Alegre</candidate>
+        <candidate>Curitiba</candidate>
+        <candidate>Manaus</candidate>
+        <candidate wiki="Natal, Rio Grande do Norte">Natal</candidate>
+        <candidate>Cuiabá</candidate>
+      </candidates>
+    </question>
+    <question id="wc-captains">
+      <prompt>Name a captain who lifted the World Cup for Brazil</prompt>
+      <hint>1958 to 2002.</hint>
+      <context>Brazil national football team</context>
+      <candidates>
+        <candidate wiki="Hilderaldo Bellini">Bellini</candidate>
+        <candidate>Mauro Ramos</candidate>
+        <candidate wiki="Carlos Alberto Torres">Carlos Alberto</candidate>
+        <candidate>Dunga</candidate>
+        <candidate>Cafu</candidate>
+      </candidates>
+    </question>
+  </pool>
 
 </questions>

@@ -25,30 +25,34 @@ import (
 var ErrNotFound = errors.New("not found")
 
 // Version is sent in the User-Agent.
-const Version = "0.1"
+const Version = "0.2"
 
 // Client is a polite, caching Wikimedia client.
 type Client struct {
 	HTTP      *http.Client
+	Dumps     *http.Client // no overall timeout: dumps are big and streamed
 	UserAgent string
 	CacheDir  string        // "" disables the cache
 	TTL       time.Duration // how long cached responses stay fresh
-	Project   string        // e.g. "en.wikipedia"
+	DumpsURL  string        // where clickstream dumps live
+	Log       io.Writer     // progress for long downloads
 }
 
 // NewClient builds a client. contact should be a URL or email someone at
 // Wikimedia could use to reach the operator if the client misbehaves.
-func NewClient(project, contact, cacheDir string) *Client {
+func NewClient(contact, cacheDir string) *Client {
 	ua := "illion-autofill/" + Version
 	if contact != "" {
 		ua += " (" + contact + ")"
 	}
 	return &Client{
 		HTTP:      &http.Client{Timeout: 30 * time.Second},
+		Dumps:     &http.Client{},
 		UserAgent: ua,
 		CacheDir:  cacheDir,
 		TTL:       7 * 24 * time.Hour,
-		Project:   project,
+		DumpsURL:  "https://dumps.wikimedia.org/other/clickstream",
+		Log:       io.Discard,
 	}
 }
 

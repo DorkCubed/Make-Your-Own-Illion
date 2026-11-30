@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Illion review</title>
+<style>
+  :root {
+    --bg: #f5f5f3; --surface: #fff; --text: #1c1c20; --muted: #6a6a74; --border: #e0e0e5;
+    --accent: #3d5afe; --accent-text: #fff; --bad: #c93c3c; --warn: #b7791f; --good: #1f9d55;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111114; --surface: #1b1b20; --text: #efeff3; --muted: #9d9daa; --border: #2d2d35;
+      --accent: #8c9eff; --accent-text: #111; --bad: #ff7a7a; --warn: #f6c05c; --good: #4cd38a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--border); background: var(--surface); position: sticky; top: 0; z-index: 2; }
+  header h1 { font-size: 16px; margin: 0; }
+  header .muted { margin-left: auto; }
+  .layout { display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 50px); }
+  @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } aside { border-right: 0; border-bottom: 1px solid var(--border); max-height: 40vh; } }
+  aside { border-right: 1px solid var(--border); padding: 12px; overflow: auto; }
+  main { padding: 16px 20px 80px; overflow: auto; min-width: 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; }
+  button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+  button.primary { background: var(--accent); color: var(--accent-text); border-color: transparent; font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  button.icon { padding: 2px 8px; }
+  button.link { border: 0; background: none; color: var(--accent); padding: 4px 0; }
+  input[type=text], select, textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 5px 7px; width: 100%; min-width: 0; }
+  textarea { resize: vertical; min-height: 30px; }
+  .days { list-style: none; margin: 8px 0 0; padding: 0; }
+  .days li button { width: 100%; text-align: left; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; border: 1px solid transparent; background: none; padding: 7px 8px; }
+  .days li button.active { background: var(--surface); border-color: var(--border); }
+  .days .date { font-weight: 600; }
+  .badge { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 18%, transparent); white-space: nowrap; }
+  .badge.bad { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); }
+  .badge.warn { background: color-mix(in srgb, var(--warn) 20%, transparent); color: var(--warn); }
+  .badge.good { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good); }
+  .pool { padding: 10px; border: 1px dashed var(--border); border-radius: 10px; display: grid; gap: 6px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .bar h2 { margin: 0 auto 0 0; font-size: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+  .card h3 { margin: 0 0 2px; font-size: 15px; }
+  .issues { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 4px; }
+  .issues li { padding: 6px 10px; border-radius: 8px; border-left: 3px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, transparent); }
+  .issues li.error { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; padding: 4px; }
+  td { padding: 3px 4px; vertical-align: top; }
+  tr.unreviewed td:first-child { box-shadow: inset 3px 0 var(--warn); }
+  td.num { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; padding-top: 8px; cursor: help; }
+  td.chk { text-align: center; padding-top: 8px; }
+  .w-tier { width: 120px; } .w-chk { width: 34px; } .w-num { width: 90px; } .w-x { width: 34px; }
+  .scroll { overflow-x: auto; }
+  .scroll table { min-width: 820px; }
+  .status { min-height: 20px; }
+  .status.bad { color: var(--bad); } .status.warn { color: var(--warn); }
+  .empty { padding: 40px; text-align: center; }
+  kbd { font: 11px ui-monospace, monospace; border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Illion review</h1>
+  <span id="summary" class="small"></span>
+  <span class="muted small">Edits are saved to answers/&lt;date&gt;.xml · <kbd>Ctrl</kbd>+<kbd>S</kbd> saves</span>
+</header>
+<div class="layout">
+  <aside>
+    <div class="pool" id="pool"></div>
+    <ul class="days" id="days"></ul>
+  </aside>
+  <main id="main"><div class="empty muted">Pick a day on the left.</div></main>
+</div>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const state = { overview: null, date: null, day: null, answers: null, dirty: false, busy: false };
+
+  function h(tag, attrs, ...children) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else if (k === 'value') el.value = v;
+      else if (k === 'checked') el.checked = !!v;
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of children.flat(Infinity)) {
+      if (c == null || c === false) continue;
+      el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    }
+    return el;
+  }
+
+  async function api(path, body) {
+    const opts = { headers: { 'Content-Type': 'application/json', 'X-Illion-Review': '1' } };
+    if (body !== undefined) { opts.method = 'POST'; opts.body = JSON.stringify(body); }
+    const res = await fetch(path, opts);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    return data;
+  }
+
+  function setDirty(d) {
+    state.dirty = d;
+    const b = $('save');
+    if (b) b.disabled = !d || state.busy;
+  }
+  const touch = () => setDirty(true);
+  window.addEventListener('beforeunload', (e) => { if (state.dirty) { e.preventDefault(); e.returnValue = ''; } });
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); if (state.dirty) save(); }
+  });
+
+  function status(msg, kind) {
+    const s = $('status');
+    if (s) { s.textContent = msg || ''; s.className = `status small ${kind || 'muted'}`; }
+  }
+
+  // ------------------------------------------------------------ sidebar
+
+  async function loadOverview() {
+    const o = await api('/api/overview');
+    state.overview = o;
+    if (o.error) { $('main').replaceChildren(h('div', { class: 'card' }, h('strong', {}, 'This illion doesn’t load: '), o.error)); return; }
+    $('title').textContent = `${o.name} · review`;
+    document.title = `${o.name} · review`;
+    o.issues = o.issues || [];
+    o.days = o.days || [];
+    const errors = o.issues.filter((i) => i.level === 'error').length;
+    const warnings = o.issues.length - errors;
+    $('summary').replaceChildren(
+      h('span', { class: `badge ${errors ? 'bad' : 'good'}` }, `${errors} errors`), ' ',
+      h('span', { class: `badge ${warnings ? 'warn' : ''}` }, `${warnings} warnings`), ' ',
+      h('span', { class: 'muted' }, `today is ${o.today} · rarity from ${o.sources.join(', ')}`));
+    $('pool').replaceChildren(
+      h('div', {}, h('strong', {}, `${o.pool} question${o.pool === 1 ? '' : 's'}`), ' in the pool'),
+      h('div', { class: 'muted small' }, 'Scheduling moves them onto empty dates in the next two weeks.'),
+      h('button', { disabled: !o.pool, onclick: schedule }, 'Schedule pool questions'));
+    const list = $('days');
+    list.replaceChildren(...o.days.map((d) => {
+      const badges = [];
+      if (!d.hasAnswers) badges.push(h('span', { class: 'badge bad' }, 'no answers'));
+      else if (d.unreviewed) badges.push(h('span', { class: 'badge warn' }, `${d.unreviewed} to review`));
+      else badges.push(h('span', { class: 'badge good' }, 'reviewed'));
+      if (d.issues) badges.push(h('span', { class: 'badge warn' }, `${d.issues} issue${d.issues === 1 ? '' : 's'}`));
+      if (d.date === o.today) badges.unshift(h('span', { class: 'badge' }, 'today'));
+      return h('li', {}, h('button', { class: d.date === state.date ? 'active' : '', onclick: () => openDay(d.date) },
+        h('span', { class: 'date' }, d.date), h('span', { class: 'muted small' }, `#${d.number} · ${d.questions}q`), ...badges));
+    }));
+  }
+
+  async function schedule() {
+    try {
+      const r = await api('/api/schedule', { ahead: 14, perDay: state.overview.perDay || 0 });
+      alert(r.scheduled && r.scheduled.length
+        ? `Scheduled ${r.scheduled.map((d) => `${d.date} (${d.questions.join(', ')})`).join('; ')}. Run autofill on them next.`
+        : 'No empty dates in the next two weeks, or not enough pool questions for a full day.');
+      await loadOverview();
+    } catch (e) { alert(e.message); }
+  }
+
+  // --------------------------------------------------------------- day
+
+  async function openDay(date) {
+    if (state.dirty && !confirm('You have unsaved changes. Discard them?')) return;
+    state.date = date;
+    try {
+      const day = await api(`/api/day?date=${encodeURIComponent(date)}`);
+      useDay(day);
+    } catch (e) { $('main').replaceChildren(h('div', { class: 'card' }, e.message)); }
+    loadOverview();
+  }
+
+  function useDay(day) {
+    state.day = day;
+    state.answers = day.answers ? JSON.parse(JSON.stringify(day.answers)) : { date: day.date, questions: [] };
+    for (const q of state.answers.questions) { q.answers = q.answers || []; q.wrong = q.wrong || []; }
+    setDirty(false);
+    renderDay();
+  }
+
+  function aq(qid, create) {
+    let q = state.answers.questions.find((x) => x.id === qid);
+    if (!q && create) {
+      q = { id: qid, answers: [], wrong: [] };
+      state.answers.questions.push(q);
+    }
+    return q;
+  }
+
+  function renderDay() {
+    const day = state.day;
+    const o = state.overview;
+    const info = o.days.find((d) => d.date === day.date) || {};
+    const hasAnswers = !!day.answers;
+    const bar = h('div', { class: 'bar' },
+      h('h2', {}, `#${info.number || ''} · ${day.date}`),
+      h('button', { id: 'save', class: 'primary', disabled: true, onclick: save }, 'Save'),
+      h('button', { onclick: markAll }, 'Mark all reviewed'),
+      o.canAutofill && h('button', { onclick: () => runAutofill(hasAnswers) },
+        hasAnswers ? 'Re-score from Wikimedia' : 'Autofill from Wikimedia'));
+    const issues = day.issues.length ? h('ul', { class: 'issues' }, day.issues.map((i) =>
+      h('li', { class: i.level }, h('strong', {}, `${i.level}: `), i.msg))) : null;
+    $('main').replaceChildren(...[bar, h('div', { id: 'status', class: 'status small muted' }), issues,
+      ...day.questions.map(questionCard)].filter(Boolean));
+  }
+
+  function tierSelect(a) {
+    return h('select', { 'aria-label': 'Tier', onchange: (e) => { a.tier = e.target.value; touch(); } },
+      [...state.overview.tiers].sort((x, y) => x.points - y.points).map((t) =>
+        h('option', { value: t.id, selected: a.tier === t.id ? 'selected' : null }, `${t.label} (${t.points})`)));
+  }
+
+  function signalsTitle(a) {
+    if (!a.signals) return 'No Wikimedia data';
+    const lines = (a.signals.items || []).map((s) => `${s.kind} ${s.project}${s.title ? ` "${s.title}"` : ''}: ${s.value.toLocaleString()}`);
+    lines.push(`Wikipedia language editions: ${a.signals.sitelinks}`);
+    return lines.join('\n');
+  }
+
+  const pct = (x) => (x ? `${(100 * x).toFixed(x < 0.01 ? 2 : 1)}%` : '-');
+
+  function questionCard(q) {
+    const a = aq(q.id, false);
+    const head = [h('h3', {}, q.prompt), h('div', { class: 'muted small' },
+      `${q.id}${q.hint ? ` · hint: ${q.hint}` : ''}${q.candidates ? ` · ${q.candidates.length} candidates` : ''}${q.contexts ? ` · context: ${q.contexts.join(', ')}` : ''}`)];
+    if (!a) {
+      return h('div', { class: 'card' }, head,
+        h('p', { class: 'muted' }, 'No answers yet.'),
+        h('button', { onclick: () => { aq(q.id, true).answers.push(blank()); touch(); renderDay(); } }, '+ Add an answer by hand'));
+    }
+    const rows = a.answers.map((ans, i) => h('tr', { class: ans.reviewed || ans.locked ? '' : 'unreviewed' },
+      h('td', { class: 'chk' }, h('input', { type: 'checkbox', title: 'Reviewed', checked: ans.reviewed, onchange: (e) => { ans.reviewed = e.target.checked; touch(); } })),
+      h('td', {}, tierSelect(ans)),
+      h('td', {}, h('input', { type: 'text', value: ans.name, 'aria-label': 'Answer', oninput: (e) => { ans.name = e.target.value; touch(); } })),
+      h('td', {}, h('input', { type: 'text', value: (ans.aliases || []).join(', '), 'aria-label': 'Aliases', placeholder: 'comma, separated',
+        oninput: (e) => { ans.aliases = e.target.value.split(',').map((s) => s.trim()).filter(Boolean); touch(); } })),
+      h('td', { class: 'num', title: signalsTitle(ans) }, ans.rarity != null && ans.share ? `${pct(ans.share)} · r${Math.round(ans.rarity || 0)}` : pct(ans.share)),
+      h('td', {}, h('textarea', { rows: 1, 'aria-label': 'Note', placeholder: 'Why is it worth knowing?', oninput: (e) => { ans.note = e.target.value; touch(); } }, ans.note || '')),
+      h('td', { class: 'chk' }, h('input', { type: 'checkbox', title: 'Locked (nothing will change it)', checked: ans.locked, onchange: (e) => { ans.locked = e.target.checked; touch(); } })),
+      h('td', {}, h('button', { class: 'icon', title: 'Remove', onclick: () => { a.answers.splice(i, 1); touch(); renderDay(); } }, '×'))));
+    const wrongRows = a.wrong.map((w, i) => h('tr', {},
+      h('td', {}, h('input', { type: 'text', value: w.name, 'aria-label': 'Wrong answer', oninput: (e) => { w.name = e.target.value; touch(); } })),
+      h('td', {}, h('input', { type: 'text', value: (w.aliases || []).join(', '), 'aria-label': 'Aliases', oninput: (e) => { w.aliases = e.target.value.split(',').map((s) => s.trim()).filter(Boolean); touch(); } })),
+      h('td', {}, h('input', { type: 'text', value: w.reason, 'aria-label': 'Why it’s wrong', placeholder: 'Why it’s wrong', oninput: (e) => { w.reason = e.target.value; touch(); } })),
+      h('td', {}, h('button', { class: 'icon', title: 'Remove', onclick: () => { a.wrong.splice(i, 1); touch(); renderDay(); } }, '×'))));
+    return h('div', { class: 'card' }, head,
+      h('div', { class: 'scroll' }, h('table', {},
+        h('thead', {}, h('tr', {}, h('th', { class: 'w-chk', title: 'Reviewed' }, '✓'), h('th', { class: 'w-tier' }, 'Tier'), h('th', {}, 'Answer'),
+          h('th', {}, 'Aliases'), h('th', { class: 'w-num', title: 'Estimated share of players · rarity (hover for the raw numbers)' }, 'Share'),
+          h('th', {}, 'Note'), h('th', { class: 'w-chk', title: 'Locked' }, '🔒'), h('th', { class: 'w-x' }))),
+        h('tbody', {}, rows))),
+      h('button', { class: 'link', onclick: () => { a.answers.push(blank()); touch(); renderDay(); } }, '+ Add answer'),
+      h('details', { open: a.wrong.length ? true : null },
+        h('summary', { class: 'muted' }, `Wrong answers (${a.wrong.length})`),
+        h('div', { class: 'scroll' }, h('table', {},
+          h('thead', {}, h('tr', {}, h('th', {}, 'Wrong answer'), h('th', {}, 'Aliases'), h('th', {}, 'Why it’s wrong'), h('th', { class: 'w-x' }))),
+          h('tbody', {}, wrongRows))),
+        h('button', { class: 'link', onclick: () => { a.wrong.push({ name: '', reason: '', aliases: [] }); touch(); renderDay(); } }, '+ Add wrong answer')));
+  }
+
+  function blank() {
+    const tiers = state.overview.tiers.filter((t) => !t.elite).sort((x, y) => x.minRarity - y.minRarity);
+    return { id: '', tier: tiers[0].id, name: '', aliases: [], reviewed: true };
+  }
+
+  function markAll() {
+    for (const q of state.answers.questions) for (const a of q.answers) a.reviewed = true;
+    touch();
+    renderDay();
+  }
+
+  // ------------------------------------------------------------- actions
+
+  async function save() {
+    state.busy = true;
+    setDirty(state.dirty);
+    status('Saving…');
+    try {
+      const day = await api(`/api/day?date=${encodeURIComponent(state.date)}`, state.answers);
+      useDay(day);
+      status(`Saved answers/${state.date}.xml`, 'muted');
+      loadOverview();
+    } catch (e) {
+      status(e.message, 'bad');
+    } finally {
+      state.busy = false;
+      setDirty(state.dirty);
+    }
+  }
+
+  async function runAutofill(refresh) {
+    if (state.dirty && !confirm('Autofill reloads the day from disk. Discard your unsaved changes?')) return;
+    status('Asking Wikimedia… (clickstream sources can take a few minutes)');
+    try {
+      const r = await api('/api/autofill', { date: state.date, refresh });
+      useDay(r.day);
+      status(r.warnings && r.warnings.length ? `Done, with warnings: ${r.warnings.join(' · ')}` : 'Done. Review the drafted tiers below.', r.warnings && r.warnings.length ? 'warn' : 'muted');
+      loadOverview();
+    } catch (e) {
+      status(e.message, 'bad');
+    }
+  }
+
+  loadOverview().then(() => {
+    const o = state.overview;
+    const pick = (o.days || []).find((d) => d.date >= o.today && (!d.hasAnswers || d.unreviewed)) || (o.days || [])[0];
+    if (pick) openDay(pick.date);
+  });
+})();
+</script>
+</body>
+</html>

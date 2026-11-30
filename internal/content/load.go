@@ -53,15 +53,21 @@ func Load(dir string) (*Illion, error) {
 	if err := readXML(filepath.Join(dir, QuestionsName), &ill.Questions); err != nil {
 		return nil, err
 	}
+	trimQ := func(q *Question) {
+		q.Prompt = strings.TrimSpace(q.Prompt)
+		q.Hint = strings.TrimSpace(q.Hint)
+		q.Contexts = trimAll(q.Contexts)
+		for k := range q.Candidates {
+			q.Candidates[k].Name = strings.TrimSpace(q.Candidates[k].Name)
+		}
+	}
 	for i := range ill.Questions.Days {
 		for j := range ill.Questions.Days[i].Questions {
-			q := &ill.Questions.Days[i].Questions[j]
-			q.Prompt = strings.TrimSpace(q.Prompt)
-			q.Hint = strings.TrimSpace(q.Hint)
-			for k := range q.Candidates {
-				q.Candidates[k].Name = strings.TrimSpace(q.Candidates[k].Name)
-			}
+			trimQ(&ill.Questions.Days[i].Questions[j])
 		}
+	}
+	for i := range ill.Questions.Pool {
+		trimQ(&ill.Questions.Pool[i])
 	}
 
 	entries, err := os.ReadDir(filepath.Join(dir, AnswersDir))
@@ -174,13 +180,6 @@ func (ill *Illion) Dates() []string {
 	}
 	sort.Strings(out)
 	return out
-}
-
-// Playable reports whether a date has both questions and answers.
-func (ill *Illion) Playable(date string) bool {
-	_, hasDay := ill.Day(date)
-	_, hasAnswers := ill.Answers[date]
-	return hasDay && hasAnswers
 }
 
 // AnswersPath is where a day's answers live.

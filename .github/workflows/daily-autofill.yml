@@ -1,5 +1,6 @@
-# Every morning: draft answers for the next week of questions.xml using
-# Wikimedia pageviews, and open a pull request so a human can review them.
+# Every morning: move <pool> questions onto empty dates, draft answers for the
+# next week using the Wikimedia sources in illion.xml, and open a pull request
+# so a human can review them (locally: `illion review`).
 #
 # One-time setup (repo Settings -> Actions -> General -> Workflow permissions):
 #   - "Read and write permissions"
@@ -49,6 +50,16 @@ jobs:
       - name: Build
         run: go build -o illion ./cmd/illion
 
+      - name: Schedule pool questions onto empty dates
+        env:
+          AHEAD: ${{ inputs.ahead || '7' }}
+        run: |
+          case "$AHEAD" in ''|*[!0-9]*) echo "ahead must be a number"; exit 1 ;; esac
+          : > schedule.log
+          for dir in illions/*/; do
+            ./illion schedule --dir "$dir" --ahead "$AHEAD" 2>&1 | tee -a schedule.log
+          done
+
       - name: Draft answers for upcoming days
         env:
           # Wikimedia asks API clients for a way to contact them.
@@ -76,8 +87,8 @@ jobs:
       - name: Write the pull request description
         run: |
           {
-            echo "The daily autofill drafted answers for upcoming days from Wikimedia pageviews."
-            echo "New answers start with \`reviewed=\"false\"\`."
+            echo "The daily autofill scheduled pool questions and drafted answers for upcoming days from Wikimedia."
+            echo "New answers start with \`reviewed=\"false\"\`. The easiest way to check them: check out this branch and run \`illion review\`."
             echo
             echo "**Before merging**, for each new answers file:"
             echo "- [ ] check the tiers look right (move anything that feels off)"
@@ -85,6 +96,10 @@ jobs:
             echo "- [ ] add common \`<wrong>\` answers with a reason"
             echo "- [ ] remove junk aliases, then set \`reviewed=\"true\"\`"
             echo
+            echo "### Scheduled from the pool"
+            echo '```'
+            cat schedule.log
+            echo '```'
             echo "### Autofill log"
             echo '```'
             cat autofill.log
@@ -100,9 +115,11 @@ jobs:
         with:
           branch: autofill/daily
           delete-branch: true
-          add-paths: illions/*/answers/*.xml
-          commit-message: "Draft answers for upcoming days"
-          title: "Review drafted answers"
+          add-paths: |
+            illions/*/answers/*.xml
+            illions/*/questions.xml
+          commit-message: "Schedule questions and draft answers for upcoming days"
+          title: "Review scheduled questions and drafted answers"
           body-path: pr-body.md
 
       - name: Open an issue if the schedule is running out
@@ -114,7 +131,7 @@ jobs:
             open=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq 'length')
             if [ "$open" = "0" ]; then
               {
-                echo "Add more \`<day>\`s to questions.xml:"
+                echo "Add more \`<day>\`s or \`<pool>\` questions to questions.xml (until then, past questions are rerun):"
                 echo
                 sed -E 's/^::(warning|error) file=([^:]*)::/- \2: /' validate.log | grep "nothing is scheduled"
               } > issue.md

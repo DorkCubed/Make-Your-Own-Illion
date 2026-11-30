@@ -263,3 +263,33 @@ dialog::backdrop { background: rgb(0 0 0 / 0.45); }
   font-weight: 650;
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.2);
 }
+
+/* ------------------------------------------------------ v0.2 additions */
+
+.link-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+  justify-self: start;
+}
+
+.tries { display: flex; flex-wrap: wrap; gap: 6px; }
+.try {
+  font-size: 0.85rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px dashed var(--border);
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.notice.good { background: color-mix(in srgb, var(--tier, var(--good)) 16%, transparent); }
+.shake { animation: shake 0.3s ease; }
+@keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .shake { animation: none; } }

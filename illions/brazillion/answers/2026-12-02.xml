@@ -2,130 +2,196 @@
 <!--
   Answers for 2026-12-02.
   tier:     which rarity band the answer is in (see illion.xml)
+  share:    estimated fraction of players who'd give this answer
+  rarity:   % of players who'd give a more popular answer (0 = the most popular)
   reviewed: set to true once you've checked it; autofill won't change its tier again
   locked:   set to true to freeze it completely (autofill and player data leave it alone)
 -->
-<answers date="2026-12-02" generated="2026-11-30T15:51:32Z" source="wikimedia-pageviews">
+<answers date="2026-12-02" generated="2026-11-30T16:32:27Z" source="pageviews:en.wikipedia pageviews:pt.wikipedia clickstream:pt.wikipedia">
   <question id="libertadores-br">
-    <answer id="santos" tier="common" share="0.16004" reviewed="true">
-      <name>Santos</name>
-      <alias>Santos FBC</alias>
-      <alias>Santos Football Club</alias>
-      <alias>Santos Futebol Clube</alias>
-      <wiki>Santos FC</wiki>
-      <signals views="47372" sitelinks="73"/>
-    </answer>
-    <answer id="flamengo" tier="common" share="0.14349" reviewed="true">
+    <answer id="flamengo" tier="common" share="0.11847" reviewed="true">
       <name>Flamengo</name>
       <alias>Mengão</alias>
       <alias>CdR Flamengo</alias>
       <alias>Flamengo Rio de Janeiro</alias>
       <alias>Clube de Regatas Flamengo</alias>
       <wiki>CR Flamengo</wiki>
-      <signals views="42473" sitelinks="88"/>
+      <signals sitelinks="88">
+        <signal kind="pageviews" project="en.wikipedia" title="CR Flamengo" value="42473"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Clube de Regatas do Flamengo" value="45653"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Clube de Regatas do Flamengo" value="322"/>
+      </signals>
     </answer>
-    <answer id="vasco-da-gama" tier="common" share="0.10091" reviewed="true">
-      <name>Vasco da Gama</name>
-      <alias>Vasco</alias>
-      <wiki>CR Vasco da Gama</wiki>
-      <signals views="29870" sitelinks="52"/>
+    <answer id="palmeiras" tier="common" share="0.10251" rarity="11.8" reviewed="true">
+      <name>Palmeiras</name>
+      <alias>Verdão</alias>
+      <alias>Sociedade Esportiva Palmeiras</alias>
+      <wiki>SE Palmeiras</wiki>
+      <signals sitelinks="72">
+        <signal kind="pageviews" project="en.wikipedia" title="SE Palmeiras" value="23424"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Sociedade Esportiva Palmeiras" value="34887"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Sociedade Esportiva Palmeiras" value="298"/>
+      </signals>
     </answer>
-    <answer id="corinthians" tier="common" share="0.09312" reviewed="true">
+    <answer id="santos" tier="common" share="0.08961" rarity="22.1" reviewed="true">
+      <name>Santos</name>
+      <alias>Santos FBC</alias>
+      <alias>Santos Football Club</alias>
+      <alias>Santos Futebol Clube</alias>
+      <wiki>Santos FC</wiki>
+      <signals sitelinks="73">
+        <signal kind="pageviews" project="en.wikipedia" title="Santos FC" value="47372"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Santos Futebol Clube" value="23073"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Santos Futebol Clube" value="94"/>
+      </signals>
+    </answer>
+    <answer id="corinthians" tier="common" share="0.08535" rarity="31.1" reviewed="true">
       <name>Corinthians</name>
       <alias>Timão</alias>
       <alias>Corinthians Paulista</alias>
       <alias>Sport Club Corinthians Paulista</alias>
       <wiki>SC Corinthians Paulista</wiki>
-      <signals views="27564" sitelinks="98"/>
+      <signals sitelinks="98">
+        <signal kind="pageviews" project="en.wikipedia" title="SC Corinthians Paulista" value="27564"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Sport Club Corinthians Paulista" value="34186"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Sport Club Corinthians Paulista" value="89"/>
+      </signals>
     </answer>
-    <answer id="fluminense" tier="common" share="0.08543" reviewed="true">
-      <name>Fluminense</name>
-      <alias>Flu</alias>
-      <alias>Fluminense Futebol Clube</alias>
-      <alias>Fluminense Football Club</alias>
-      <wiki>Fluminense FC</wiki>
-      <signals views="25288" sitelinks="68"/>
+    <answer id="vasco-da-gama" tier="common" share="0.08169" rarity="39.6" reviewed="true">
+      <name>Vasco da Gama</name>
+      <alias>Vasco</alias>
+      <wiki>CR Vasco da Gama</wiki>
+      <signals sitelinks="52">
+        <signal kind="pageviews" project="en.wikipedia" title="CR Vasco da Gama" value="29870"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Club de Regatas Vasco da Gama" value="26020"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Club de Regatas Vasco da Gama" value="83"/>
+      </signals>
     </answer>
-    <answer id="atletico-mineiro" tier="common" share="0.08148" reviewed="true">
-      <name>Atlético Mineiro</name>
-      <alias>Galo</alias>
-      <alias>Atletico-MG</alias>
-      <alias>Clube Atletico Mineiro</alias>
-      <wiki>Clube Atlético Mineiro</wiki>
-      <signals views="24119" sitelinks="57"/>
-    </answer>
-    <answer id="palmeiras" tier="common" share="0.07913" reviewed="true">
-      <name>Palmeiras</name>
-      <alias>Verdão</alias>
-      <alias>Sociedade Esportiva Palmeiras</alias>
-      <wiki>SE Palmeiras</wiki>
-      <signals views="23424" sitelinks="72"/>
-    </answer>
-    <answer id="sao-paulo" tier="common" share="0.07333" reviewed="true">
+    <answer id="sao-paulo" tier="common" share="0.08084" rarity="47.8" reviewed="true">
       <name>São Paulo</name>
       <alias>Tricolor Paulista</alias>
       <alias>Sao Paolo Fc</alias>
       <alias>Sao Paulo Futebol Clube</alias>
       <alias>Sao Paulo football club</alias>
       <wiki>São Paulo FC</wiki>
-      <signals views="21705" sitelinks="89"/>
+      <signals sitelinks="89">
+        <signal kind="pageviews" project="en.wikipedia" title="São Paulo FC" value="21705"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="São Paulo Futebol Clube" value="25902"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="São Paulo Futebol Clube" value="114"/>
+      </signals>
     </answer>
-    <answer id="gremio" tier="common" share="0.0603" reviewed="true">
+    <answer id="fluminense" tier="uncommon" share="0.07761" rarity="55.8" reviewed="true">
+      <name>Fluminense</name>
+      <alias>Flu</alias>
+      <alias>Fluminense Futebol Clube</alias>
+      <alias>Fluminense Football Club</alias>
+      <wiki>Fluminense FC</wiki>
+      <signals sitelinks="68">
+        <signal kind="pageviews" project="en.wikipedia" title="Fluminense FC" value="25288"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Fluminense Football Club" value="19322"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Fluminense Football Club" value="101"/>
+      </signals>
+    </answer>
+    <answer id="gremio" tier="uncommon" share="0.07684" rarity="63.6" reviewed="true">
       <name>Grêmio</name>
       <alias>Gremio FBPA</alias>
       <alias>Gremio Porto Alegre</alias>
       <alias>Grêmio FB Porto Alegrense</alias>
       <alias>Gremio Football Portoalegrence</alias>
       <wiki>Grêmio FBPA</wiki>
-      <signals views="17849" sitelinks="59"/>
+      <signals sitelinks="59">
+        <signal kind="pageviews" project="en.wikipedia" title="Grêmio FBPA" value="17849"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Grêmio Foot-Ball Porto Alegrense" value="20879"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Grêmio Foot-Ball Porto Alegrense" value="126"/>
+      </signals>
     </answer>
-    <answer id="botafogo" tier="uncommon" share="0.04841" reviewed="true">
-      <name>Botafogo</name>
-      <alias>Fogão</alias>
-      <alias>Botafogo Rio de Janeiro</alias>
-      <alias>Botafogo Futebol e Regatas</alias>
-      <wiki>Botafogo FR</wiki>
-      <signals views="14330" sitelinks="60"/>
+    <answer id="atletico-mineiro" tier="uncommon" share="0.07633" rarity="71.3" reviewed="true">
+      <name>Atlético Mineiro</name>
+      <alias>Galo</alias>
+      <alias>Atletico-MG</alias>
+      <alias>Clube Atletico Mineiro</alias>
+      <wiki>Clube Atlético Mineiro</wiki>
+      <signals sitelinks="57">
+        <signal kind="pageviews" project="en.wikipedia" title="Clube Atlético Mineiro" value="24119"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Clube Atlético Mineiro" value="19742"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Clube Atlético Mineiro" value="94"/>
+      </signals>
     </answer>
-    <answer id="internacional" tier="uncommon" share="0.04262" reviewed="true">
+    <answer id="internacional" tier="rare" share="0.0732" rarity="78.9" reviewed="true">
       <name>Internacional</name>
       <alias>Inter de Porto Alegre</alias>
       <alias>Sport Club Internacional</alias>
       <alias>Internacional Porto Alegre</alias>
       <wiki>SC Internacional</wiki>
-      <signals views="12615" sitelinks="59"/>
+      <signals sitelinks="59">
+        <signal kind="pageviews" project="en.wikipedia" title="SC Internacional" value="12615"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Sport Club Internacional" value="19154"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Sport Club Internacional" value="138"/>
+      </signals>
     </answer>
-    <answer id="cruzeiro" tier="uncommon" share="0.03173" reviewed="true">
+    <answer id="botafogo" tier="rare" share="0.07252" rarity="86.2" reviewed="true">
+      <name>Botafogo</name>
+      <alias>Fogão</alias>
+      <alias>Botafogo Rio de Janeiro</alias>
+      <alias>Botafogo Futebol e Regatas</alias>
+      <wiki>Botafogo FR</wiki>
+      <signals sitelinks="60">
+        <signal kind="pageviews" project="en.wikipedia" title="Botafogo FR" value="14330"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Botafogo de Futebol e Regatas" value="21072"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Botafogo de Futebol e Regatas" value="109"/>
+      </signals>
+    </answer>
+    <answer id="cruzeiro" tier="deep" share="0.06504" rarity="93.5" reviewed="true">
       <name>Cruzeiro</name>
       <alias>Cruzeiro Esporte Clube</alias>
       <alias>Cruzeiro Esporte Clube Belo Horizonte</alias>
       <wiki>Cruzeiro EC</wiki>
-      <signals views="9393" sitelinks="56"/>
+      <signals sitelinks="56">
+        <signal kind="pageviews" project="en.wikipedia" title="Cruzeiro EC" value="9393"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Cruzeiro Esporte Clube" value="22312"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Cruzeiro Esporte Clube" value="77"/>
+      </signals>
     </answer>
     <wrong reason="Reached the 2005 final, but lost it to São Paulo."><name>Athletico Paranaense</name><alias>Atlético Paranaense</alias></wrong>
     <wrong reason="Six-time winners - but Argentine."><name>Boca Juniors</name></wrong>
     <wrong reason="Never won the Copa Libertadores."><name>Bahia</name></wrong>
   </question>
   <question id="final-opponents">
-    <answer id="germany" tier="common" share="0.50382" reviewed="true">
+    <answer id="germany" tier="common" share="0.36432" reviewed="true">
       <name>Germany</name>
       <wiki>2002 FIFA World Cup final</wiki>
-      <signals views="18190" sitelinks="33"/>
+      <signals sitelinks="33">
+        <signal kind="pageviews" project="en.wikipedia" title="2002 FIFA World Cup final" value="18190"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Final da Copa do Mundo FIFA de 2002" value="3862"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Final da Copa do Mundo FIFA de 2002" value="0"/>
+      </signals>
     </answer>
-    <answer id="sweden" tier="uncommon" share="0.19901" reviewed="true">
+    <answer id="sweden" tier="uncommon" share="0.23083" rarity="36.4" reviewed="true">
       <name>Sweden</name>
       <wiki>1958 FIFA World Cup final</wiki>
-      <signals views="7185" sitelinks="30"/>
+      <signals sitelinks="30">
+        <signal kind="pageviews" project="en.wikipedia" title="1958 FIFA World Cup final" value="7185"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Final da Copa do Mundo FIFA de 1958" value="1576"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Final da Copa do Mundo FIFA de 1958" value="0"/>
+      </signals>
     </answer>
-    <answer id="italy" tier="common" share="0.17807" reviewed="true">
+    <answer id="italy" tier="common" share="0.22112" rarity="59.5" reviewed="true">
       <name>Italy</name>
       <wiki>1970 FIFA World Cup final</wiki>
-      <signals views="6429" sitelinks="29"/>
+      <signals sitelinks="29">
+        <signal kind="pageviews" project="en.wikipedia" title="1970 FIFA World Cup final" value="6429"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Final da Copa do Mundo FIFA de 1970" value="1483"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Final da Copa do Mundo FIFA de 1970" value="0"/>
+      </signals>
     </answer>
-    <answer id="czechoslovakia" tier="elite" share="0.1191" reviewed="true">
+    <answer id="czechoslovakia" tier="elite" share="0.18373" rarity="81.6" reviewed="true">
       <name>Czechoslovakia</name>
       <wiki>1962 FIFA World Cup final</wiki>
-      <signals views="4300" sitelinks="31"/>
+      <signals sitelinks="31">
+        <signal kind="pageviews" project="en.wikipedia" title="1962 FIFA World Cup final" value="4300"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Final da Copa do Mundo FIFA de 1962" value="1056"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Final da Copa do Mundo FIFA de 1962" value="0"/>
+      </signals>
       <note>1962 in Santiago: Brazil came from behind to win 3-1, without the injured Pelé.</note>
     </answer>
     <wrong reason="Brazil lost the 1998 final 3-0 to France."><name>France</name></wrong>
@@ -133,7 +199,7 @@
     <wrong reason="Brazil and Argentina have never met in a World Cup final."><name>Argentina</name></wrong>
   </question>
   <question id="wc-managers">
-    <answer id="luiz-felipe-scolari" tier="common" share="0.4426" reviewed="true">
+    <answer id="luiz-felipe-scolari" tier="common" share="0.28665" reviewed="true">
       <name>Luiz Felipe Scolari</name>
       <alias>Scolari</alias>
       <alias>Felipão</alias>
@@ -141,9 +207,13 @@
       <alias>Phil Scolari</alias>
       <alias>Phillipe Scolari</alias>
       <wiki>Luiz Felipe Scolari</wiki>
-      <signals views="11195" sitelinks="59"/>
+      <signals sitelinks="59">
+        <signal kind="pageviews" project="en.wikipedia" title="Luiz Felipe Scolari" value="11195"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Felipão (treinador de futebol)" value="9347"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Felipão (treinador de futebol)" value="50"/>
+      </signals>
     </answer>
-    <answer id="mario-zagallo" tier="common" share="0.30632" reviewed="true">
+    <answer id="mario-zagallo" tier="common" share="0.25408" rarity="28.7" reviewed="true">
       <name>Mário Zagallo</name>
       <alias>Zagallo</alias>
       <alias>Zagalo</alias>
@@ -152,26 +222,42 @@
       <alias>Mário Jorge Zagallo</alias>
       <alias>Mario Jorge Lobo Zagallo</alias>
       <wiki>Mário Zagallo</wiki>
-      <signals views="7748" sitelinks="61"/>
+      <signals sitelinks="61">
+        <signal kind="pageviews" project="en.wikipedia" title="Mário Zagallo" value="7748"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Zagallo" value="7168"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Zagallo" value="48"/>
+      </signals>
     </answer>
-    <answer id="carlos-alberto-parreira" tier="common" share="0.18408" reviewed="true">
+    <answer id="carlos-alberto-parreira" tier="common" share="0.22368" rarity="54.1" reviewed="true">
       <name>Carlos Alberto Parreira</name>
       <alias>Parreira</alias>
       <alias>Carlos Alberto Gomes Parreira</alias>
       <wiki>Carlos Alberto Parreira</wiki>
-      <signals views="4656" sitelinks="46"/>
+      <signals sitelinks="46">
+        <signal kind="pageviews" project="en.wikipedia" title="Carlos Alberto Parreira" value="4656"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Carlos Alberto Parreira" value="5034"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Carlos Alberto Parreira" value="54"/>
+      </signals>
     </answer>
-    <answer id="vicente-feola" tier="rare" share="0.04736" reviewed="true">
+    <answer id="vicente-feola" tier="rare" share="0.13606" rarity="76.4" reviewed="true">
       <name>Vicente Feola</name>
       <alias>Feola</alias>
       <wiki>Vicente Feola</wiki>
-      <signals views="1198" sitelinks="29"/>
+      <signals sitelinks="29">
+        <signal kind="pageviews" project="en.wikipedia" title="Vicente Feola" value="1198"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Vicente Feola" value="1652"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Vicente Feola" value="29"/>
+      </signals>
     </answer>
-    <answer id="aymore-moreira" tier="elite" share="0.01965" reviewed="true">
+    <answer id="aymore-moreira" tier="elite" share="0.09953" rarity="90.0" reviewed="true">
       <name>Aymoré Moreira</name>
       <alias>Aymoré</alias>
       <wiki>Aymoré Moreira</wiki>
-      <signals views="497" sitelinks="26"/>
+      <signals sitelinks="26">
+        <signal kind="pageviews" project="en.wikipedia" title="Aymoré Moreira" value="497"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Aymoré Moreira" value="809"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Aymoré Moreira" value="19"/>
+      </signals>
       <note>Took over from Feola and retained the trophy in 1962 - mostly without the injured Pelé.</note>
     </answer>
     <wrong reason="Coached the much-loved 1982 and 1986 sides, but never won it."><name>Telê Santana</name></wrong>

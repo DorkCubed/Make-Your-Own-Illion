@@ -21,8 +21,7 @@ type data struct {
 var files = map[string]string{
 	"illion.xml": `<?xml version="1.0" encoding="UTF-8"?>
 <!--
-  {{.Name}} - game settings.
-  Tier names, points and thresholds are all yours to change.
+  {{.Name}} - game settings. Tier names, points and boundaries are all yours.
 -->
 <illion name="{{.Name}}"
         tagline="Name something rare."
@@ -30,33 +29,42 @@ var files = map[string]string{
         start="{{.Today}}"
         url="">
 
-  <!-- guessesPerQuestion: answers per question. timeLimit: seconds per question (0 = untimed). -->
-  <rules guessesPerQuestion="1" timeLimit="0"/>
+  <!--
+    answersPerQuestion: valid answers that score per question.
+    maxAttempts: tries per question (0 = unlimited: wrong answers cost nothing).
+    timeLimit: seconds per question (0 = untimed); the clock pauses while an
+               answer is being checked.
+  -->
+  <rules answersPerQuestion="1" maxAttempts="0" timeLimit="30"/>
 
   <!--
-    minShare: an answer lands in the first tier whose minShare it reaches, where
-    share = estimated fraction of players who'd give that answer.
-    The elite tier is never picked by share alone: it needs merit (see <elite>)
-    or a human. maxShare: above this share an answer can't be elite.
+    rarity = % of players who'd give a MORE popular answer (0 = the most
+    popular). An answer gets the tier with the highest minRarity it reaches.
+    Elite needs merit (see <elite>) or a human; minRarity is how obscure it must stay.
   -->
   <tiers>
-    <tier id="common"   label="Common"   points="10"  minShare="0.06"/>
-    <tier id="uncommon" label="Uncommon" points="30"  minShare="0.02"/>
-    <tier id="rare"     label="Rare"     points="60"  minShare="0.007"/>
-    <tier id="deep"     label="Deep Cut" points="85"  minShare="0"/>
-    <tier id="elite"    label="Elite"    points="100" elite="true" maxShare="0.02"/>
+    <tier id="common"   label="Common"   points="10"  minRarity="0"/>
+    <tier id="uncommon" label="Uncommon" points="30"  minRarity="50"/>
+    <tier id="rare"     label="Rare"     points="60"  minRarity="75"/>
+    <tier id="deep"     label="Deep Cut" points="85"  minRarity="90"/>
+    <tier id="elite"    label="Elite"    points="100" elite="true" minRarity="75"/>
   </tiers>
 
   <!--
-    source="wikimedia-pageviews": autofill estimates rarity from how often each
-    answer's Wikipedia article is read. source="manual": you set every tier.
+    Where autofill gets rarity from; shares are averaged by weight.
+    kind="pageviews" (any Wikimedia project) or kind="clickstream" (clicks from a
+    question's <context> article; de/en/es/fa/fr/it/ja/pl/pt/ru/zh Wikipedias).
+    Add manual="true" to <rarity> to set every tier by hand instead.
   -->
-  <rarity source="wikimedia-pageviews" project="en.wikipedia" months="12">
-    <!-- strategy="sitelinks": suggest obscure answers covered by many languages' Wikipedias as elite. -->
+  <rarity months="12" curve="0.5">
+    <source kind="pageviews" project="en.wikipedia" weight="1"/>
     <elite strategy="sitelinks" max="3" minSitelinks="15"/>
-    <!-- enabled="true" lets real player answers move tiers once minPlayers have answered. -->
-    <playerData enabled="false" priorWeight="50" minPlayers="20"/>
+    <!-- enabled="true" lets real player answers move tiers; settle="midnight" re-scores everyone fairly after the day. -->
+    <playerData enabled="false" priorWeight="50" minPlayers="20" settle="midnight"/>
   </rarity>
+
+  <!-- Empty dates rerun a random mix of past questions ("none" to switch off). -->
+  <schedule fallback="rerun" questions="0" cooldown="7"/>
 </illion>
 `,
 	"theme.xml": `<?xml version="1.0" encoding="UTF-8"?>
@@ -85,7 +93,8 @@ var files = map[string]string{
   Schedule one <day> per date. Each question lists its valid answers as
   <candidate>s; set wiki="..." when the best Wikipedia article for the answer
   *in this question's context* has a different title.
-  Then run: illion autofill --dir <this folder>
+  Then run "illion autofill" on this folder.
+  Questions in <pool> have no date yet: "illion schedule" moves them onto empty dates.
 -->
 <questions>
   <day date="{{.Today}}">
@@ -103,6 +112,9 @@ var files = map[string]string{
       </candidates>
     </question>
   </day>
+
+  <pool>
+  </pool>
 </questions>
 `,
 }

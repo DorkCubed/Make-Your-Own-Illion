@@ -2,9 +2,11 @@
 //
 //	illion new       <dir> --name Myillion    scaffold a new illion
 //	illion validate  --dir <dir>              check every file for mistakes
+//	illion schedule  --dir <dir>              move pool questions onto empty dates
 //	illion autofill  --dir <dir> [--ahead 7]  draft answers/<date>.xml from questions.xml
+//	illion review    --dir <dir>              edit drafted answers in your browser
 //	illion serve     --dir <dir>              play it at http://localhost:8080
-//	illion misses    --dir <dir> --date D     most common answers that matched nothing
+//	illion report    --dir <dir> --date D     predicted vs actual tiers, and missed answers
 package main
 
 import (
@@ -23,22 +25,27 @@ import (
 
 	"github.com/dorkcubed/Make-Your-Own-Illion/internal/autofill"
 	"github.com/dorkcubed/Make-Your-Own-Illion/internal/content"
+	"github.com/dorkcubed/Make-Your-Own-Illion/internal/report"
+	"github.com/dorkcubed/Make-Your-Own-Illion/internal/review"
 	"github.com/dorkcubed/Make-Your-Own-Illion/internal/scaffold"
 	"github.com/dorkcubed/Make-Your-Own-Illion/internal/server"
 	"github.com/dorkcubed/Make-Your-Own-Illion/internal/store"
 	"github.com/dorkcubed/Make-Your-Own-Illion/internal/wiki"
 )
 
-const version = "0.1.0"
+const version = "0.2.0"
 
 const usage = `illion - build your own rarity trivia game
 
 Usage:
   illion new <dir> --name <Name>     scaffold a new illion
   illion validate [--dir D]          check an illion for mistakes
-  illion autofill [--dir D] [flags]  draft answers from questions.xml using Wikipedia
+  illion schedule [--dir D]          move <pool> questions onto empty dates
+  illion autofill [--dir D] [flags]  draft answers from questions.xml using Wikimedia
+  illion review [--dir D]            check and edit drafted answers in your browser
   illion serve [--dir D] [flags]     run the game
-  illion misses [--dir D] --date D   inputs players typed that matched nothing
+  illion report [--dir D] --date D   predicted vs actual tiers, source accuracy, missed answers
+  illion misses --date D             just the missed answers
   illion version
 
 Run "illion <command> -h" for a command's flags.
@@ -59,6 +66,12 @@ func main() {
 		err = cmdValidate(args)
 	case "autofill":
 		err = cmdAutofill(args)
+	case "schedule":
+		err = cmdSchedule(args)
+	case "review":
+		err = cmdReview(args)
+	case "report":
+		err = cmdReport(args)
 	case "serve":
 		err = cmdServe(args)
 	case "misses":
@@ -199,7 +212,8 @@ func cmdAutofill(args []string) error {
 	if *contact == "" {
 		fmt.Fprintln(os.Stderr, "note: set --contact or ILLION_CONTACT (a URL or email) so Wikimedia can reach you if needed")
 	}
-	client := wiki.NewClient(ill.Config.Rarity.Project, *contact, *cache)
+	client := wiki.NewClient(*contact, *cache)
+	client.Log = os.Stdout
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
 	results, err := autofill.Run(ctx, ill, client, autofill.Options{Dates: dates, Refresh: *refresh, Log: os.Stdout})
@@ -214,6 +228,90 @@ func cmdAutofill(args []string) error {
 		}
 	}
 	return err
+}
+
+// -------------------------------------------------------------- schedule
+
+func cmdSchedule(args []string) error {
+	fs := flag.NewFlagSet("schedule", flag.ExitOnError)
+	dir := fs.String("dir", defaultDir(), "illion folder")
+	ahead := fs.Int("ahead", 14, "fill empty dates from today to this many days ahead")
+	perDay := fs.Int("per-day", 0, "questions per day (default: <schedule questions> or a typical day's size)")
+	fs.Parse(args)
+	ill, err := content.Load(*dir)
+	if err != nil {
+		return err
+	}
+	done, err := review.Schedule(ill, time.Now(), *ahead, *perDay)
+	if err != nil {
+		return err
+	}
+	if len(done) == 0 {
+		fmt.Printf("Nothing to do: no empty dates in the next %d days, or not enough pool questions (%d left) for a full day.\n", *ahead, len(ill.Questions.Pool))
+		return nil
+	}
+	for _, d := range done {
+		fmt.Printf("%s: %s\n", d.Date, strings.Join(d.Questions, ", "))
+	}
+	fmt.Println("\nNext: illion autofill --dir", *dir)
+	return nil
+}
+
+// ---------------------------------------------------------------- review
+
+func cmdReview(args []string) error {
+	fs := flag.NewFlagSet("review", flag.ExitOnError)
+	dir := fs.String("dir", defaultDir(), "illion folder")
+	addr := fs.String("addr", "127.0.0.1:8090", "listen address (keep it on localhost - this page can edit your files)")
+	contact := fs.String("contact", os.Getenv("ILLION_CONTACT"), "URL or email for the Wikimedia User-Agent (or set ILLION_CONTACT)")
+	cache := fs.String("cache", ".illion-cache", "cache directory for Wikimedia responses")
+	fs.Parse(args)
+	if _, err := content.Load(*dir); err != nil {
+		return err
+	}
+	client := wiki.NewClient(*contact, *cache)
+	client.Log = os.Stdout
+	rs := &review.Server{Dir: *dir, Wiki: client}
+	hs := &http.Server{Addr: *addr, Handler: rs.Handler(), ReadHeaderTimeout: 10 * time.Second}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	defer stop()
+	go func() {
+		<-ctx.Done()
+		hs.Close()
+	}()
+	log.Printf("reviewing %s on http://%s (Ctrl+C to stop)", *dir, *addr)
+	if err := hs.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+		return err
+	}
+	return nil
+}
+
+// ---------------------------------------------------------------- report
+
+func cmdReport(args []string) error {
+	fs := flag.NewFlagSet("report", flag.ExitOnError)
+	dir := fs.String("dir", defaultDir(), "illion folder")
+	db := fs.String("db", "illion.db", "SQLite file the server writes to")
+	date := fs.String("date", "", "day to report (YYYY-MM-DD, default yesterday)")
+	fs.Parse(args)
+	ill, err := content.Load(*dir)
+	if err != nil {
+		return err
+	}
+	if *date == "" {
+		*date = addDays(ill.Today(time.Now()), -1)
+	}
+	st, err := store.Open(*db)
+	if err != nil {
+		return err
+	}
+	defer st.Close()
+	r, err := report.Build(context.Background(), ill, st, *date)
+	if err != nil {
+		return err
+	}
+	r.Print(os.Stdout)
+	return nil
 }
 
 // ----------------------------------------------------------------- serve

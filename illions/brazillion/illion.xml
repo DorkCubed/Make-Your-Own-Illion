@@ -9,36 +9,66 @@
         start="2026-11-30"
         url="">
 
-  <!-- guessesPerQuestion: answers per question. timeLimit: seconds per question (0 = untimed). -->
-  <rules guessesPerQuestion="1" timeLimit="30"/>
+  <!--
+    answersPerQuestion: valid answers that score per question.
+    maxAttempts: tries per question, wrong ones included. 0 = unlimited: a wrong
+                 answer just means "try again" until the clock runs out.
+    timeLimit: seconds per question (0 = untimed). The clock pauses while an
+               answer is being checked.
+  -->
+  <rules answersPerQuestion="1" maxAttempts="0" timeLimit="30"/>
 
   <!--
-    minShare: an answer lands in the first tier whose minShare it reaches, where
-    share = estimated fraction of players who'd give that answer.
-    The elite tier is never picked by share alone - it needs merit (see <elite>)
-    or a human. maxShare: above this share an answer can't be elite.
+    Tiers are set by rarity: the % of players who'd give a MORE popular answer
+    to the same question. 0 = the most popular answer; 95 = only 5% of players
+    would say something as rare or rarer. Each answer gets the tier with the
+    highest minRarity it reaches, so every question spreads across the tiers
+    whether it has 5 answers or 50.
+    The elite tier is never picked by rarity alone - it needs merit (see
+    <elite>) or a human; its minRarity is how obscure it must stay.
   -->
   <tiers>
-    <tier id="common"   label="Common"   points="10"  minShare="0.06"/>
-    <tier id="uncommon" label="Uncommon" points="30"  minShare="0.02"/>
-    <tier id="rare"     label="Rare"     points="60"  minShare="0.007"/>
-    <tier id="deep"     label="Deep Cut" points="85"  minShare="0"/>
-    <tier id="elite"    label="Elite"    points="100" elite="true" maxShare="0.02"/>
+    <tier id="common"   label="Common"   points="10"  minRarity="0"/>
+    <tier id="uncommon" label="Uncommon" points="30"  minRarity="50"/>
+    <tier id="rare"     label="Rare"     points="60"  minRarity="75"/>
+    <tier id="deep"     label="Deep Cut" points="85"  minRarity="90"/>
+    <tier id="elite"    label="Elite"    points="100" elite="true" minRarity="75"/>
   </tiers>
 
   <!--
-    source="wikimedia-pageviews": `illion autofill` estimates rarity from the
-    median monthly pageviews of each answer's Wikipedia article.
-    source="manual": you set every tier by hand.
+    Where `illion autofill` gets rarity from. Each source's numbers become
+    shares within the question; shares are averaged by weight.
+      kind="pageviews"   how often the answer's article is read
+      kind="clickstream" how often readers click from the question's <context>
+                         article to the answer's (popularity in context).
+                         Streams a monthly dump: big, but cached per context.
+    The first source's project is where <candidate wiki="..."> titles live;
+    titles on other projects are looked up through Wikidata.
+    curve dampens raw numbers (value^curve) because readership is far more
+    top-heavy than what people actually recall.
   -->
-  <rarity source="wikimedia-pageviews" project="en.wikipedia" months="12">
+  <rarity months="12" curve="0.5">
+    <source kind="pageviews" project="en.wikipedia" weight="1"/>
+    <source kind="pageviews" project="pt.wikipedia" weight="1"/>
+    <source kind="clickstream" project="pt.wikipedia" weight="1"/>
+
     <!-- strategy="sitelinks": suggest obscure answers covered by many languages' Wikipedias as elite. -->
     <elite strategy="sitelinks" max="3" minSitelinks="15"/>
+
     <!--
-      Set enabled="true" to let real players move tiers: once minPlayers have
+      enabled="true" lets real players move tiers: once minPlayers have
       answered, each answer's share blends the Wikimedia estimate (worth
       priorWeight players) with what people actually said.
+      settle="midnight": everyone's points for a day are recalculated from the
+      final answers once it's over, so early and late players score the same.
     -->
-    <playerData enabled="false" priorWeight="50" minPlayers="20"/>
+    <playerData enabled="false" priorWeight="50" minPlayers="20" settle="midnight"/>
   </rarity>
+
+  <!--
+    Dates with nothing in questions.xml: fallback="rerun" replays a random
+    (but for each date always the same) mix of past questions, skipping ones
+    first played in the last `cooldown` days.
+  -->
+  <schedule fallback="rerun" questions="3" cooldown="7"/>
 </illion>

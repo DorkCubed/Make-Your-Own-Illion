@@ -1,6 +1,7 @@
 package server
 
 import (
+	"context"
 	"encoding/json"
 	"html/template"
 	"net/http"
@@ -107,14 +108,20 @@ type tierJSON struct {
 }
 
 type questionJSON struct {
-	ID     string `json:"id"`
-	Prompt string `json:"prompt"`
-	Hint   string `json:"hint,omitempty"`
+	ID         string  `json:"id"`
+	Prompt     string  `json:"prompt"`
+	Hint       string  `json:"hint,omitempty"`
+	FromDate   string  `json:"fromDate,omitempty"`
+	FromNumber int     `json:"fromNumber,omitempty"`
+	Ended      bool    `json:"ended"`
+	EndReason  string  `json:"endReason,omitempty"` // answered | attempts | timeout | skip
+	Attempts   int     `json:"attempts"`
+	Remaining  float64 `json:"remaining"` // seconds left on a started, timed question (-1 = not started)
 }
 
 type guessJSON struct {
 	Question   string   `json:"question"`
-	Outcome    string   `json:"outcome"`
+	Outcome    string   `json:"outcome"` // match | wrong | nomatch | timeout | skip (+ ambiguous | duplicate, never stored)
 	Input      string   `json:"input"`
 	Display    string   `json:"display"`
 	Corrected  bool     `json:"corrected"`
@@ -125,29 +132,33 @@ type guessJSON struct {
 	Candidates []string `json:"candidates,omitempty"`
 }
 
-type dayJSON struct {
-	Date       string         `json:"date"`
-	Today      string         `json:"today"`
-	Number     int            `json:"number"`
-	Game       gameJSON       `json:"game"`
-	Tiers      []tierJSON     `json:"tiers"`
-	MissEmoji  string         `json:"missEmoji"`
-	Questions  []questionJSON `json:"questions"`
-	Guesses    []guessJSON    `json:"guesses"`
-	Finished   bool           `json:"finished"`
-	Score      int            `json:"score"`
-	MaxScore   int            `json:"maxScore"`
-	PlayerData bool           `json:"playerData"`
-}
-
 type gameJSON struct {
 	Name               string `json:"name"`
 	Slug               string `json:"slug"`
 	Tagline            string `json:"tagline"`
 	URL                string `json:"url"`
 	Hashtag            string `json:"hashtag,omitempty"`
-	GuessesPerQuestion int    `json:"guessesPerQuestion"`
+	AnswersPerQuestion int    `json:"answersPerQuestion"`
+	MaxAttempts        int    `json:"maxAttempts"` // 0 = unlimited
 	TimeLimit          int    `json:"timeLimit"`
+}
+
+type dayJSON struct {
+	Date        string         `json:"date"`
+	Today       string         `json:"today"`
+	Number      int            `json:"number"`
+	Rerun       bool           `json:"rerun"`
+	Game        gameJSON       `json:"game"`
+	Tiers       []tierJSON     `json:"tiers"`
+	MissEmoji   string         `json:"missEmoji"`
+	Questions   []questionJSON `json:"questions"`
+	Guesses     []guessJSON    `json:"guesses"`
+	Finished    bool           `json:"finished"`
+	Score       int            `json:"score"`
+	MaxScore    int            `json:"maxScore"`
+	PlayerData  bool           `json:"playerData"`
+	Provisional bool           `json:"provisional"` // points may still change at midnight
+	Settled     bool           `json:"settled"`     // points were recalculated from the day's final answers
 }
 
 // resolveDate picks the requested date (default today) and refuses the
@@ -159,17 +170,99 @@ func (s *Server) resolveDate(w http.ResponseWriter, ill *content.Illion, raw str
 		date = today
 	}
 	if date > today || !ill.Playable(date) {
+		latest := ""
+		if dates := ill.PlayableDates(today); len(dates) > 0 {
+			latest = dates[0]
+		}
 		writeJSON(w, http.StatusNotFound, map[string]string{
 			"error":  "There's no puzzle for " + date + " (yet).",
-			"latest": latestPlayable(ill, today),
+			"latest": latest,
 		})
 		return "", false
 	}
 	return date, true
 }
 
+// questionState is how far a player is through one question.
+type questionState struct {
+	valid, attempts int
+	ended           bool
+	reason          string
+}
+
+func stateOf(guesses []store.Guess, qid string, rules content.Rules) questionState {
+	var st questionState
+	for _, g := range guesses {
+		if g.Question != qid {
+			continue
+		}
+		switch g.Outcome {
+		case "match":
+			st.valid++
+			st.attempts++
+		case "wrong", "nomatch":
+			st.attempts++
+		case "timeout", "skip":
+			st.ended, st.reason = true, g.Outcome
+		}
+	}
+	switch {
+	case st.ended:
+	case st.valid >= rules.AnswersPerQuestion:
+		st.ended, st.reason = true, "answered"
+	case rules.MaxAttempts > 0 && st.attempts >= rules.MaxAttempts:
+		st.ended, st.reason = true, "attempts"
+	}
+	return st
+}
+
+func finished(day *game.Day, guesses []store.Guess, rules content.Rules) bool {
+	for _, q := range day.Questions {
+		if !stateOf(guesses, q.ID, rules).ended {
+			return false
+		}
+	}
+	return true
+}
+
+// scores decides what each answer to a question is worth for this date.
+// Past days whose points settle at midnight use the final answer counts
+// (cached - they can't change any more); otherwise the counts so far.
+func (s *Server) scores(ctx context.Context, ill *content.Illion, tiers *game.Tiers, date string, q *game.Question) (map[string]game.Scored, error) {
+	pd := ill.Config.Rarity.PlayerData
+	settled := pd.SettlesAtMidnight() && date < s.today(ill)
+	if settled {
+		s.settledMu.Lock()
+		cached, ok := s.settled[date][q.ID]
+		fresh := s.settledFor == ill
+		s.settledMu.Unlock()
+		if ok && fresh {
+			return cached, nil
+		}
+	}
+	counts, total := map[string]int{}, 0
+	if pd.Enabled {
+		var err error
+		if counts, total, err = s.store.Counts(ctx, date, q.ID); err != nil {
+			return nil, err
+		}
+	}
+	scored := tiers.Question(q.Answers, counts, total, pd)
+	if settled {
+		s.settledMu.Lock()
+		if s.settledFor == ill {
+			if s.settled[date] == nil {
+				s.settled[date] = map[string]map[string]game.Scored{}
+			}
+			s.settled[date][q.ID] = scored
+		}
+		s.settledMu.Unlock()
+	}
+	return scored, nil
+}
+
 func (s *Server) handleDay(w http.ResponseWriter, r *http.Request) {
-	ill, _ := s.snapshot()
+	ill, tiers := s.snapshot()
 	pid := player(w, r)
 	date, ok := s.resolveDate(w, ill, r.URL.Query().Get("date"))
 	if !ok {
@@ -180,49 +273,81 @@ func (s *Server) handleDay(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, err)
 		return
 	}
-	guesses, err := s.store.PlayerDay(r.Context(), pid, date)
+	out, err := s.dayPayload(r.Context(), ill, tiers, day, pid)
 	if err != nil {
 		s.fail(w, err)
 		return
 	}
-	writeJSON(w, http.StatusOK, s.dayPayload(ill, day, guesses))
+	writeJSON(w, http.StatusOK, out)
 }
 
-func (s *Server) dayPayload(ill *content.Illion, day *game.Day, guesses []store.Guess) dayJSON {
+func (s *Server) dayPayload(ctx context.Context, ill *content.Illion, tiers *game.Tiers, day *game.Day, pid string) (dayJSON, error) {
 	cfg := ill.Config
+	rules := cfg.Rules
+	today := s.today(ill)
+	pd := cfg.Rarity.PlayerData
 	out := dayJSON{
-		Date: day.Date, Today: s.today(ill), Number: day.Number,
+		Date: day.Date, Today: today, Number: day.Number, Rerun: day.Rerun,
 		Game: gameJSON{
 			Name: cfg.Name, Slug: ill.Slug(), Tagline: cfg.Tagline, URL: cfg.URL,
-			Hashtag: ill.Theme.Share.Hashtag, GuessesPerQuestion: cfg.Rules.GuessesPerQuestion,
-			TimeLimit: cfg.Rules.TimeLimit,
+			Hashtag: ill.Theme.Share.Hashtag, AnswersPerQuestion: rules.AnswersPerQuestion,
+			MaxAttempts: rules.MaxAttempts, TimeLimit: rules.TimeLimit,
 		},
-		MissEmoji:  ill.Theme.Share.Miss,
-		PlayerData: cfg.Rarity.PlayerData.Enabled,
-		Guesses:    []guessJSON{},
+		MissEmoji:   ill.Theme.Share.Miss,
+		PlayerData:  pd.Enabled,
+		Settled:     pd.SettlesAtMidnight() && day.Date < today,
+		Provisional: pd.SettlesAtMidnight() && day.Date == today,
+		Guesses:     []guessJSON{},
 	}
 	best := 0
 	for _, t := range cfg.Tiers {
 		out.Tiers = append(out.Tiers, tierJSON{ID: t.ID, Label: t.Label, Points: t.Points, Emoji: ill.Theme.TierStyle(t.ID).Emoji, Elite: t.Elite})
 		best = max(best, t.Points)
 	}
-	for _, q := range day.Questions {
-		out.Questions = append(out.Questions, questionJSON{ID: q.ID, Prompt: q.Prompt, Hint: q.Hint})
+	out.MaxScore = best * len(day.Questions) * rules.AnswersPerQuestion
+
+	guesses, err := s.store.PlayerDay(ctx, pid, day.Date)
+	if err != nil {
+		return out, err
 	}
-	out.MaxScore = best * len(day.Questions) * cfg.Rules.GuessesPerQuestion
+	starts, err := s.store.Starts(ctx, pid, day.Date)
+	if err != nil {
+		return out, err
+	}
+	now := s.opts.Now()
+	for _, q := range day.Questions {
+		st := stateOf(guesses, q.ID, rules)
+		qj := questionJSON{ID: q.ID, Prompt: q.Prompt, Hint: q.Hint, Ended: st.ended, EndReason: st.reason, Attempts: st.attempts, Remaining: -1}
+		if q.FromDate != "" {
+			qj.FromDate, qj.FromNumber = q.FromDate, ill.PuzzleNumber(q.FromDate)
+		}
+		if start, ok := starts[q.ID]; ok && rules.TimeLimit > 0 && !st.ended {
+			qj.Remaining = max(0, deadline(start, rules.TimeLimit, st.attempts).Sub(now).Seconds()-timerSlack.Seconds())
+		}
+		out.Questions = append(out.Questions, qj)
+	}
 	for _, g := range guesses {
-		out.Guesses = append(out.Guesses, guessView(day, g))
+		q, _ := day.Question(g.Question)
+		if out.Settled && g.Outcome == "match" && q != nil {
+			scored, err := s.scores(ctx, ill, tiers, day.Date, q)
+			if err != nil {
+				return out, err
+			}
+			if sc, ok := scored[g.Answer]; ok {
+				g.Tier, g.Points = sc.Tier.ID, sc.Tier.Points
+			}
+		}
+		out.Guesses = append(out.Guesses, guessView(q, g))
 		out.Score += g.Points
 	}
-	out.Finished = finished(day, guesses, cfg.Rules.GuessesPerQuestion)
-	return out
+	out.Finished = finished(day, guesses, rules)
+	return out, nil
 }
 
-func guessView(day *game.Day, g store.Guess) guessJSON {
+func guessView(q *game.Question, g store.Guess) guessJSON {
 	v := guessJSON{Question: g.Question, Outcome: g.Outcome, Input: g.Input, Display: g.Display,
 		Corrected: g.Corrected, Tier: g.Tier, Points: g.Points}
-	q, ok := day.Question(g.Question)
-	if !ok {
+	if q == nil {
 		return v
 	}
 	switch g.Outcome {
@@ -231,26 +356,9 @@ func guessView(day *game.Day, g store.Guess) guessJSON {
 			v.Note = a.Note
 		}
 	case "wrong":
-		for _, w := range q.Wrong {
-			if "wrong:"+content.Slugify(w.Name) == g.Answer {
-				v.Reason = w.Reason
-			}
-		}
+		v.Reason = q.WrongReason(g.Answer)
 	}
 	return v
-}
-
-func finished(day *game.Day, guesses []store.Guess, perQuestion int) bool {
-	used := map[string]int{}
-	for _, g := range guesses {
-		used[g.Question]++
-	}
-	for _, q := range day.Questions {
-		if used[q.ID] < perQuestion {
-			return false
-		}
-	}
-	return true
 }
 
 type dayListItem struct {
@@ -260,16 +368,62 @@ type dayListItem struct {
 
 func (s *Server) handleDays(w http.ResponseWriter, r *http.Request) {
 	ill, _ := s.snapshot()
-	today := s.today(ill)
-	dates := ill.Dates()
-	sort.Sort(sort.Reverse(sort.StringSlice(dates)))
 	out := []dayListItem{}
-	for _, d := range dates {
-		if d <= today && ill.Playable(d) {
-			out = append(out, dayListItem{Date: d, Number: ill.PuzzleNumber(d)})
-		}
+	for _, d := range ill.PlayableDates(s.today(ill)) {
+		out = append(out, dayListItem{Date: d, Number: ill.PuzzleNumber(d)})
 	}
 	writeJSON(w, http.StatusOK, out)
+}
+
+type questionRequest struct {
+	Date     string `json:"date"`
+	Question string `json:"question"`
+}
+
+// handleStart starts a question's timer (once) and says how long is left.
+func (s *Server) handleStart(w http.ResponseWriter, r *http.Request) {
+	ill, _ := s.snapshot()
+	pid := player(w, r)
+	var req questionRequest
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096)).Decode(&req); err != nil {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "bad request"})
+		return
+	}
+	date, ok := s.resolveDate(w, ill, req.Date)
+	if !ok {
+		return
+	}
+	day, err := s.day(ill, date)
+	if err != nil {
+		s.fail(w, err)
+		return
+	}
+	if _, ok := day.Question(req.Question); !ok {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "unknown question"})
+		return
+	}
+	rules := ill.Config.Rules
+	if rules.TimeLimit == 0 {
+		writeJSON(w, http.StatusOK, map[string]float64{"remaining": -1})
+		return
+	}
+	ctx := r.Context()
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	now := s.opts.Now()
+	start, err := s.store.Start(ctx, pid, date, req.Question, now)
+	if err != nil {
+		s.fail(w, err)
+		return
+	}
+	guesses, err := s.store.PlayerDay(ctx, pid, date)
+	if err != nil {
+		s.fail(w, err)
+		return
+	}
+	st := stateOf(guesses, req.Question, rules)
+	remaining := max(0, deadline(start, rules.TimeLimit, st.attempts).Sub(now).Seconds()-timerSlack.Seconds())
+	writeJSON(w, http.StatusOK, map[string]float64{"remaining": remaining})
 }
 
 type guessRequest struct {
@@ -277,14 +431,19 @@ type guessRequest struct {
 	Question string `json:"question"`
 	Input    string `json:"input"`
 	TimedOut bool   `json:"timedOut"`
+	GiveUp   bool   `json:"giveUp"`
 }
 
 type guessResponse struct {
 	guessJSON
-	TierLabel   string `json:"tierLabel,omitempty"`
-	GuessesLeft int    `json:"guessesLeft"`
-	Finished    bool   `json:"finished"`
-	Score       int    `json:"score"`
+	TierLabel     string `json:"tierLabel,omitempty"`
+	Attempts      int    `json:"attempts"`
+	AttemptsLeft  int    `json:"attemptsLeft"` // -1 = unlimited
+	AnswersLeft   int    `json:"answersLeft"`
+	QuestionEnded bool   `json:"questionEnded"`
+	EndReason     string `json:"endReason,omitempty"`
+	Finished      bool   `json:"finished"`
+	Score         int    `json:"score"`
 }
 
 func (s *Server) handleGuess(w http.ResponseWriter, r *http.Request) {
@@ -313,64 +472,70 @@ func (s *Server) handleGuess(w http.ResponseWriter, r *http.Request) {
 	if utf8.RuneCountInString(input) > 100 {
 		input = string([]rune(input)[:100])
 	}
-	if input == "" && !req.TimedOut {
+	if input == "" && !req.TimedOut && !req.GiveUp {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "type an answer"})
 		return
 	}
 
-	// One guess at a time, so the limit can't be raced.
+	// One guess at a time, so limits can't be raced.
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	ctx := r.Context()
+	rules := ill.Config.Rules
 	all, err := s.store.PlayerDay(ctx, pid, date)
 	if err != nil {
 		s.fail(w, err)
 		return
 	}
-	perQ := ill.Config.Rules.GuessesPerQuestion
-	var mine []store.Guess
-	for _, g := range all {
-		if g.Question == q.ID {
-			mine = append(mine, g)
-		}
-	}
-	if len(mine) >= perQ {
-		writeJSON(w, http.StatusConflict, map[string]string{"error": "no guesses left for this question"})
+	st := stateOf(all, q.ID, rules)
+	if st.ended {
+		writeJSON(w, http.StatusConflict, map[string]string{"error": "this question is over"})
 		return
 	}
-
-	g := store.Guess{Player: pid, Day: date, Question: q.ID, Input: input}
+	now := s.opts.Now()
+	today := s.today(ill)
+	g := store.Guess{Player: pid, Day: date, Question: q.ID, Input: input, Live: date == today, Created: now}
 	resp := guessResponse{}
+
+	timedOut := req.TimedOut
+	if rules.TimeLimit > 0 && !timedOut {
+		start, err := s.store.Start(ctx, pid, date, q.ID, now)
+		if err != nil {
+			s.fail(w, err)
+			return
+		}
+		timedOut = now.After(deadline(start, rules.TimeLimit, st.attempts))
+	}
+
 	switch res := q.Match(input); {
-	case req.TimedOut:
+	case timedOut:
 		g.Outcome, g.Input = "timeout", ""
+	case req.GiveUp:
+		g.Outcome, g.Input = "skip", ""
 	case res.Kind == match.Ambiguous:
 		resp.Outcome, resp.Input = "ambiguous", input
 		for _, c := range res.Candidates {
 			resp.Candidates = append(resp.Candidates, c.Name)
 		}
-		resp.GuessesLeft = perQ - len(mine)
+		s.fillProgress(&resp, day, all, q.ID, rules)
 		writeJSON(w, http.StatusOK, resp)
 		return
 	case res.Kind == match.Match:
-		for _, prev := range mine {
-			if prev.Answer == res.Entry.ID {
+		for _, prev := range all {
+			if prev.Question == q.ID && prev.Answer == res.Entry.ID {
 				resp.Outcome, resp.Input, resp.Display = "duplicate", input, res.Entry.Name
-				resp.GuessesLeft = perQ - len(mine)
+				s.fillProgress(&resp, day, all, q.ID, rules)
 				writeJSON(w, http.StatusOK, resp)
 				return
 			}
 		}
-		a, _ := q.Answer(res.Entry.ID)
-		counts, total := map[string]int{}, 0
-		pd := ill.Config.Rarity.PlayerData
-		if pd.Enabled {
-			if counts, total, err = s.store.Counts(ctx, date, q.ID); err != nil {
-				s.fail(w, err)
-				return
-			}
+		scored, err := s.scores(ctx, ill, tiers, date, q)
+		if err != nil {
+			s.fail(w, err)
+			return
 		}
-		tier, _ := tiers.Effective(a, counts[a.ID], total, pd)
+		a, _ := q.Answer(res.Entry.ID)
+		tier := scored[a.ID].Tier
 		g.Outcome, g.Answer, g.Display, g.Corrected = "match", a.ID, a.Name, res.Corrected
 		g.Tier, g.Points = tier.ID, tier.Points
 		resp.TierLabel = tier.Label
@@ -384,13 +549,25 @@ func (s *Server) handleGuess(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	all = append(all, g)
-	resp.guessJSON = guessView(day, g)
-	resp.GuessesLeft = perQ - len(mine) - 1
-	resp.Finished = finished(day, all, perQ)
+	resp.guessJSON = guessView(q, g)
+	s.fillProgress(&resp, day, all, q.ID, rules)
+	writeJSON(w, http.StatusOK, resp)
+}
+
+func (s *Server) fillProgress(resp *guessResponse, day *game.Day, all []store.Guess, qid string, rules content.Rules) {
+	st := stateOf(all, qid, rules)
+	resp.Attempts = st.attempts
+	resp.AttemptsLeft = -1
+	if rules.MaxAttempts > 0 {
+		resp.AttemptsLeft = max(0, rules.MaxAttempts-st.attempts)
+	}
+	resp.AnswersLeft = max(0, rules.AnswersPerQuestion-st.valid)
+	resp.QuestionEnded, resp.EndReason = st.ended, st.reason
+	resp.Finished = finished(day, all, rules)
+	resp.Score = 0
 	for _, x := range all {
 		resp.Score += x.Points
 	}
-	writeJSON(w, http.StatusOK, resp)
 }
 
 type revealAnswer struct {
@@ -435,7 +612,7 @@ func (s *Server) handleReveal(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, err)
 		return
 	}
-	if date == s.today(ill) && !finished(day, mine, ill.Config.Rules.GuessesPerQuestion) {
+	if date == s.today(ill) && !finished(day, mine, ill.Config.Rules) {
 		writeJSON(w, http.StatusForbidden, map[string]string{"error": "finish today's puzzle first"})
 		return
 	}
@@ -445,10 +622,9 @@ func (s *Server) handleReveal(w http.ResponseWriter, r *http.Request) {
 			yours[g.Question+"/"+g.Answer] = true
 		}
 	}
-	pd := ill.Config.Rarity.PlayerData
-	var out []revealQuestion
+	out := []revealQuestion{}
 	for _, q := range day.Questions {
-		counts, total, err := s.store.Counts(ctx, date, q.ID)
+		counts, _, err := s.store.Counts(ctx, date, q.ID)
 		if err != nil {
 			s.fail(w, err)
 			return
@@ -458,9 +634,14 @@ func (s *Server) handleReveal(w http.ResponseWriter, r *http.Request) {
 			s.fail(w, err)
 			return
 		}
+		scored, err := s.scores(ctx, ill, tiers, date, q)
+		if err != nil {
+			s.fail(w, err)
+			return
+		}
 		rq := revealQuestion{ID: q.ID, Prompt: q.Prompt, Players: players, Answers: []revealAnswer{}, Wrong: []revealWrong{}}
 		for _, a := range q.Answers {
-			tier, _ := tiers.Effective(a, counts[a.ID], total, pd)
+			tier := scored[a.ID].Tier
 			ra := revealAnswer{Name: a.Name, Tier: tier.ID, Points: tier.Points, Note: a.Note, Yours: yours[q.ID+"/"+a.ID]}
 			if players > 0 {
 				ra.Percent = 100 * float64(counts[a.ID]) / float64(players)

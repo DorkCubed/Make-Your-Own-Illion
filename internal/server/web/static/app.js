@@ -1,11 +1,13 @@
 // The game client. No framework and no build step: the Go binary serves
-// this file as-is. All answers are judged by the server.
+// this file as-is. All answers are judged by the server, which also keeps the
+// real clock; this page only pauses its countdown while an answer is being
+// checked, so players never lose time to the network.
 (() => {
   'use strict';
 
   const app = document.getElementById('app');
   const params = new URLSearchParams(location.search);
-  const state = { day: null, started: false, qIndex: 0, timer: null, deadline: 0, busy: false };
+  const state = { day: null, started: false, qIndex: 0, timer: null, deadline: 0, pausedAt: 0, busy: false };
 
   // ------------------------------------------------------------ helpers
 
@@ -56,22 +58,26 @@
     return d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
   }
 
+  const g = () => state.day.game;
   const tier = (id) => state.day.tiers.find((t) => t.id === id);
   const tierVar = (id) => (id ? `var(--tier-${id})` : null);
-  const perQ = () => state.day.game.guessesPerQuestion;
-  const guessesFor = (qid) => state.day.guesses.filter((g) => g.question === qid);
+  const guessesFor = (qid) => state.day.guesses.filter((x) => x.question === qid);
+  const validFor = (qid) => guessesFor(qid).filter((x) => x.outcome === 'match');
+  const currentQ = () => state.day.questions[state.qIndex];
+  const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
-  function chip(g) {
-    if (g.outcome === 'match') {
-      const t = tier(g.tier);
-      return h('span', { class: 'chip', '--tier': tierVar(g.tier) }, `${t ? t.label : g.tier} · ${g.points}`);
+  const endLabels = { timeout: 'Time’s up', skip: 'Gave up', attempts: 'Out of attempts' };
+
+  function chip(x) {
+    if (x.outcome === 'match') {
+      const t = tier(x.tier);
+      return h('span', { class: 'chip', '--tier': tierVar(x.tier) }, `${t ? t.label : x.tier} · ${x.points}`);
     }
-    const label = { wrong: 'Wrong', nomatch: 'Not valid', timeout: "Time's up" }[g.outcome] || 'Miss';
-    return h('span', { class: 'chip miss' }, `${label} · 0`);
+    return h('span', { class: 'chip miss' }, `${endLabels[x.outcome] || 'Miss'} · 0`);
   }
 
   // Per-viewer stats live in localStorage - a convenience only.
-  const storeKey = () => `illion:${state.day.game.slug}:scores`;
+  const storeKey = () => `illion:${g().slug}:scores`;
   function readScores() {
     try { return JSON.parse(localStorage.getItem(storeKey()) || '{}'); } catch { return {}; }
   }
@@ -98,8 +104,9 @@
   function route() {
     const d = state.day;
     if (d.finished) return renderResults();
-    if (!state.started && d.guesses.length === 0) return renderIntro();
-    state.qIndex = d.questions.findIndex((q) => guessesFor(q.id).length < perQ());
+    const anyProgress = d.questions.some((q) => q.ended || q.attempts > 0 || q.remaining >= 0);
+    if (!state.started && !anyProgress) return renderIntro();
+    state.qIndex = d.questions.findIndex((q) => !q.ended);
     renderQuestion();
   }
 
@@ -123,19 +130,20 @@
   }
 
   function rulesText() {
-    const d = state.day;
-    const n = d.questions.length;
-    const g = perQ();
-    const parts = [`${n} question${n === 1 ? '' : 's'}.`,
-      g === 1 ? 'One answer each.' : `${g} answers each.`,
-      'Any correct answer scores, but the rarer it is, the more it’s worth.'];
-    if (d.game.timeLimit) parts.push(`You have ${d.game.timeLimit} seconds per question.`);
+    const n = state.day.questions.length;
+    const per = g().answersPerQuestion;
+    const parts = [`${plural(n, 'question')}.`,
+      per === 1 ? 'Give one correct answer to each' : `Give ${per} correct answers to each`,
+      '- the rarer the answer, the more it’s worth.'];
+    parts.push(g().maxAttempts > 0
+      ? `You get ${plural(g().maxAttempts, 'attempt')} per question.`
+      : 'Wrong answers cost nothing: keep trying.');
+    if (g().timeLimit) parts.push(`You have ${g().timeLimit} seconds per question (the clock stops while we check your answer).`);
     return parts.join(' ');
   }
 
   function buildHelp() {
-    const body = document.getElementById('help-body');
-    body.replaceChildren(
+    document.getElementById('help-body').replaceChildren(
       h('p', {}, rulesText()),
       h('p', { class: 'muted' }, 'Typos and partial names are fine: we’ll correct them to the full answer. If what you typed could mean more than one answer, we’ll ask which.'),
       ladder(),
@@ -146,7 +154,8 @@
     const d = state.day;
     render(h('div', { class: 'card stack' },
       h('div', { class: 'eyebrow' }, `#${d.number} · ${prettyDate(d.date)}`),
-      h('h1', {}, d.game.tagline || d.game.name),
+      d.rerun && h('div', { class: 'notice' }, 'Rerun day: a fresh mix of questions from past puzzles.'),
+      h('h1', {}, g().tagline || g().name),
       h('p', {}, rulesText()),
       ladder(),
       h('button', { class: 'btn primary block', type: 'button', onclick: () => { state.started = true; route(); } }, 'Play')));
@@ -157,66 +166,88 @@
   function progressBar() {
     return h('div', { class: 'progress', 'aria-hidden': 'true' },
       state.day.questions.map((q, i) => {
-        const gs = guessesFor(q.id);
-        const best = gs.filter((g) => g.outcome === 'match').sort((a, b) => b.points - a.points)[0];
-        if (gs.length >= perQ()) return h('span', { class: 'done', '--dot': best ? tierVar(best.tier) : 'var(--bad)' });
+        if (q.ended) {
+          const best = validFor(q.id).sort((a, b) => b.points - a.points)[0];
+          return h('span', { class: 'done', '--dot': best ? tierVar(best.tier) : 'var(--bad)' });
+        }
         return h('span', { class: i === state.qIndex ? 'current' : '' });
       }));
   }
 
+  function attemptsLine(q) {
+    const tries = guessesFor(q.id).filter((x) => x.outcome === 'wrong' || x.outcome === 'nomatch');
+    if (!tries.length) return null;
+    return h('div', { class: 'tries' }, tries.map((x) => h('span', { class: 'try' }, x.display)));
+  }
+
   function renderQuestion(message) {
     const d = state.day;
-    const q = d.questions[state.qIndex];
-    const previous = guessesFor(q.id);
+    const q = currentQ();
+    const per = g().answersPerQuestion;
+    const got = validFor(q.id);
     const input = h('input', {
       type: 'text', name: 'answer', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off',
       spellcheck: 'false', enterkeyhint: 'go', maxlength: '100', 'aria-label': 'Your answer', placeholder: 'Your answer',
     });
-    const button = h('button', { class: 'btn primary', type: 'submit' }, 'Submit');
-    const extra = h('div', { class: 'stack' }, message || null);
+    const extra = h('div', { class: 'stack', 'aria-live': 'polite' }, message || null);
     const form = h('form', {
       class: 'guess-form',
       onsubmit: (e) => {
         e.preventDefault();
         const v = input.value.trim();
-        if (v) submit(v, false, extra);
+        if (v) submit({ input: v }, extra);
       },
-    }, input, button);
+    }, input, h('button', { class: 'btn primary', type: 'submit' }, 'Submit'));
 
-    const timerBox = d.game.timeLimit ? h('div', { class: 'stack' },
+    const timerBox = g().timeLimit ? h('div', { class: 'stack' },
       h('div', { class: 'timer', role: 'progressbar', 'aria-label': 'Time left' }, h('div')),
       h('div', { class: 'muted small timer-label' }, '')) : null;
 
+    let eyebrow = `Question ${state.qIndex + 1} of ${d.questions.length}`;
+    if (per > 1) eyebrow += ` · ${got.length} of ${per} answers`;
+    if (g().maxAttempts > 0) eyebrow += ` · ${plural(g().maxAttempts - q.attempts, 'attempt')} left`;
+
     render(h('div', { class: 'card stack' },
       progressBar(),
-      h('div', { class: 'eyebrow' }, `Question ${state.qIndex + 1} of ${d.questions.length}` +
-        (perQ() > 1 ? ` · answer ${previous.length + 1} of ${perQ()}` : '')),
+      h('div', { class: 'eyebrow' }, eyebrow),
+      q.fromNumber && h('div', { class: 'muted small' }, `Rerun from #${q.fromNumber} (${prettyDate(q.fromDate)})`),
       h('h2', { class: 'prompt' }, q.prompt),
       q.hint && h('p', { class: 'muted' }, q.hint),
-      previous.length > 0 && h('div', { class: 'choices' }, previous.map((g) => h('span', {}, chip(g), ' ', g.display))),
+      got.length > 0 && h('div', { class: 'choices' }, got.map((x) => h('span', {}, chip(x), ' ', x.display))),
       timerBox,
       form,
-      extra));
+      attemptsLine(q),
+      extra,
+      h('button', { class: 'link-btn', type: 'button', onclick: () => submit({ giveUp: true }, extra) }, 'Give up on this question')));
     input.focus();
     startTimer(timerBox, extra);
   }
 
-  function startTimer(box, extra) {
+  // ---------------------------------------------------------------- timer
+
+  async function startTimer(box, extra) {
     stopTimer();
-    const limit = state.day.game.timeLimit;
-    if (!limit || !box) return;
-    state.deadline = Date.now() + limit * 1000;
+    if (!g().timeLimit || !box) return;
+    const q = currentQ();
+    let remaining = q.remaining >= 0 ? q.remaining : g().timeLimit;
+    const r = await api('/api/start', { date: state.day.date, question: q.id });
+    if (r.ok && r.data.remaining >= 0) remaining = r.data.remaining;
+    if (currentQ() !== q || !box.isConnected) return; // moved on meanwhile
+    state.deadline = Date.now() + remaining * 1000;
+    state.pausedAt = 0;
     const bar = box.querySelector('.timer');
     const fill = bar.firstChild;
     const label = box.querySelector('.timer-label');
+    const limit = g().timeLimit * 1000;
     const tick = () => {
+      if (state.pausedAt) return;
       const left = Math.max(0, state.deadline - Date.now());
-      fill.style.width = `${(100 * left) / (limit * 1000)}%`;
+      fill.style.width = `${Math.min(100, (100 * left) / limit)}%`;
       bar.classList.toggle('low', left < 5000);
       label.textContent = `${Math.ceil(left / 1000)}s left`;
       if (left <= 0) {
         stopTimer();
-        submit('', true, extra);
+        submit({ timedOut: true }, extra);
       }
     };
     tick();
@@ -228,95 +259,133 @@
     state.timer = null;
   }
 
-  async function submit(input, timedOut, extra) {
+  // Checking an answer never costs time.
+  function pauseTimer() { if (state.timer && !state.pausedAt) state.pausedAt = Date.now(); }
+  function resumeTimer() {
+    if (state.pausedAt) {
+      state.deadline += Date.now() - state.pausedAt;
+      state.pausedAt = 0;
+    }
+  }
+
+  // ------------------------------------------------------------ submitting
+
+  async function submit(body, extra) {
     if (state.busy) return;
     state.busy = true;
+    pauseTimer();
     app.querySelectorAll('button, input').forEach((el) => { el.disabled = true; });
     const d = state.day;
-    const q = d.questions[state.qIndex];
-    const r = await api('/api/guess', { date: d.date, question: q.id, input, timedOut });
+    const q = currentQ();
+    const r = await api('/api/guess', { date: d.date, question: q.id, ...body });
     state.busy = false;
     app.querySelectorAll('button, input').forEach((el) => { el.disabled = false; });
+    resumeTimer();
 
     if (!r.ok) {
       if (r.status === 409) { stopTimer(); return load(); }
       extra.replaceChildren(h('div', { class: 'notice bad' }, r.data.error || 'Something went wrong.'));
       return;
     }
-    const g = r.data;
-    if (g.outcome === 'ambiguous') {
+    const res = r.data;
+    const input = app.querySelector('input[name=answer]');
+    if (res.outcome === 'ambiguous') {
       extra.replaceChildren(
-        h('div', { class: 'notice' }, `“${g.input}” could be more than one answer. Which did you mean?`),
-        h('div', { class: 'choices' }, g.candidates.map((c) =>
-          h('button', { class: 'btn', type: 'button', onclick: () => submit(c, false, extra) }, c))));
+        h('div', { class: 'notice' }, `“${res.input}” could be more than one answer. Which did you mean?`),
+        h('div', { class: 'choices' }, res.candidates.map((c) =>
+          h('button', { class: 'btn', type: 'button', onclick: () => submit({ input: c }, extra) }, c))));
       return;
     }
-    if (g.outcome === 'duplicate') {
-      extra.replaceChildren(h('div', { class: 'notice' }, `You already said ${g.display}. Try another one!`));
-      app.querySelector('input')?.select();
+    if (res.outcome === 'duplicate') {
+      extra.replaceChildren(h('div', { class: 'notice' }, `You already said ${res.display}. Try another one!`));
+      input?.select();
       return;
     }
-    stopTimer();
-    d.guesses.push(g);
-    d.score = g.score;
-    d.finished = g.finished;
-    renderFeedback(g);
+
+    // Anything else was recorded.
+    d.guesses.push(res);
+    d.score = res.score;
+    d.finished = res.finished;
+    q.attempts = res.attempts;
+    q.ended = res.questionEnded;
+    q.endReason = res.endReason;
+
+    if (q.ended) {
+      stopTimer();
+      return renderFeedback(q);
+    }
+    // Still going: say what happened and keep the clock running.
+    if (res.outcome === 'match') {
+      return renderQuestion(h('div', { class: 'notice good', '--tier': tierVar(res.tier) },
+        `${res.display}: ${res.tierLabel || res.tier}, +${res.points}. ${res.answersLeft} more to go!`));
+    }
+    const left = res.attemptsLeft >= 0 ? ` ${plural(res.attemptsLeft, 'attempt')} left.` : ' Try again!';
+    const msg = res.outcome === 'wrong'
+      ? [h('strong', {}, `Not quite: ${res.display}. `), res.reason || '', left]
+      : [h('strong', {}, `“${res.display}” isn’t on our list.`), left];
+    extra.replaceChildren(h('div', { class: 'notice bad shake' }, msg));
+    const tries = app.querySelector('.tries');
+    const fresh = attemptsLine(q);
+    if (tries) tries.replaceWith(fresh); else extra.before(fresh);
+    if (input) { input.value = ''; input.focus(); }
   }
 
   // ------------------------------------------------------------ feedback
 
-  function renderFeedback(g) {
+  function renderFeedback(q) {
     const d = state.day;
-    const q = d.questions[state.qIndex];
-    const t = tier(g.tier);
-    const left = perQ() - guessesFor(q.id).length;
+    const got = validFor(q.id);
     let body;
-    if (g.outcome === 'match') {
-      body = h('div', { class: `result stack${t && t.elite ? ' elite' : ''}`, '--tier': tierVar(g.tier) },
-        h('div', {}, h('span', { class: 'chip big-chip' }, `${t ? `${t.emoji || ''} ${t.label}` : g.tier}`)),
-        h('div', { class: 'answer' }, g.display),
-        g.corrected && h('div', { class: 'corrected' }, `You typed “${g.input}”`),
-        h('div', { class: 'points' }, `+${g.points}`),
-        g.note && h('div', { class: 'note' }, g.note));
+    if (got.length) {
+      const best = got.reduce((a, b) => (b.points > a.points ? b : a));
+      const t = tier(best.tier);
+      body = h('div', { class: `result stack${t && t.elite ? ' elite' : ''}`, '--tier': tierVar(best.tier) },
+        got.map((x) => {
+          const xt = tier(x.tier);
+          return h('div', { class: 'stack', '--tier': tierVar(x.tier) },
+            h('div', {}, h('span', { class: 'chip big-chip' }, `${xt ? `${xt.emoji || ''} ${xt.label}` : x.tier}`)),
+            h('div', { class: 'answer' }, x.display),
+            x.corrected && h('div', { class: 'corrected' }, `You typed “${x.input}”`),
+            x.note && h('div', { class: 'note' }, x.note));
+        }),
+        h('div', { class: 'points' }, `+${got.reduce((s, x) => s + x.points, 0)}`),
+        q.attempts > got.length && h('div', { class: 'muted small' }, `after ${plural(q.attempts, 'try', 'tries')}`));
     } else {
-      const title = { wrong: 'Not quite', nomatch: 'Not a valid answer', timeout: 'Time’s up' }[g.outcome];
       body = h('div', { class: 'result stack', '--tier': 'var(--bad)' },
-        h('div', {}, h('span', { class: 'chip big-chip miss' }, title)),
-        g.outcome !== 'timeout' && h('div', { class: 'answer' }, g.display),
-        g.reason && h('div', { class: 'note' }, g.reason),
-        g.outcome === 'nomatch' && h('div', { class: 'corrected' }, 'That’s not on our list for this question.'),
-        h('div', { class: 'points' }, '+0'));
+        h('div', {}, h('span', { class: 'chip big-chip miss' }, endLabels[q.endReason] || 'No answer')),
+        h('div', { class: 'points' }, '+0'),
+        h('div', { class: 'corrected' }, 'You’ll see every answer at the end.'));
     }
-    let next;
-    if (left > 0) next = h('button', { class: 'btn primary block', type: 'button', onclick: () => renderQuestion() }, 'Answer again');
-    else if (d.finished) next = h('button', { class: 'btn primary block', type: 'button', onclick: renderResults }, 'See results');
-    else next = h('button', { class: 'btn primary block', type: 'button', onclick: route }, 'Next question');
+    const next = d.finished
+      ? h('button', { class: 'btn primary block', type: 'button', onclick: renderResults }, 'See results')
+      : h('button', { class: 'btn primary block', type: 'button', onclick: route }, 'Next question');
     render(h('div', { class: 'card stack' }, progressBar(), body, next));
     next.focus();
   }
 
   // ------------------------------------------------------------- results
 
-  function emojiFor(g) {
-    if (g.outcome === 'match') return (tier(g.tier) || {}).emoji || '✅';
-    return state.day.missEmoji || '❌';
+  function emojiLine(q) {
+    const per = g().answersPerQuestion;
+    const got = validFor(q.id).map((x) => (tier(x.tier) || {}).emoji || '✅');
+    while (got.length < per) got.push(state.day.missEmoji || '❌');
+    return got.join('');
   }
 
   function emojiLines() {
-    const d = state.day;
-    const lines = d.questions.map((q) => guessesFor(q.id).map(emojiFor).join(''));
-    return perQ() === 1 ? [lines.join('')] : lines;
+    const lines = state.day.questions.map(emojiLine);
+    return g().answersPerQuestion === 1 ? [lines.join('')] : lines;
   }
 
   function shareText() {
     const d = state.day;
-    const url = d.game.url || location.origin;
+    const url = g().url || location.origin;
     return [
-      `${d.game.name} #${d.number}`,
+      `${g().name} #${d.number}`,
       ...emojiLines(),
       `${d.score}/${d.maxScore}`,
       url + (d.date !== d.today ? `/?date=${d.date}` : ''),
-      d.game.hashtag,
+      g().hashtag,
     ].filter(Boolean).join('\n');
   }
 
@@ -344,7 +413,7 @@
     const dates = Object.keys(scores).sort();
     let streak = 0;
     const day = new Date(state.day.today + 'T12:00:00');
-    if (!scores[state.day.today]) day.setDate(day.getDate() - 1);
+    if (scores[state.day.today] == null) day.setDate(day.getDate() - 1);
     for (;;) {
       const key = day.toISOString().slice(0, 10);
       if (scores[key] == null) break;
@@ -373,15 +442,23 @@
     stopTimer();
     const d = state.day;
     saveScore();
-    const rows = h('ul', { class: 'rows' }, d.questions.map((q) =>
-      h('li', {},
+    const rows = h('ul', { class: 'rows' }, d.questions.map((q) => {
+      const got = validFor(q.id);
+      const tries = q.attempts - got.length;
+      return h('li', {},
         h('div', { class: 'q' }, q.prompt),
-        guessesFor(q.id).map((g) => h('div', { class: 'a' }, h('span', {}, g.outcome === 'timeout' ? '—' : g.display), chip(g))))));
+        got.length
+          ? got.map((x) => h('div', { class: 'a' }, h('span', {}, x.display), chip(x)))
+          : h('div', { class: 'a' }, h('span', { class: 'muted' }, '-'), chip({ outcome: q.endReason })),
+        tries > 0 && h('div', { class: 'muted small' }, `${plural(tries, 'wrong guess', 'wrong guesses')} first`));
+    }));
     render(
       h('div', { class: 'card stack' },
-        h('div', { class: 'eyebrow', style: { textAlign: 'center' } }, `${d.game.name} #${d.number} · ${prettyDate(d.date)}`),
+        h('div', { class: 'eyebrow', style: { textAlign: 'center' } }, `${g().name} #${d.number} · ${prettyDate(d.date)}`),
         h('div', { class: 'score' }, h('div', { class: 'num' }, d.score), h('div', { class: 'muted' }, `out of ${d.maxScore}`)),
         h('div', { class: 'emoji-line', 'aria-hidden': 'true' }, emojiLines().join(' ')),
+        d.provisional && h('div', { class: 'notice small' }, 'Points are provisional: at midnight they’re recalculated from everyone’s answers, so early and late players are scored the same.'),
+        d.settled && h('div', { class: 'notice small' }, 'Final points, settled from everyone’s answers on the day.'),
         h('div', { class: 'btn-row' },
           h('button', { class: 'btn primary', type: 'button', onclick: share }, 'Share'),
           h('button', { class: 'btn', type: 'button', onclick: renderReveal }, 'See all answers'))),
@@ -401,7 +478,7 @@
     const cards = r.data.questions.map((q) => h('div', { class: 'card stack' },
       h('h2', { class: 'prompt', style: { fontSize: '1.15rem' } }, q.prompt),
       h('div', { class: 'muted small' }, q.players
-        ? `${q.players} player${q.players === 1 ? '' : 's'} answered${d.playerData ? ' · tiers adjust to what players actually say' : ''}`
+        ? `${plural(q.players, 'player')} answered${d.playerData ? ' · tiers adjust to what players actually say' : ''}`
         : 'No other players yet.'),
       h('ul', { class: 'reveal-list' }, q.answers.map((a) => {
         const t = tier(a.tier);

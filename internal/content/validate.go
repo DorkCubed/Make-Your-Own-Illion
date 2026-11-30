@@ -39,7 +39,7 @@ var (
 	hexColor  = regexp.MustCompile(`^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$`)
 	fontStack = regexp.MustCompile(`^[A-Za-z0-9 ,'"\-]+$`)
 	idPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9\-]*$`)
-	project   = regexp.MustCompile(`^[a-z\-]+\.wikipedia$`)
+	project   = regexp.MustCompile(`^[a-z][a-z\-]*\.(wikipedia|wiktionary|wikiquote|wikivoyage|wikisource|wikibooks|wikinews|wikiversity)$`)
 )
 
 // Validate checks the illion for mistakes. today decides which days are
@@ -91,15 +91,15 @@ func (v *validator) config() {
 		if t.Points <= 0 {
 			v.add(Error, f, "tier %q needs points > 0", t.ID)
 		}
+		if t.MinRarity < 0 || t.MinRarity > 100 {
+			v.add(Error, f, "tier %q minRarity must be between 0 and 100", t.ID)
+		}
 		if t.Elite {
 			elites++
 			continue
 		}
 		normal++
-		if t.MinShare < 0 || t.MinShare > 1 {
-			v.add(Error, f, "tier %q minShare must be between 0 and 1", t.ID)
-		}
-		if t.MinShare == 0 {
+		if t.MinRarity == 0 {
 			catchAll = true
 		}
 	}
@@ -110,21 +110,66 @@ func (v *validator) config() {
 		v.add(Error, f, "only one tier can be elite")
 	}
 	if normal > 0 && !catchAll {
-		v.add(Warning, f, "no tier has minShare=\"0\"; the lowest tier will catch everything below it")
+		v.add(Error, f, "one non-elite tier needs minRarity=\"0\" so the most popular answers have a tier")
 	}
+
 	r := c.Rarity
-	if r.Source != "wikimedia-pageviews" && r.Source != "manual" {
-		v.add(Error, f, "rarity source %q is not supported (use wikimedia-pageviews or manual)", r.Source)
+	if r.Curve > 2 {
+		v.add(Error, f, "rarity curve=%v is too steep (use 0.3-1; 0.5 is a good default)", r.Curve)
 	}
-	if !project.MatchString(r.Project) {
-		v.add(Error, f, "rarity project %q should look like en.wikipedia", r.Project)
+	for _, s := range r.Sources {
+		if s.Kind != "pageviews" && s.Kind != "clickstream" {
+			v.add(Error, f, "rarity source kind %q is not supported (use pageviews or clickstream)", s.Kind)
+		}
+		if !project.MatchString(s.Project) {
+			v.add(Error, f, "rarity source project %q should look like en.wikipedia or pt.wikipedia", s.Project)
+		}
+		if s.Weight < 0 {
+			v.add(Error, f, "rarity source %s weight can't be negative", s.Key())
+		}
+		if s.Kind == "clickstream" && !ClickstreamLanguage(s.Project) {
+			v.add(Error, f, "Wikimedia only publishes clickstream data for %s Wikipedias, not %s",
+				strings.Join(clickstreamLangs, "/"), s.Project)
+		}
 	}
 	if r.Elite.Strategy != "sitelinks" && r.Elite.Strategy != "manual" {
 		v.add(Error, f, "elite strategy %q is not supported (use sitelinks or manual)", r.Elite.Strategy)
 	}
+	if s := r.PlayerData.Settle; s != "midnight" && s != "live" {
+		v.add(Error, f, "playerData settle=%q must be midnight or live", s)
+	}
 	if c.Rules.TimeLimit < 0 {
 		v.add(Error, f, "timeLimit can't be negative")
 	}
+	if c.Rules.MaxAttempts < 0 {
+		v.add(Error, f, "maxAttempts can't be negative (0 means unlimited)")
+	}
+	if c.Rules.MaxAttempts > 0 && c.Rules.MaxAttempts < c.Rules.AnswersPerQuestion {
+		v.add(Error, f, "maxAttempts (%d) is lower than answersPerQuestion (%d)", c.Rules.MaxAttempts, c.Rules.AnswersPerQuestion)
+	}
+	if c.Rules.MaxAttempts == 0 && c.Rules.TimeLimit == 0 {
+		v.add(Warning, f, "unlimited attempts with no timer: players can keep guessing until they hit something (they can still give up)")
+	}
+	if fb := c.Schedule.Fallback; fb != "rerun" && fb != "none" {
+		v.add(Error, f, "schedule fallback=%q must be rerun or none", fb)
+	}
+}
+
+var clickstreamLangs = []string{"de", "en", "es", "fa", "fr", "it", "ja", "pl", "pt", "ru", "zh"}
+
+// ClickstreamLanguage reports whether Wikimedia publishes clickstream dumps
+// for a project.
+func ClickstreamLanguage(project string) bool {
+	lang, kind, _ := strings.Cut(project, ".")
+	if kind != "wikipedia" {
+		return false
+	}
+	for _, l := range clickstreamLangs {
+		if l == lang {
+			return true
+		}
+	}
+	return false
 }
 
 func (v *validator) theme() {
@@ -179,21 +224,11 @@ func (v *validator) questions() {
 		}
 		ids := map[string]bool{}
 		for _, q := range d.Questions {
-			if !idPattern.MatchString(q.ID) {
-				v.add(Error, f, "%s: question id %q must be lowercase letters, digits and dashes", d.Date, q.ID)
-			}
 			if ids[q.ID] {
 				v.add(Error, f, "%s: question id %q is used twice", d.Date, q.ID)
 			}
 			ids[q.ID] = true
-			if q.Prompt == "" {
-				v.add(Error, f, "%s/%s has no prompt", d.Date, q.ID)
-			}
-			for _, s := range q.Sources {
-				if s.Kind != "wikipedia-category" {
-					v.add(Error, f, "%s/%s: source kind %q is not supported", d.Date, q.ID, s.Kind)
-				}
-			}
+			v.question(d.Date, q, d.Date >= v.today)
 		}
 		if _, ok := v.ill.Answers[d.Date]; !ok {
 			switch {
@@ -204,12 +239,48 @@ func (v *validator) questions() {
 			}
 		}
 	}
+	poolIDs := map[string]bool{}
+	for _, q := range v.ill.Questions.Pool {
+		if poolIDs[q.ID] {
+			v.add(Error, f, "pool: question id %q is used twice", q.ID)
+		}
+		poolIDs[q.ID] = true
+		v.question("pool", q, true)
+	}
 	if v.today != "" {
 		tomorrow := addDays(v.today, 1)
+		fallback := ""
+		if v.ill.Config.Schedule.Fallback == "rerun" {
+			fallback = " (past questions will be rerun)"
+		}
 		for _, d := range []string{v.today, tomorrow} {
 			if !seenDates[d] {
-				v.add(Warning, f, "nothing is scheduled for %s", d)
+				v.add(Warning, f, "nothing is scheduled for %s%s - add a <day> or run `illion schedule`", d, fallback)
 			}
+		}
+	}
+}
+
+func (v *validator) question(where string, q Question, upcoming bool) {
+	f := QuestionsName
+	if !idPattern.MatchString(q.ID) {
+		v.add(Error, f, "%s: question id %q must be lowercase letters, digits and dashes", where, q.ID)
+	}
+	if q.Prompt == "" {
+		v.add(Error, f, "%s/%s has no prompt", where, q.ID)
+	}
+	for _, s := range q.Sources {
+		if s.Kind != "wikipedia-category" {
+			v.add(Error, f, "%s/%s: source kind %q is not supported", where, q.ID, s.Kind)
+		}
+	}
+	if !upcoming || len(q.Contexts) > 0 || (len(q.Candidates) == 0 && len(q.Sources) == 0) {
+		return
+	}
+	for _, s := range v.ill.Config.Rarity.Sources {
+		if s.Kind == "clickstream" {
+			v.add(Warning, f, "%s/%s has no <context> article, so the clickstream source can't score it", where, q.ID)
+			return
 		}
 	}
 }

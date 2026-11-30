@@ -1,39 +1,33 @@
 # Roadmap
 
-## ✅ Phase 0: Skeleton
-- XML formats (`illion.xml`, `theme.xml`, `questions.xml`, `answers/<date>.xml`) with validation
-- `illion new` scaffold, the Brazillion sample, a README that credits Krillion
+## ✅ v0.1: Skeleton and playable game
+- XML formats with validation, the `illion new` scaffold, and the Brazillion sample
+- Autocorrect: exact, then partial, then typo, with "did you mean" and wrong answers with reasons
+- Single-binary server, embedded UI, SQLite, share button, reveal, archive
+- Autofill from Wikimedia pageviews, elite suggestions from sitelinks, a player-data toggle
+- GitHub Actions: CI and a daily autofill PR
 
-## ✅ Phase 1: Playable
-- Autocorrect: exact, then partial, then typos, plus "did you mean" when an input is ambiguous, and `<wrong>` answers with reasons
-- Scoring by tier, with the guess limit enforced on the server
-- `illion serve`: single binary, embedded UI, SQLite, reloads content when files change
-- Results screen, spoiler-free **Share** button, full-answer reveal after finishing, streaks, archive
-- Optional per-question timer
+## ✅ v0.2: Better rarity, calibration, scheduling and review
+- **Rules:** unlimited attempts by default (wrong answers mean "try again"), a give-up button,
+  and an optional `maxAttempts`
+- **Timer:** checking an answer never costs time; the clock is kept on the server with a capped
+  network allowance
+- **Tiers:** set by normalised rarity percentiles, so small and large questions both spread
+  across the tiers
+- **Rarity sources:** any Wikimedia project, weighted, with titles mapped through Wikidata
+- **Clickstream:** popularity in context, streamed from the dump and cached per context
+- **Curve:** dampens how top-heavy readership is compared with recall
+- **Settling:** player data is settled at midnight, and archive plays don't count as player data
+- **Report:** `illion report` compares predicted with actual tiers, ranks sources by
+  correlation, and lists missed answers
+- **Scheduling:** a `<pool>` plus `illion schedule`; empty dates rerun a repeatable random mix of
+  past questions
+- **Review:** `illion review`, a local page for checking and editing answers
+- **License:** GPL-3.0-or-later
 
-## ✅ Pulled forward
-- `illion autofill` using Wikimedia pageviews (median monthly views), with redirects as aliases
-- Elite suggestions from Wikidata sitelinks (obscure but notable)
-- Player-data toggle that blends real answer counts with the Wikimedia estimate
-- GitHub Actions: CI, plus a daily autofill that opens a review PR and an issue when the schedule runs dry
-- `illion misses` report and a Dockerfile
-
-## Phase 3: Better rarity
-- **Wikipedia clickstream**: contextual popularity (clicks from "Pixar" to each film) instead of
-  global popularity. This fixes answers like Vasco da Gama that rank high for reasons unrelated
-  to the question.
-- Pageviews summed across language editions (e.g. pt.wikipedia for Brazilian football)
-- AI familiarity estimate ("what % of people would name X?") as an optional provider
-- Reddit mention counts (official API, cached) and word-frequency lists for word questions
-- Configurable weights for blending providers
-- A per-question `curve` setting, so small answer sets still spread across tiers
-
-## Phase 4: Self-calibration
-- A report comparing predicted and actual tiers after each day, to tune provider weights
-- An option to settle the day's scores at midnight with final player data
-
-## Phase 5: Polish
-- `illion review`: a local web UI for approving tiers instead of editing XML
-- A question pool plus `illion schedule` to fill empty dates automatically
-- Static export (e.g. for GitHub Pages), which trades hidden answers and player data for free hosting
-- Multiple illions on one server, preview images for shared links, translations
+## Next
+- **Optional AI familiarity source:** "what % of people would name X?", with an API key
+- **Reddit mentions** (official API, cached) and **word-frequency lists** for word questions
+- **Automatic weight tuning** from `illion report` correlations across many days
+- **Static export** (e.g. GitHub Pages), which trades hidden answers and player data for free hosting
+- **Multiple illions on one server,** preview images for shared links, translations

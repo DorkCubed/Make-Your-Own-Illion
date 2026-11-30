@@ -49,6 +49,12 @@ type Server struct {
 	days        map[string]*game.Day
 	fingerprint string
 	checked     time.Time
+
+	// Settled points for past days, which can't change any more. It has its
+	// own lock because it's used while mu is held for a guess.
+	settledMu  sync.Mutex
+	settledFor *content.Illion
+	settled    map[string]map[string]map[string]game.Scored // date -> question -> answer
 }
 
 // New loads the illion and prepares the server.
@@ -79,6 +85,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /logo", s.handleLogo)
 	mux.HandleFunc("GET /api/day", s.handleDay)
 	mux.HandleFunc("GET /api/days", s.handleDays)
+	mux.HandleFunc("POST /api/start", s.handleStart)
 	mux.HandleFunc("POST /api/guess", s.handleGuess)
 	mux.HandleFunc("GET /api/reveal", s.handleReveal)
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { w.Write([]byte("ok")) })
@@ -110,7 +117,10 @@ func (s *Server) reload(force bool) error {
 		s.fingerprint = fp // don't retry a broken file every request
 		return err
 	}
-	s.ill, s.tiers, s.days, s.fingerprint = ill, game.NewTiers(&ill.Config), map[string]*game.Day{}, fp
+	s.ill, s.tiers, s.fingerprint, s.days = ill, game.NewTiers(&ill.Config), fp, map[string]*game.Day{}
+	s.settledMu.Lock()
+	s.settledFor, s.settled = ill, map[string]map[string]map[string]game.Scored{}
+	s.settledMu.Unlock()
 	if !force {
 		s.opts.Logger.Printf("reloaded %s", s.dir)
 	}
@@ -169,6 +179,21 @@ func latestPlayable(ill *content.Illion, today string) string {
 		}
 	}
 	return ""
+}
+
+// The timer. Players never lose time while the server checks an answer: the
+// page pauses its countdown during each check. The server keeps the real
+// clock (so reloading doesn't reset it) and allows a little extra per check
+// for network delay, capped so a modified page can't pause forever.
+const (
+	timerSlack        = 5 * time.Second  // page load, rendering, the final request
+	checkAllowance    = 2 * time.Second  // per answer checked
+	maxCheckAllowance = 15 * time.Second // in total
+)
+
+func deadline(start time.Time, limit, attempts int) time.Time {
+	allowance := min(time.Duration(attempts)*checkAllowance, maxCheckAllowance)
+	return start.Add(time.Duration(limit)*time.Second + timerSlack + allowance)
 }
 
 const cookieName = "illion_player"

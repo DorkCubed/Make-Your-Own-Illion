@@ -20,6 +20,8 @@ func MarshalAnswers(af *AnswersFile) []byte {
 	b.WriteString("<!--\n")
 	b.WriteString("  Answers for " + af.Date + ".\n")
 	b.WriteString("  tier:     which rarity band the answer is in (see illion.xml)\n")
+	b.WriteString("  share:    estimated fraction of players who'd give this answer\n")
+	b.WriteString("  rarity:   % of players who'd give a more popular answer (0 = the most popular)\n")
 	b.WriteString("  reviewed: set to true once you've checked it; autofill won't change its tier again\n")
 	b.WriteString("  locked:   set to true to freeze it completely (autofill and player data leave it alone)\n")
 	b.WriteString("-->\n")
@@ -43,6 +45,9 @@ func MarshalAnswers(af *AnswersFile) []byte {
 			if a.Share > 0 {
 				attr(&b, "share", FormatShare(a.Share))
 			}
+			if a.Rarity > 0 {
+				attr(&b, "rarity", strconv.FormatFloat(a.Rarity, 'f', 1, 64))
+			}
 			attr(&b, "reviewed", strconv.FormatBool(a.Reviewed))
 			if a.Locked {
 				attr(&b, "locked", "true")
@@ -57,9 +62,23 @@ func MarshalAnswers(af *AnswersFile) []byte {
 			}
 			if a.Signals != nil {
 				b.WriteString("      <signals")
-				attr(&b, "views", strconv.FormatInt(a.Signals.Views, 10))
 				attr(&b, "sitelinks", strconv.Itoa(a.Signals.Sitelinks))
-				b.WriteString("/>\n")
+				if len(a.Signals.Items) == 0 {
+					b.WriteString("/>\n")
+				} else {
+					b.WriteString(">\n")
+					for _, s := range a.Signals.Items {
+						b.WriteString("        <signal")
+						attr(&b, "kind", s.Kind)
+						attr(&b, "project", s.Project)
+						if s.Title != "" {
+							attr(&b, "title", s.Title)
+						}
+						attr(&b, "value", strconv.FormatInt(s.Value, 10))
+						b.WriteString("/>\n")
+					}
+					b.WriteString("      </signals>\n")
+				}
 			}
 			if a.Note != "" {
 				elem(&b, 6, "note", a.Note)

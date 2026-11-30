@@ -10,7 +10,7 @@ import (
 	"time"
 )
 
-// Page is what Wikipedia knows about one title.
+// Page is what a wiki knows about one title.
 type Page struct {
 	Title          string   // canonical title after redirects
 	Missing        bool     // no such article
@@ -19,15 +19,25 @@ type Page struct {
 	Redirects      []string // titles that redirect here - free aliases
 }
 
-func (c *Client) actionAPI() string { return "https://" + c.Project + ".org/w/api.php" }
+// SiteID turns a project ("pt.wikipedia") into its Wikidata site id ("ptwiki").
+func SiteID(project string) string {
+	lang, kind, _ := strings.Cut(project, ".")
+	lang = strings.ReplaceAll(lang, "-", "_")
+	if kind == "wikipedia" {
+		return lang + "wiki"
+	}
+	return lang + kind
+}
 
-// Resolve looks titles up, following redirects. The result is keyed by the
-// title that was asked for.
-func (c *Client) Resolve(ctx context.Context, titles []string) (map[string]Page, error) {
+func actionAPI(project string) string { return "https://" + project + ".org/w/api.php" }
+
+// Resolve looks titles up on a project, following redirects. The result is
+// keyed by the title that was asked for.
+func (c *Client) Resolve(ctx context.Context, project string, titles []string) (map[string]Page, error) {
 	out := map[string]Page{}
 	for start := 0; start < len(titles); start += 50 {
 		batch := titles[start:min(start+50, len(titles))]
-		if err := c.resolveBatch(ctx, batch, out); err != nil {
+		if err := c.resolveBatch(ctx, project, batch, out); err != nil {
 			return nil, err
 		}
 	}
@@ -54,7 +64,7 @@ type queryResponse struct {
 	} `json:"query"`
 }
 
-func (c *Client) resolveBatch(ctx context.Context, titles []string, out map[string]Page) error {
+func (c *Client) resolveBatch(ctx context.Context, project string, titles []string, out map[string]Page) error {
 	pages := map[string]*Page{}
 	normalized := map[string]string{}
 	redirected := map[string]string{}
@@ -76,7 +86,7 @@ func (c *Client) resolveBatch(ctx context.Context, titles []string, out map[stri
 			q.Set(k, v)
 		}
 		var resp queryResponse
-		if err := c.getJSON(ctx, c.actionAPI()+"?"+q.Encode(), &resp); err != nil {
+		if err := c.getJSON(ctx, actionAPI(project)+"?"+q.Encode(), &resp); err != nil {
 			return err
 		}
 		for _, n := range resp.Query.Normalized {
@@ -134,12 +144,12 @@ func (c *Client) resolveBatch(ctx context.Context, titles []string, out map[stri
 // pageviews by humans (agent=user), across all platforms. The median shrugs
 // off one-off spikes (a transfer saga, a viral clip) better than a sum.
 // Months with no data count as zero.
-func (c *Client) MedianMonthlyViews(ctx context.Context, title string, months int, now time.Time) (int64, error) {
+func (c *Client) MedianMonthlyViews(ctx context.Context, project, title string, months int, now time.Time) (int64, error) {
 	firstOfMonth := time.Date(now.Year(), now.Month(), 1, 0, 0, 0, 0, time.UTC)
 	end := firstOfMonth.AddDate(0, 0, -1)
 	start := firstOfMonth.AddDate(0, -months, 0)
 	u := fmt.Sprintf("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/%s/all-access/user/%s/monthly/%s/%s",
-		c.Project, url.PathEscape(strings.ReplaceAll(title, " ", "_")),
+		project, url.PathEscape(strings.ReplaceAll(title, " ", "_")),
 		start.Format("20060102"), end.Format("20060102"))
 	var resp struct {
 		Items []struct {
@@ -167,10 +177,17 @@ func (c *Client) MedianMonthlyViews(ctx context.Context, title string, months in
 	return (views[mid-1] + views[mid]) / 2, nil
 }
 
-// Sitelinks counts how many language editions of Wikipedia cover each
-// Wikidata item - a cheap measure of how notable something is worldwide.
-func (c *Client) Sitelinks(ctx context.Context, ids []string) (map[string]int, error) {
-	out := map[string]int{}
+// Sitelinks is what Wikidata knows about an item's articles.
+type Sitelinks struct {
+	Count  int               // number of language editions of Wikipedia
+	Titles map[string]string // site id ("ptwiki") -> article title
+}
+
+// Sitelinks looks Wikidata items up: how many Wikipedias cover each one (a
+// cheap measure of worldwide notability) and its title on every wiki, which
+// is how answers are found on projects other than the primary one.
+func (c *Client) Sitelinks(ctx context.Context, ids []string) (map[string]Sitelinks, error) {
+	out := map[string]Sitelinks{}
 	for start := 0; start < len(ids); start += 50 {
 		batch := ids[start:min(start+50, len(ids))]
 		q := url.Values{
@@ -181,20 +198,23 @@ func (c *Client) Sitelinks(ctx context.Context, ids []string) (map[string]int, e
 		}
 		var resp struct {
 			Entities map[string]struct {
-				Sitelinks map[string]any `json:"sitelinks"`
+				Sitelinks map[string]struct {
+					Title string `json:"title"`
+				} `json:"sitelinks"`
 			} `json:"entities"`
 		}
 		if err := c.getJSON(ctx, "https://www.wikidata.org/w/api.php?"+q.Encode(), &resp); err != nil {
 			return nil, err
 		}
 		for id, e := range resp.Entities {
-			n := 0
-			for site := range e.Sitelinks {
+			sl := Sitelinks{Titles: map[string]string{}}
+			for site, link := range e.Sitelinks {
+				sl.Titles[site] = link.Title
 				if isLanguageWikipedia(site) {
-					n++
+					sl.Count++
 				}
 			}
-			out[id] = n
+			out[id] = sl
 		}
 	}
 	return out, nil
@@ -213,7 +233,7 @@ func isLanguageWikipedia(site string) bool {
 }
 
 // CategoryMembers lists the articles in a category.
-func (c *Client) CategoryMembers(ctx context.Context, category string) ([]string, error) {
+func (c *Client) CategoryMembers(ctx context.Context, project, category string) ([]string, error) {
 	if !strings.HasPrefix(category, "Category:") {
 		category = "Category:" + category
 	}
@@ -234,7 +254,7 @@ func (c *Client) CategoryMembers(ctx context.Context, category string) ([]string
 			q.Set(k, v)
 		}
 		var resp queryResponse
-		if err := c.getJSON(ctx, c.actionAPI()+"?"+q.Encode(), &resp); err != nil {
+		if err := c.getJSON(ctx, actionAPI(project)+"?"+q.Encode(), &resp); err != nil {
 			return nil, err
 		}
 		for _, m := range resp.Query.CategoryMembers {
