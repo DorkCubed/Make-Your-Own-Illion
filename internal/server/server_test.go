@@ -364,3 +364,29 @@ func TestHubServesSeveralGames(t *testing.T) {
 		t.Errorf("og.png = %d", code)
 	}
 }
+
+func TestHubWithOneGameServesItAtTheRoot(t *testing.T) {
+	root := t.TempDir()
+	copyDir(t, sample, filepath.Join(root, "brazillion"))
+	hub, err := NewHub(root, t.TempDir(), Options{Today: "2026-11-30", Logger: log.New(io.Discard, "", 0)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer hub.Close()
+	ts := httptest.NewServer(hub.Handler())
+	defer ts.Close()
+	c := client()
+	var day dayJSON
+	if code := getJSON(t, c, ts.URL+"/api/day", &day); code != 200 || day.Game.Name != "Brazillion" {
+		t.Fatalf("one game should be served at /: %d", code)
+	}
+	c.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+	resp, err := c.Get(ts.URL + "/brazillion/?date=2026-11-30")
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp.Body.Close()
+	if resp.StatusCode != http.StatusMovedPermanently || resp.Header.Get("Location") != "/?date=2026-11-30" {
+		t.Errorf("/brazillion/ = %d -> %q", resp.StatusCode, resp.Header.Get("Location"))
+	}
+}

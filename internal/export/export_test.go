@@ -57,3 +57,63 @@ func TestExportNeverPublishesTheFuture(t *testing.T) {
 		}
 	}
 }
+
+func TestOneGameLivesAtTheRoot(t *testing.T) {
+	root := t.TempDir()
+	games := filepath.Join(root, "illions")
+	if err := os.MkdirAll(games, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	// One game in the folder: no picker, the game itself at /.
+	copyGame(t, "../../illions/brazillion", filepath.Join(games, "brazillion"))
+	out := filepath.Join(root, "site")
+	if _, err := All(games, out, Options{Through: "2026-12-01"}); err != nil {
+		t.Fatal(err)
+	}
+	page, _ := os.ReadFile(filepath.Join(out, "index.html"))
+	if !strings.Contains(string(page), `data-mode="static"`) || strings.Contains(string(page), "Daily rarity games") {
+		t.Fatal("with one game, the site root should be the game itself, not a list")
+	}
+	if _, err := os.Stat(filepath.Join(out, "data", "game.json")); err != nil {
+		t.Fatal("game data should be at the root")
+	}
+	redirect, _ := os.ReadFile(filepath.Join(out, "brazillion", "index.html"))
+	if !strings.Contains(string(redirect), `url=../`) {
+		t.Errorf("old /brazillion/ links should redirect to the root:\n%s", redirect)
+	}
+
+	// Two games: the picker comes back, each game in its own folder.
+	copyGame(t, "../../illions/brazillion", filepath.Join(games, "other"))
+	cfg := filepath.Join(games, "other", "illion.xml")
+	raw, _ := os.ReadFile(cfg)
+	os.WriteFile(cfg, []byte(strings.Replace(string(raw), `name="Brazillion"`, `name="Otherillion"`, 1)), 0o644)
+	out2 := filepath.Join(root, "site2")
+	if _, err := All(games, out2, Options{Through: "2026-12-01"}); err != nil {
+		t.Fatal(err)
+	}
+	page, _ = os.ReadFile(filepath.Join(out2, "index.html"))
+	if !strings.Contains(string(page), "Daily rarity games") {
+		t.Error("with two games, the root should list them")
+	}
+	for _, slug := range []string{"brazillion", "otherillion"} {
+		if _, err := os.Stat(filepath.Join(out2, slug, "data", "game.json")); err != nil {
+			t.Errorf("missing %s/", slug)
+		}
+	}
+}
+
+func copyGame(t *testing.T, src, dst string) {
+	t.Helper()
+	filepath.Walk(src, func(p string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+		rel, _ := filepath.Rel(src, p)
+		target := filepath.Join(dst, rel)
+		if info.IsDir() {
+			return os.MkdirAll(target, 0o755)
+		}
+		b, _ := os.ReadFile(p)
+		return os.WriteFile(target, b, 0o644)
+	})
+}

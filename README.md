@@ -62,7 +62,9 @@ admin password.
 
 ### 3a. If you chose GitHub Pages
 
-Setup tells you the address, for example `https://<you>.github.io/<your-repo>/brazillion/`. Then:
+Setup tells you the address, for example `https://<you>.github.io/<your-repo>/`. With one game,
+that address is the game itself. If you make more games, each gets its own address
+(`…/<your-repo>/<name>/`) and the main address lists them all. Then:
 
 1. **Turn on Pages:** on github.com, open your repository's **Settings → Pages** and set
    **Source** to "GitHub Actions". Setup can do this for you if the

@@ -463,8 +463,12 @@ func (w *Wizard) setPagesURL(s *site.Site, dir string, res *Result) error {
 	if err != nil {
 		return err
 	}
-	// `illion export --dir illions` puts each game at <slug>/ under the site.
-	url := base + content.Slugify(g.Name) + "/"
+	// `illion export --dir illions` puts a lone game at the root of the site,
+	// and each of several games at <slug>/ under an index page.
+	url := base
+	if dirs, _ := server.FindIllions(w.GamesDir); len(dirs) > 1 {
+		url = base + content.Slugify(g.Name) + "/"
+	}
 	if g.URL != url {
 		g.URL = url
 		if err := ApplyGame(dir, g); err != nil {
