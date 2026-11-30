@@ -293,3 +293,73 @@ dialog::backdrop { background: rgb(0 0 0 / 0.45); }
 .shake { animation: shake 0.3s ease; }
 @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 @media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
+
+/* ------------------------------------------------ v0.4.1 motion & polish */
+
+.top-actions { display: flex; gap: 8px; }
+.icon-btn { transition: transform 0.12s ease, background-color 0.2s ease; }
+.icon-btn:hover { transform: scale(1.07); }
+.icon-btn:active { transform: scale(0.95); }
+.btn { transition: transform 0.08s ease, filter 0.15s ease, box-shadow 0.2s ease; }
+.btn.primary:hover { box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 35%, transparent); }
+.btn.big { font-size: 1.1rem; padding: 14px 18px; }
+#app.checking { cursor: progress; }
+
+/* Screens slide in. */
+.enter { animation: fadeUp 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: var(--delay, 0ms); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } }
+
+/* Intro: the tier ladder builds up rarest-first. */
+.ladder li { animation: slideIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 55ms + 120ms); }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+
+/* Progress dots fill in; the current one breathes. */
+.progress span { transition: background-color 0.35s ease; }
+.progress span.current { animation: breathe 1.6s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: 0.5; } }
+
+/* The timer throbs in the last five seconds. */
+.timer > div { transition: width 0.1s linear, background-color 0.3s ease; }
+.timer.low { animation: urgent 0.5s ease-in-out infinite alternate; }
+@keyframes urgent { from { transform: scaleY(1); } to { transform: scaleY(1.7); } }
+
+.guess-form input { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.guess-form input:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
+.pop { animation: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+
+/* Feedback: points count up, then the tier and note are revealed. */
+.later { opacity: 0; transform: translateY(6px) scale(0.94); transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.2, 1.5, 0.4, 1); }
+.later.shown { opacity: 1; transform: none; }
+.result { position: relative; }
+.points { display: inline-block; font-variant-numeric: tabular-nums; }
+.points.landed, .score .num.landed { animation: land 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes land { 40% { transform: scale(1.25); } }
+
+/* Elite celebration: emoji fly out from the answer. */
+.particle {
+  position: absolute; left: 50%; top: 40%;
+  font-size: 1.5rem; pointer-events: none;
+  animation: burst 1s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+@keyframes burst {
+  from { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+  to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--spin)) scale(1); opacity: 0; }
+}
+
+/* Results: the emoji line pops in one by one, rows follow. */
+.emoji-line span { display: inline-block; }
+.emoji-line span.later { transform: scale(0.3); }
+.emoji-line span.later.shown { transform: none; }
+.rows li { animation: fadeUp 0.3s both; animation-delay: calc(var(--i, 0) * 70ms + 150ms); }
+.reveal-list li { animation: fadeUp 0.25s both; animation-delay: calc(var(--i, 0) * 25ms); }
+
+.toast.show { animation: toastIn 0.25s cubic-bezier(0.2, 1.2, 0.4, 1); }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+dialog[open] { animation: fadeUp 0.22s ease both; }
+dialog[open]::backdrop { animation: fade 0.2s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .later { opacity: 1; transform: none; }
+}

@@ -25,7 +25,10 @@
       {{if .LogoSrc}}<img class="logo-img" src="{{.LogoSrc}}" alt="">{{else}}<span class="logo" aria-hidden="true">{{.LogoEmoji}}</span>{{end}}
       <span class="name">{{.Name}}</span>
     </a>
-    <button class="icon-btn" id="help-btn" type="button" aria-label="{{index .T "how_to_play"}}">?</button>
+    <div class="top-actions">
+      <button class="icon-btn" id="mute-btn" type="button" aria-pressed="false" aria-label="{{index .T "mute"}}" title="{{index .T "mute"}}">🔊</button>
+      <button class="icon-btn" id="help-btn" type="button" aria-label="{{index .T "how_to_play"}}">?</button>
+    </div>
   </header>
 
   <main id="app" aria-live="polite">

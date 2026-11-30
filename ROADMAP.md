@@ -52,6 +52,15 @@
   are fully automated by one workflow (optional review PRs)
 - **Favicon** setting; the Dockerfile was dropped in favour of the single binary as a service
 
+## ✅ v0.4.1: Feel
+- **Sounds:** small synthesized beeps for play, each question, the last seconds, right, wrong,
+  "which one?", time up, the points counting up, Elite and finishing. A mute button is
+  remembered, and muting also stops vibration.
+- **Points count up** before the tier and its points are revealed. Elite answers get a burst.
+- **The intro fits the game:** it counts the questions and the answers needed for each.
+- **Transitions:** screens fade in, lists stagger, the timer pulses when time is low, and wrong
+  answers shake. All of it respects "reduce motion".
+
 ## Next
 - **Optional AI familiarity source:** "what % of people would name X?", with an API key
 - **Reddit mentions** (official API, cached) and **word-frequency lists** for word questions
