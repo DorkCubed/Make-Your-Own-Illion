@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Answers for 2026-12-01.
+  tier:     which rarity band the answer is in (see illion.xml)
+  reviewed: set to true once you've checked it; autofill won't change its tier again
+  locked:   set to true to freeze it completely (autofill and player data leave it alone)
+-->
+<answers date="2026-12-01" source="manual">
+  <question id="copa-america">
+    <answer id="argentina" tier="common" share="0.3" reviewed="true">
+      <name>Argentina</name>
+    </answer>
+    <answer id="brazil" tier="common" share="0.3" reviewed="true">
+      <name>Brazil</name>
+      <alias>Brasil</alias>
+    </answer>
+    <answer id="uruguay" tier="common" share="0.18" reviewed="true">
+      <name>Uruguay</name>
+    </answer>
+    <answer id="chile" tier="uncommon" share="0.05" reviewed="true">
+      <name>Chile</name>
+    </answer>
+    <answer id="colombia" tier="uncommon" share="0.05" reviewed="true">
+      <name>Colombia</name>
+      <note>Won it in 2001 without conceding a single goal.</note>
+    </answer>
+    <answer id="paraguay" tier="uncommon" share="0.02" reviewed="true">
+      <name>Paraguay</name>
+    </answer>
+    <answer id="peru" tier="rare" share="0.015" reviewed="true">
+      <name>Peru</name>
+    </answer>
+    <answer id="bolivia" tier="elite" share="0.008" reviewed="true">
+      <name>Bolivia</name>
+      <note>Won it once - at home, in 1963.</note>
+    </answer>
+    <wrong reason="A guest nation - runner-up in 1993 and 2001, but never the winner."><name>Mexico</name></wrong>
+    <wrong reason="Hosted in 2016 and 2024, but never won it."><name>United States</name><alias>USA</alias></wrong>
+    <wrong reason="Never won the Copa América."><name>Ecuador</name></wrong>
+    <wrong reason="Never won the Copa América."><name>Venezuela</name></wrong>
+  </question>
+  <question id="ronaldinho-clubs">
+    <answer id="barcelona" tier="common" share="0.4" reviewed="true">
+      <name>Barcelona</name>
+      <alias>FC Barcelona</alias>
+      <alias>Barça</alias>
+    </answer>
+    <answer id="paris-saint-germain" tier="common" share="0.2" reviewed="true">
+      <name>Paris Saint-Germain</name>
+      <alias>PSG</alias>
+      <alias>Paris SG</alias>
+    </answer>
+    <answer id="ac-milan" tier="common" share="0.18" reviewed="true">
+      <name>AC Milan</name>
+      <alias>Milan</alias>
+    </answer>
+    <answer id="gremio" tier="uncommon" share="0.05" reviewed="true">
+      <name>Grêmio</name>
+      <note>Where it all started: he came through Grêmio's youth system in Porto Alegre.</note>
+    </answer>
+    <answer id="flamengo" tier="uncommon" share="0.04" reviewed="true">
+      <name>Flamengo</name>
+    </answer>
+    <answer id="atletico-mineiro" tier="rare" share="0.015" reviewed="true">
+      <name>Atlético Mineiro</name>
+      <alias>Galo</alias>
+      <note>Won the 2013 Copa Libertadores with them.</note>
+    </answer>
+    <answer id="fluminense" tier="rare" share="0.01" reviewed="true">
+      <name>Fluminense</name>
+    </answer>
+    <answer id="queretaro" tier="elite" share="0.006" reviewed="true">
+      <name>Querétaro</name>
+      <note>Spent the 2014-15 season in Mexico's Liga MX, aged 34.</note>
+    </answer>
+    <wrong reason="Never played for them - though Bernabéu fans famously gave him a standing ovation in 2005."><name>Real Madrid</name></wrong>
+    <wrong reason="Came close to signing in 2003, but he chose Barcelona."><name>Manchester United</name></wrong>
+  </question>
+  <question id="final-scorers">
+    <answer id="ronaldo" tier="common" share="0.4" reviewed="true">
+      <name>Ronaldo</name>
+      <alias>Ronaldo Nazário</alias>
+      <alias>R9</alias>
+    </answer>
+    <answer id="pele" tier="common" share="0.35" reviewed="true">
+      <name>Pelé</name>
+      <alias>Edson Arantes do Nascimento</alias>
+    </answer>
+    <answer id="carlos-alberto" tier="uncommon" share="0.05" reviewed="true">
+      <name>Carlos Alberto</name>
+      <alias>Carlos Alberto Torres</alias>
+    </answer>
+    <answer id="jairzinho" tier="uncommon" share="0.04" reviewed="true">
+      <name>Jairzinho</name>
+      <note>Scored in every game Brazil played at the 1970 World Cup.</note>
+    </answer>
+    <answer id="mario-zagallo" tier="rare" share="0.015" reviewed="true">
+      <name>Mário Zagallo</name>
+      <alias>Zagallo</alias>
+      <alias>Zagalo</alias>
+    </answer>
+    <answer id="gerson" tier="rare" share="0.01" reviewed="true">
+      <name>Gérson</name>
+    </answer>
+    <answer id="zito" tier="deep" share="0.006" reviewed="true">
+      <name>Zito</name>
+    </answer>
+    <answer id="vava" tier="elite" share="0.012" reviewed="true">
+      <name>Vavá</name>
+      <note>Scored in two different finals, 1958 and 1962 - something very few players have ever done.</note>
+    </answer>
+    <answer id="amarildo" tier="elite" share="0.005" reviewed="true">
+      <name>Amarildo</name>
+      <note>Stood in for the injured Pelé in 1962 and scored the equaliser in the final.</note>
+    </answer>
+    <wrong reason="The 1994 final ended 0-0 - Brazil won on penalties."><name>Romário</name></wrong>
+    <wrong reason="The 1994 final ended 0-0 - Brazil won on penalties."><name>Bebeto</name></wrong>
+    <wrong reason="Played in the 2002 final, but Ronaldo scored both goals."><name>Rivaldo</name></wrong>
+    <wrong reason="Played in the 1958 and 1962 finals, but didn't score in either."><name>Garrincha</name></wrong>
+  </question>
+</answers>

@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test ./...
+
+      - name: Validate every illion
+        # Problems show up as annotations on the offending file.
+        run: |
+          go build -o illion ./cmd/illion
+          status=0
+          for dir in illions/*/; do
+            ./illion validate --dir "$dir" || status=1
+          done
+          exit $status

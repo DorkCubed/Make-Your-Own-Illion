@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Brazillion's schedule: one <day> per date.
+
+  Two ways to provide answers:
+  1. Write answers/<date>.xml by hand (the first two days below).
+  2. List <candidate>s and run `illion autofill` to draft answers/<date>.xml
+     with tiers from Wikimedia pageviews (the third day below). The GitHub
+     Action does this every morning and opens a pull request for you to review.
+
+  <candidate wiki="..."> picks the Wikipedia article whose pageviews best
+  represent the answer *in this question's context*: for "a country Brazil beat
+  in a final", the article about that final, not about the country.
+  <source kind="wikipedia-category" name="Category:..."/> pulls every article
+  in a category as candidates.
+-->
+<questions>
+
+  <day date="2026-11-30">
+    <question id="wc-hosts">
+      <prompt>Name a country that has hosted the men's FIFA World Cup</prompt>
+    </question>
+    <question id="ballon-dor">
+      <prompt>Name a Ballon d'Or winner</prompt>
+      <hint>Any year from 1956 to 2025.</hint>
+    </question>
+    <question id="final-2002">
+      <prompt>Name a Brazil player who played in the 2002 World Cup final</prompt>
+      <hint>Starters and substitutes both count.</hint>
+    </question>
+  </day>
+
+  <day date="2026-12-01">
+    <question id="copa-america">
+      <prompt>Name a country that has won the Copa América</prompt>
+    </question>
+    <question id="ronaldinho-clubs">
+      <prompt>Name a club Ronaldinho played for</prompt>
+    </question>
+    <question id="final-scorers">
+      <prompt>Name a Brazilian who scored in a men's World Cup final</prompt>
+      <hint>Penalty shoot-outs don't count.</hint>
+    </question>
+  </day>
+
+  <day date="2026-12-02">
+    <question id="libertadores-br">
+      <prompt>Name a Brazilian club that has won the Copa Libertadores</prompt>
+      <hint>Any year up to 2025.</hint>
+      <candidates>
+        <candidate wiki="Santos FC">Santos</candidate>
+        <candidate wiki="Cruzeiro Esporte Clube">Cruzeiro</candidate>
+        <candidate wiki="CR Flamengo" aliases="Mengão">Flamengo</candidate>
+        <candidate wiki="Grêmio Foot-Ball Porto Alegrense">Grêmio</candidate>
+        <candidate wiki="São Paulo FC" aliases="Tricolor Paulista">São Paulo</candidate>
+        <candidate wiki="CR Vasco da Gama" aliases="Vasco">Vasco da Gama</candidate>
+        <candidate wiki="SE Palmeiras" aliases="Verdão">Palmeiras</candidate>
+        <candidate wiki="Sport Club Internacional" aliases="Inter de Porto Alegre">Internacional</candidate>
+        <candidate wiki="Sport Club Corinthians Paulista" aliases="Timão">Corinthians</candidate>
+        <candidate wiki="Clube Atlético Mineiro" aliases="Galo">Atlético Mineiro</candidate>
+        <candidate wiki="Fluminense FC" aliases="Flu">Fluminense</candidate>
+        <candidate wiki="Botafogo de Futebol e Regatas" aliases="Fogão">Botafogo</candidate>
+      </candidates>
+    </question>
+    <question id="final-opponents">
+      <prompt>Name a country Brazil beat in a men's World Cup final</prompt>
+      <candidates>
+        <candidate wiki="1958 FIFA World Cup final">Sweden</candidate>
+        <candidate wiki="1962 FIFA World Cup final">Czechoslovakia</candidate>
+        <candidate wiki="1970 FIFA World Cup final">Italy</candidate>
+        <candidate wiki="2002 FIFA World Cup final">Germany</candidate>
+      </candidates>
+    </question>
+    <question id="wc-managers">
+      <prompt>Name a manager who won the men's World Cup with Brazil</prompt>
+      <hint>1958 to 2002.</hint>
+      <candidates>
+        <candidate aliases="Feola">Vicente Feola</candidate>
+        <candidate aliases="Aymoré">Aymoré Moreira</candidate>
+        <candidate aliases="Zagallo|Zagalo|Mario Zagalo">Mário Zagallo</candidate>
+        <candidate aliases="Parreira">Carlos Alberto Parreira</candidate>
+        <candidate aliases="Scolari|Felipão|Big Phil">Luiz Felipe Scolari</candidate>
+      </candidates>
+    </question>
+  </day>
+
+</questions>
