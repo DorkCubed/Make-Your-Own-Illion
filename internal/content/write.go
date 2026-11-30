@@ -74,7 +74,7 @@ func MarshalAnswers(af *AnswersFile) []byte {
 						if s.Title != "" {
 							attr(&b, "title", s.Title)
 						}
-						attr(&b, "value", strconv.FormatInt(s.Value, 10))
+						attr(&b, "value", strconv.FormatFloat(s.Value, 'f', -1, 64))
 						b.WriteString("/>\n")
 					}
 					b.WriteString("      </signals>\n")

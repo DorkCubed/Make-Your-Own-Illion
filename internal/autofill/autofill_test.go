@@ -2,8 +2,12 @@ package autofill
 
 import (
 	"context"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
+	"strings"
 	"testing"
 	"time"
 
@@ -229,5 +233,67 @@ func TestRunRespectsHumans(t *testing.T) {
 	}
 	if len(q.Wrong) != 1 {
 		t.Error("wrong answers were lost")
+	}
+}
+
+func TestRarityHooks(t *testing.T) {
+	// A Go hook that only cares about "Tiny": huge popularity, a note and a
+	// forced tier for "Small".
+	var seen HookRequest
+	RegisterHook("test-hook", func(_ context.Context, req HookRequest) (HookResponse, error) {
+		seen = req
+		return HookResponse{
+			Values: map[string]float64{"tiny": 1e9},
+			Tiers:  map[string]string{"small": "elite", "big": "deep"},
+			Notes:  map[string]string{"small": "Hook note"},
+		}, nil
+	})
+	// An HTTP hook that scores Ghost, which has no Wikipedia article at all.
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Authorization") != "Bearer s3cret" {
+			http.Error(w, "no token", http.StatusUnauthorized)
+			return
+		}
+		w.Write([]byte(`{"values":{"ghost":0.5}}`))
+	}))
+	defer srv.Close()
+	t.Setenv("TEST_HOOK_TOKEN", "s3cret")
+	echo := `echo {"values":{"medium":0.25}}`
+	if runtime.GOOS != "windows" {
+		echo = `echo '{"values":{"medium":0.25}}'`
+	}
+	cfg := `<illion name="Testillion"><rarity curve="1">
+		<source kind="pageviews" project="en.wikipedia" weight="1"/>
+		<source kind="go" name="test-hook" weight="1"/>
+		<source kind="http" name="web" url="` + srv.URL + `" tokenEnv="TEST_HOOK_TOKEN" weight="1"/>
+		<source kind="command" name="cmd" command="` + strings.ReplaceAll(echo, `"`, "&quot;") + `" weight="1"/>
+	</rarity></illion>`
+	ill := writeIllion(t, cfg, `<answers date="2030-01-01"><question id="q">
+		<answer id="big" tier="common" reviewed="true"><name>Big</name></answer>
+	</question></answers>`)
+	res, err := Run(context.Background(), ill, fake(), Options{Dates: []string{"2030-01-01"}, Refresh: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, w := range res[0].Warnings {
+		if strings.Contains(w, "failed") {
+			t.Errorf("hook failed: %s", w)
+		}
+	}
+	if seen.Question.Prompt != "Name a thing" || len(seen.Answers) != 6 || seen.Answers[0].Signals["pageviews:en.wikipedia"] == 0 || seen.Tiers[0] != "common" {
+		t.Errorf("hook request = %+v", seen)
+	}
+	got := byID(load(t, ill.Dir))
+	if got["tiny"].Tier != "common" {
+		t.Errorf("hook value should make tiny the most popular: %s (rarity %v)", got["tiny"].Tier, got["tiny"].Rarity)
+	}
+	if got["small"].Tier != "elite" || got["small"].Note != "Hook note" {
+		t.Errorf("forced tier/note: %+v", got["small"])
+	}
+	if got["big"].Tier != "common" {
+		t.Errorf("hooks must not re-tier reviewed answers: %s", got["big"].Tier)
+	}
+	if got["ghost"].Share == 0 || got["medium"].Signals == nil || len(got["medium"].Signals.Items) != 4 {
+		t.Errorf("http/command hooks: ghost %+v medium %+v", got["ghost"], got["medium"].Signals)
 	}
 }

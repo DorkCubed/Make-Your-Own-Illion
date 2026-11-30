@@ -1,45 +1,52 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{.Lang}}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{.Name}}</title>
   <meta name="description" content="{{.Tagline}}">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="{{.Name}}">
   <meta property="og:description" content="{{.Tagline}}">
+  {{if .PageURL}}<meta property="og:url" content="{{.PageURL}}">{{end}}
+  <meta property="og:image" content="{{.OGImage}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{.LogoEmoji}}</text></svg>">
+  {{if .FaviconSrc}}<link rel="icon" href="{{.FaviconSrc}}">{{else}}<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{.LogoEmoji}}</text></svg>">{{end}}
   {{if .FontImport}}<link rel="stylesheet" href="{{.FontImport}}">{{end}}
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="static/style.css">
   <style>{{.Vars}}</style>
 </head>
-<body>
+<body data-mode="{{.Mode}}" data-strings="{{.StringsJSON}}">
   <header class="top">
-    <a class="brand" href="/">
-      {{if .LogoImage}}<img class="logo-img" src="/logo" alt="">{{else}}<span class="logo" aria-hidden="true">{{.LogoEmoji}}</span>{{end}}
+    <a class="brand" href="./">
+      {{if .LogoSrc}}<img class="logo-img" src="{{.LogoSrc}}" alt="">{{else}}<span class="logo" aria-hidden="true">{{.LogoEmoji}}</span>{{end}}
       <span class="name">{{.Name}}</span>
     </a>
-    <button class="icon-btn" id="help-btn" type="button" aria-label="How to play">?</button>
+    <button class="icon-btn" id="help-btn" type="button" aria-label="{{index .T "how_to_play"}}">?</button>
   </header>
 
   <main id="app" aria-live="polite">
-    <div class="card"><p class="muted">Loading…</p></div>
+    <div class="card"><p class="muted">{{index .T "loading"}}</p></div>
   </main>
 
   <footer class="foot">
-    Built with <a href="https://github.com/dorkcubed/Make-Your-Own-Illion" rel="noopener">Make-Your-Own-Illion</a>
-    · inspired by <a href="https://krillion.io" rel="noopener">Krillion</a>
+    {{index .T "footer_built"}} <a href="https://github.com/dorkcubed/Make-Your-Own-Illion" rel="noopener">Make-Your-Own-Illion</a>
+    · {{index .T "footer_inspired"}} <a href="https://krillion.io" rel="noopener">Krillion</a>
   </footer>
 
   <dialog id="help" aria-labelledby="help-title">
     <form method="dialog" class="help-inner">
-      <h2 id="help-title">How to play</h2>
+      <h2 id="help-title">{{index .T "how_to_play"}}</h2>
       <div id="help-body"></div>
-      <button class="btn primary" value="close">Got it</button>
+      <button class="btn primary" value="close">{{index .T "got_it"}}</button>
     </form>
   </dialog>
 
   <div id="toast" class="toast" role="status" hidden></div>
-  <script src="/static/app.js" defer></script>
+  {{if eq .Mode "static"}}<script src="static/local.js" defer></script>{{end}}
+  <script src="static/app.js" defer></script>
 </body>
 </html>

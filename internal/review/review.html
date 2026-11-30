@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Illion review</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Illion admin</title>
 <style>
   :root {
     --bg: #f5f5f3; --surface: #fff; --text: #1c1c20; --muted: #6a6a74; --border: #e0e0e5;
-    --accent: #3d5afe; --accent-text: #fff; --bad: #c93c3c; --warn: #b7791f; --good: #1f9d55;
+    --accent: #3d5afe; --accent-text: #fff; --bad: #c93c3c; --warn: #a86b12; --good: #1f8a4c;
     color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
@@ -16,31 +18,27 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--border); background: var(--surface); position: sticky; top: 0; z-index: 2; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 20px; background: var(--surface); border-bottom: 1px solid var(--border); }
   header h1 { font-size: 16px; margin: 0; }
-  header .muted { margin-left: auto; }
-  .layout { display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 50px); }
-  @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } aside { border-right: 0; border-bottom: 1px solid var(--border); max-height: 40vh; } }
-  aside { border-right: 1px solid var(--border); padding: 12px; overflow: auto; }
-  main { padding: 16px 20px 80px; overflow: auto; min-width: 0; }
-  .muted { color: var(--muted); }
-  .small { font-size: 12px; }
-  button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+  header .spacer { flex: 1; }
+  nav.tabs { display: flex; gap: 4px; padding: 0 20px; background: var(--surface); border-bottom: 1px solid var(--border); overflow-x: auto; }
+  nav.tabs a { padding: 10px 12px; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; font-weight: 600; }
+  nav.tabs a.active { color: var(--text); border-bottom-color: var(--accent); }
+  nav.tabs .count { font-weight: 400; color: var(--muted); }
+  main { max-width: 1100px; margin: 0 auto; padding: 18px 20px 80px; }
+  .muted { color: var(--muted); } .small { font-size: 12px; }
+  button, .btn { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; text-decoration: none; display: inline-block; }
   button.primary { background: var(--accent); color: var(--accent-text); border-color: transparent; font-weight: 600; }
+  button.danger { color: var(--bad); }
   button:disabled { opacity: .5; cursor: default; }
   button.icon { padding: 2px 8px; }
   button.link { border: 0; background: none; color: var(--accent); padding: 4px 0; }
-  input[type=text], select, textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 5px 7px; width: 100%; min-width: 0; }
-  textarea { resize: vertical; min-height: 30px; }
-  .days { list-style: none; margin: 8px 0 0; padding: 0; }
-  .days li button { width: 100%; text-align: left; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; border: 1px solid transparent; background: none; padding: 7px 8px; }
-  .days li button.active { background: var(--surface); border-color: var(--border); }
-  .days .date { font-weight: 600; }
+  input[type=text], input[type=search], select, textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; width: 100%; min-width: 0; }
+  textarea { resize: vertical; }
   .badge { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 18%, transparent); white-space: nowrap; }
-  .badge.bad { background: color-mix(in srgb, var(--bad) 18%, transparent); color: var(--bad); }
-  .badge.warn { background: color-mix(in srgb, var(--warn) 20%, transparent); color: var(--warn); }
-  .badge.good { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good); }
-  .pool { padding: 10px; border: 1px dashed var(--border); border-radius: 10px; display: grid; gap: 6px; }
+  .badge.bad { background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); }
+  .badge.warn { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+  .badge.good { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
   .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
   .bar h2 { margin: 0 auto 0 0; font-size: 18px; }
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
@@ -48,39 +46,45 @@
   .issues { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 4px; }
   .issues li { padding: 6px 10px; border-radius: 8px; border-left: 3px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, transparent); }
   .issues li.error { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); }
-  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; padding: 4px; }
-  td { padding: 3px 4px; vertical-align: top; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; padding: 6px; }
+  td { padding: 4px 6px; vertical-align: top; }
+  table.list { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  table.list td { padding: 9px 10px; border-top: 1px solid var(--border); vertical-align: middle; }
+  table.list tr.row { cursor: pointer; }
+  table.list tr.row:hover td { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+  table.list .prompt { font-weight: 600; }
+  .pager { display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 12px; }
   tr.unreviewed td:first-child { box-shadow: inset 3px 0 var(--warn); }
-  td.num { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; padding-top: 8px; cursor: help; }
-  td.chk { text-align: center; padding-top: 8px; }
-  .w-tier { width: 120px; } .w-chk { width: 34px; } .w-num { width: 90px; } .w-x { width: 34px; }
+  td.num { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; padding-top: 10px; cursor: help; }
+  td.chk { text-align: center; padding-top: 10px; }
+  .w-tier { width: 130px; } .w-chk { width: 34px; } .w-num { width: 100px; } .w-x { width: 34px; }
   .scroll { overflow-x: auto; }
   .scroll table { min-width: 820px; }
-  .status { min-height: 20px; }
-  .status.bad { color: var(--bad); } .status.warn { color: var(--warn); }
+  .status { min-height: 20px; margin-bottom: 8px; }
+  .status.bad { color: var(--bad); } .status.warn { color: var(--warn); } .status.good { color: var(--good); }
   .empty { padding: 40px; text-align: center; }
-  kbd { font: 11px ui-monospace, monospace; border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; }
+  form.add { display: grid; gap: 12px; max-width: 760px; }
+  form.add label { display: grid; gap: 4px; font-weight: 600; }
+  form.add label span { font-weight: 400; color: var(--muted); font-size: 12px; }
+  .search { max-width: 280px; }
 </style>
 </head>
 <body>
 <header>
-  <h1 id="title">Illion review</h1>
+  <h1 id="title">Illion admin</h1>
   <span id="summary" class="small"></span>
-  <span class="muted small">Edits are saved to answers/&lt;date&gt;.xml · <kbd>Ctrl</kbd>+<kbd>S</kbd> saves</span>
+  <span class="spacer"></span>
+  <button id="maintain" title="Schedule pool questions onto today/tomorrow if they're empty, and fill any missing answers">Prepare next days</button>
+  <form id="logout" method="post" hidden><button>Sign out</button></form>
 </header>
-<div class="layout">
-  <aside>
-    <div class="pool" id="pool"></div>
-    <ul class="days" id="days"></ul>
-  </aside>
-  <main id="main"><div class="empty muted">Pick a day on the left.</div></main>
-</div>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"><div class="empty muted">Loading…</div></main>
 <script>
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const state = { overview: null, date: null, day: null, answers: null, dirty: false, busy: false };
+  const state = { overview: null, tab: 'upcoming', page: 1, q: '', dirty: false, busy: false, edit: null };
 
   function h(tag, attrs, ...children) {
     const el = document.createElement(tag);
@@ -97,13 +101,15 @@
     }
     return el;
   }
+  const show = (...nodes) => $('main').replaceChildren(...nodes.filter(Boolean));
 
   async function api(path, body) {
     const opts = { headers: { 'Content-Type': 'application/json', 'X-Illion-Review': '1' } };
     if (body !== undefined) { opts.method = 'POST'; opts.body = JSON.stringify(body); }
     const res = await fetch(path, opts);
+    if (res.status === 401) { location.reload(); throw new Error('Signed out'); }
     const data = await res.json().catch(() => ({}));
-    if (!res.ok || data.error) throw new Error(data.error || `HTTP ${res.status}`);
+    if (!res.ok || (data.error && !data.id)) throw new Error(data.error || `HTTP ${res.status}`);
     return data;
   }
 
@@ -115,102 +121,138 @@
   const touch = () => setDirty(true);
   window.addEventListener('beforeunload', (e) => { if (state.dirty) { e.preventDefault(); e.returnValue = ''; } });
   document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); if (state.dirty) save(); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && state.edit) { e.preventDefault(); if (state.dirty) save(); }
   });
-
   function status(msg, kind) {
     const s = $('status');
     if (s) { s.textContent = msg || ''; s.className = `status small ${kind || 'muted'}`; }
   }
 
-  // ------------------------------------------------------------ sidebar
+  // ------------------------------------------------------------- routing
+  // #upcoming, #past, #pool, #all, #add, #day/<date>, #pool/<id> (+ ?page=n&q=)
+
+  function go(hash) {
+    if (state.dirty && !confirm('You have unsaved changes. Discard them?')) return false;
+    setDirty(false);
+    if (location.hash === `#${hash}`) route(); // same place: just refresh it
+    else location.hash = hash;
+    return true;
+  }
+  window.addEventListener('hashchange', route);
+  // Upkeep can change things in the background: refresh lists when you come back.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && !state.edit && state.tab !== 'add') {
+      loadOverview().then((ok) => { if (ok) { renderTabs(); renderList(); } });
+    }
+  });
+
+  async function route() {
+    const [path, qs] = (location.hash.slice(1) || 'upcoming').split('?');
+    const params = new URLSearchParams(qs || '');
+    const [kind, ...rest] = path.split('/');
+    const arg = decodeURIComponent(rest.join('/'));
+    state.edit = null;
+    setDirty(false);
+    if (kind === 'day' && arg) { state.tab = params.get('from') || 'upcoming'; renderTabs(); return openDay(arg); }
+    if (kind === 'pool' && arg) { state.tab = params.get('from') || 'pool'; renderTabs(); return openPool(arg); }
+    state.tab = ['upcoming', 'past', 'pool', 'all', 'add'].includes(kind) ? kind : 'upcoming';
+    state.page = Number(params.get('page')) || 1;
+    state.q = params.get('q') || '';
+    renderTabs();
+    if (state.tab === 'add') return renderAdd();
+    return renderList();
+  }
+
+  // ------------------------------------------------------------ overview
 
   async function loadOverview() {
-    const o = await api('/api/overview');
+    const o = await api('api/overview');
     state.overview = o;
-    if (o.error) { $('main').replaceChildren(h('div', { class: 'card' }, h('strong', {}, 'This illion doesn’t load: '), o.error)); return; }
-    $('title').textContent = `${o.name} · review`;
-    document.title = `${o.name} · review`;
-    o.issues = o.issues || [];
-    o.days = o.days || [];
-    const errors = o.issues.filter((i) => i.level === 'error').length;
-    const warnings = o.issues.length - errors;
-    $('summary').replaceChildren(
-      h('span', { class: `badge ${errors ? 'bad' : 'good'}` }, `${errors} errors`), ' ',
-      h('span', { class: `badge ${warnings ? 'warn' : ''}` }, `${warnings} warnings`), ' ',
-      h('span', { class: 'muted' }, `today is ${o.today} · rarity from ${o.sources.join(', ')}`));
-    $('pool').replaceChildren(
-      h('div', {}, h('strong', {}, `${o.pool} question${o.pool === 1 ? '' : 's'}`), ' in the pool'),
-      h('div', { class: 'muted small' }, 'Scheduling moves them onto empty dates in the next two weeks.'),
-      h('button', { disabled: !o.pool, onclick: schedule }, 'Schedule pool questions'));
-    const list = $('days');
-    list.replaceChildren(...o.days.map((d) => {
-      const badges = [];
-      if (!d.hasAnswers) badges.push(h('span', { class: 'badge bad' }, 'no answers'));
-      else if (d.unreviewed) badges.push(h('span', { class: 'badge warn' }, `${d.unreviewed} to review`));
-      else badges.push(h('span', { class: 'badge good' }, 'reviewed'));
-      if (d.issues) badges.push(h('span', { class: 'badge warn' }, `${d.issues} issue${d.issues === 1 ? '' : 's'}`));
-      if (d.date === o.today) badges.unshift(h('span', { class: 'badge' }, 'today'));
-      return h('li', {}, h('button', { class: d.date === state.date ? 'active' : '', onclick: () => openDay(d.date) },
-        h('span', { class: 'date' }, d.date), h('span', { class: 'muted small' }, `#${d.number} · ${d.questions}q`), ...badges));
-    }));
+    if (o.error) { show(h('div', { class: 'card' }, h('strong', {}, 'This illion doesn’t load: '), o.error)); return false; }
+    $('title').textContent = `${o.name} · admin`;
+    document.title = `${o.name} · admin`;
+    const errors = o.issues.filter((i) => i.level === 'error');
+    const warnings = o.issues.filter((i) => i.level !== 'error');
+    const toggle = h('button', { class: 'link small', onclick: () => {
+      if (!o.issues.length) return;
+      show(h('div', { class: 'bar' }, h('h2', {}, 'Everything validation found'), h('button', { onclick: () => route() }, 'Close')),
+        h('ul', { class: 'issues' }, o.issues.map((i) => h('li', { class: i.level }, h('strong', {}, `${i.file}: `), i.msg))));
+    } }, `${errors.length} errors · ${warnings.length} warnings`);
+    $('summary').replaceChildren(h('span', { class: `badge ${errors.length ? 'bad' : 'good'}` }, errors.length ? 'needs fixing' : 'valid'), ' ', toggle,
+      h('span', { class: 'muted' }, ` · today ${o.today} · ${o.perDay} a day`));
+    $('logout').hidden = !o.auth;
+    $('logout').action = `/${location.pathname.split('/')[1]}/logout`;
+    $('maintain').hidden = !o.canAutofill;
+    return true;
   }
 
-  async function schedule() {
+  function renderTabs() {
+    const c = (state.overview && state.overview.counts) || {};
+    const tabs = [['upcoming', 'Upcoming days', c.upcoming], ['past', 'Past days', c.past],
+      ['pool', 'Waiting pool', c.pool], ['all', 'All questions', c.all], ['add', '+ Add question']];
+    $('tabs').replaceChildren(...tabs.map(([id, label, n]) => h('a', {
+      href: `#${id}`, class: state.tab === id ? 'active' : '',
+      onclick: (e) => { e.preventDefault(); go(id); },
+    }, label, n != null ? h('span', { class: 'count' }, ` ${n}`) : null)));
+  }
+
+  // --------------------------------------------------------------- lists
+
+  function statusBadge(it) {
+    if (it.missing && !it.answers) return h('span', { class: 'badge bad' }, 'no answers');
+    if (it.missing) return h('span', { class: 'badge bad' }, 'some missing');
+    if (it.unreviewed) return h('span', { class: 'badge warn' }, `${it.unreviewed} to review`);
+    return h('span', { class: 'badge good' }, 'checked');
+  }
+
+  async function renderList() {
+    const tab = state.tab;
+    show(h('div', { class: 'empty muted' }, 'Loading…'));
+    let data;
     try {
-      const r = await api('/api/schedule', { ahead: 14, perDay: state.overview.perDay || 0 });
-      alert(r.scheduled && r.scheduled.length
-        ? `Scheduled ${r.scheduled.map((d) => `${d.date} (${d.questions.join(', ')})`).join('; ')}. Run autofill on them next.`
-        : 'No empty dates in the next two weeks, or not enough pool questions for a full day.');
-      await loadOverview();
-    } catch (e) { alert(e.message); }
+      data = await api(`api/list?tab=${tab}&page=${state.page}&q=${encodeURIComponent(state.q)}`);
+    } catch (e) { return show(h('div', { class: 'card' }, e.message)); }
+    if (state.tab !== tab) return;
+    const intro = {
+      upcoming: 'Days that are scheduled from today on. Dates nobody scheduled will rerun past questions.',
+      past: 'Days already played.',
+      pool: 'Questions waiting to be played, oldest first. Each day the server takes the next ones for today and tomorrow.',
+      all: 'Every question: waiting in the pool first, then scheduled ones newest first.',
+    }[tab];
+    const search = h('input', { type: 'search', class: 'search', placeholder: 'Filter…', value: state.q,
+      onkeydown: (e) => { if (e.key === 'Enter') go(`${tab}?q=${encodeURIComponent(e.target.value)}`); } });
+    const head = {
+      upcoming: ['Date', '#', 'Questions', 'Answers', ''],
+      past: ['Date', '#', 'Questions', 'Answers', ''],
+      pool: ['Next', 'Question', 'Answers', 'Likely date', ''],
+      all: ['Question', 'When', 'Answers', ''],
+    }[tab];
+    const rows = data.items.map((it) => {
+      const open = () => go(it.kind === 'day' ? `day/${it.date}?from=${tab}` : it.kind === 'pool' ? `pool/${encodeURIComponent(it.id)}?from=${tab}` : `day/${it.date}?from=${tab}`);
+      const cells = {
+        upcoming: () => [h('td', {}, h('strong', {}, it.date), it.date === state.overview.today ? h('span', { class: 'badge' }, ' today') : null), h('td', { class: 'muted' }, `#${it.number}`),
+          h('td', {}, it.questions), h('td', {}, it.answers), h('td', {}, statusBadge(it), it.issues ? h('span', { class: 'badge warn' }, ` ${it.issues} issues`) : null)],
+        pool: () => [h('td', { class: 'muted' }, it.position), h('td', { class: 'prompt' }, it.prompt), h('td', {}, it.answers),
+          h('td', { class: 'muted' }, it.expected || ''), h('td', {}, statusBadge(it))],
+        all: () => [h('td', { class: 'prompt' }, it.prompt), h('td', { class: 'muted' }, it.kind === 'pool' ? `waiting (#${it.position} in pool)` : `${it.date} · #${it.number}`),
+          h('td', {}, it.answers), h('td', {}, statusBadge(it))],
+      };
+      return h('tr', { class: 'row', tabindex: '0', onclick: open, onkeydown: (e) => { if (e.key === 'Enter') open(); } },
+        (cells[tab] || cells.upcoming)());
+    });
+    const pager = data.pages > 1 ? h('div', { class: 'pager' },
+      h('button', { disabled: data.page <= 1, onclick: () => go(`${tab}?page=${data.page - 1}&q=${encodeURIComponent(state.q)}`) }, '‹ Previous'),
+      h('span', { class: 'muted' }, `Page ${data.page} of ${data.pages} · ${data.total} in all`),
+      h('button', { disabled: data.page >= data.pages, onclick: () => go(`${tab}?page=${data.page + 1}&q=${encodeURIComponent(state.q)}`) }, 'Next ›')) : null;
+    show(
+      h('div', { class: 'bar' }, h('p', { class: 'muted', style: 'margin:0 auto 0 0' }, intro), search),
+      data.items.length
+        ? h('table', { class: 'list' }, h('thead', {}, h('tr', {}, head.map((x) => h('th', {}, x)))), h('tbody', {}, rows))
+        : h('div', { class: 'card empty muted' }, state.q ? 'Nothing matches that filter.' : tab === 'pool' ? 'The pool is empty. Add questions with “+ Add question”.' : 'Nothing here yet.'),
+      pager);
   }
 
-  // --------------------------------------------------------------- day
-
-  async function openDay(date) {
-    if (state.dirty && !confirm('You have unsaved changes. Discard them?')) return;
-    state.date = date;
-    try {
-      const day = await api(`/api/day?date=${encodeURIComponent(date)}`);
-      useDay(day);
-    } catch (e) { $('main').replaceChildren(h('div', { class: 'card' }, e.message)); }
-    loadOverview();
-  }
-
-  function useDay(day) {
-    state.day = day;
-    state.answers = day.answers ? JSON.parse(JSON.stringify(day.answers)) : { date: day.date, questions: [] };
-    for (const q of state.answers.questions) { q.answers = q.answers || []; q.wrong = q.wrong || []; }
-    setDirty(false);
-    renderDay();
-  }
-
-  function aq(qid, create) {
-    let q = state.answers.questions.find((x) => x.id === qid);
-    if (!q && create) {
-      q = { id: qid, answers: [], wrong: [] };
-      state.answers.questions.push(q);
-    }
-    return q;
-  }
-
-  function renderDay() {
-    const day = state.day;
-    const o = state.overview;
-    const info = o.days.find((d) => d.date === day.date) || {};
-    const hasAnswers = !!day.answers;
-    const bar = h('div', { class: 'bar' },
-      h('h2', {}, `#${info.number || ''} · ${day.date}`),
-      h('button', { id: 'save', class: 'primary', disabled: true, onclick: save }, 'Save'),
-      h('button', { onclick: markAll }, 'Mark all reviewed'),
-      o.canAutofill && h('button', { onclick: () => runAutofill(hasAnswers) },
-        hasAnswers ? 'Re-score from Wikimedia' : 'Autofill from Wikimedia'));
-    const issues = day.issues.length ? h('ul', { class: 'issues' }, day.issues.map((i) =>
-      h('li', { class: i.level }, h('strong', {}, `${i.level}: `), i.msg))) : null;
-    $('main').replaceChildren(...[bar, h('div', { id: 'status', class: 'status small muted' }), issues,
-      ...day.questions.map(questionCard)].filter(Boolean));
-  }
+  // ------------------------------------------------------------ editing
 
   function tierSelect(a) {
     return h('select', { 'aria-label': 'Tier', onchange: (e) => { a.tier = e.target.value; touch(); } },
@@ -219,75 +261,137 @@
   }
 
   function signalsTitle(a) {
-    if (!a.signals) return 'No Wikimedia data';
-    const lines = (a.signals.items || []).map((s) => `${s.kind} ${s.project}${s.title ? ` "${s.title}"` : ''}: ${s.value.toLocaleString()}`);
+    if (!a.signals) return 'No measurements';
+    const lines = (a.signals.items || []).map((s) => `${s.kind} ${s.project || ''}${s.title ? ` "${s.title}"` : ''}: ${Number(s.value).toLocaleString()}`);
     lines.push(`Wikipedia language editions: ${a.signals.sitelinks}`);
     return lines.join('\n');
   }
-
   const pct = (x) => (x ? `${(100 * x).toFixed(x < 0.01 ? 2 : 1)}%` : '-');
+  const blank = () => {
+    const tiers = state.overview.tiers.filter((t) => !t.elite).sort((x, y) => x.minRarity - y.minRarity);
+    return { id: '', tier: tiers[0].id, name: '', aliases: [], reviewed: true };
+  };
+  const listInput = (arr) => (e) => { arr.splice(0, arr.length, ...e.target.value.split(',').map((s) => s.trim()).filter(Boolean)); touch(); };
 
-  function questionCard(q) {
-    const a = aq(q.id, false);
+  // questionCard renders one question with its answers (aq may be null).
+  function questionCard(q, aq, create, rerender) {
     const head = [h('h3', {}, q.prompt), h('div', { class: 'muted small' },
-      `${q.id}${q.hint ? ` · hint: ${q.hint}` : ''}${q.candidates ? ` · ${q.candidates.length} candidates` : ''}${q.contexts ? ` · context: ${q.contexts.join(', ')}` : ''}`)];
-    if (!a) {
-      return h('div', { class: 'card' }, head,
-        h('p', { class: 'muted' }, 'No answers yet.'),
-        h('button', { onclick: () => { aq(q.id, true).answers.push(blank()); touch(); renderDay(); } }, '+ Add an answer by hand'));
+      [q.id, q.hint && `hint: ${q.hint}`, q.candidates && `${q.candidates.length} candidates`, q.contexts && `context: ${q.contexts.join(', ')}`].filter(Boolean).join(' · '))];
+    if (!aq) {
+      return h('div', { class: 'card' }, head, h('p', { class: 'muted' }, 'No answers yet.'),
+        h('button', { onclick: () => { create().answers.push(blank()); touch(); rerender(); } }, '+ Add an answer by hand'));
     }
-    const rows = a.answers.map((ans, i) => h('tr', { class: ans.reviewed || ans.locked ? '' : 'unreviewed' },
-      h('td', { class: 'chk' }, h('input', { type: 'checkbox', title: 'Reviewed', checked: ans.reviewed, onchange: (e) => { ans.reviewed = e.target.checked; touch(); } })),
-      h('td', {}, tierSelect(ans)),
-      h('td', {}, h('input', { type: 'text', value: ans.name, 'aria-label': 'Answer', oninput: (e) => { ans.name = e.target.value; touch(); } })),
-      h('td', {}, h('input', { type: 'text', value: (ans.aliases || []).join(', '), 'aria-label': 'Aliases', placeholder: 'comma, separated',
-        oninput: (e) => { ans.aliases = e.target.value.split(',').map((s) => s.trim()).filter(Boolean); touch(); } })),
-      h('td', { class: 'num', title: signalsTitle(ans) }, ans.rarity != null && ans.share ? `${pct(ans.share)} · r${Math.round(ans.rarity || 0)}` : pct(ans.share)),
-      h('td', {}, h('textarea', { rows: 1, 'aria-label': 'Note', placeholder: 'Why is it worth knowing?', oninput: (e) => { ans.note = e.target.value; touch(); } }, ans.note || '')),
-      h('td', { class: 'chk' }, h('input', { type: 'checkbox', title: 'Locked (nothing will change it)', checked: ans.locked, onchange: (e) => { ans.locked = e.target.checked; touch(); } })),
-      h('td', {}, h('button', { class: 'icon', title: 'Remove', onclick: () => { a.answers.splice(i, 1); touch(); renderDay(); } }, '×'))));
-    const wrongRows = a.wrong.map((w, i) => h('tr', {},
-      h('td', {}, h('input', { type: 'text', value: w.name, 'aria-label': 'Wrong answer', oninput: (e) => { w.name = e.target.value; touch(); } })),
-      h('td', {}, h('input', { type: 'text', value: (w.aliases || []).join(', '), 'aria-label': 'Aliases', oninput: (e) => { w.aliases = e.target.value.split(',').map((s) => s.trim()).filter(Boolean); touch(); } })),
-      h('td', {}, h('input', { type: 'text', value: w.reason, 'aria-label': 'Why it’s wrong', placeholder: 'Why it’s wrong', oninput: (e) => { w.reason = e.target.value; touch(); } })),
-      h('td', {}, h('button', { class: 'icon', title: 'Remove', onclick: () => { a.wrong.splice(i, 1); touch(); renderDay(); } }, '×'))));
+    aq.answers = aq.answers || [];
+    aq.wrong = aq.wrong || [];
+    const rows = aq.answers.map((ans, i) => {
+      ans.aliases = ans.aliases || [];
+      return h('tr', { class: ans.reviewed || ans.locked ? '' : 'unreviewed' },
+        h('td', { class: 'chk' }, h('input', { type: 'checkbox', title: 'Reviewed', checked: ans.reviewed, onchange: (e) => { ans.reviewed = e.target.checked; touch(); } })),
+        h('td', {}, tierSelect(ans)),
+        h('td', {}, h('input', { type: 'text', value: ans.name, 'aria-label': 'Answer', oninput: (e) => { ans.name = e.target.value; touch(); } })),
+        h('td', {}, h('input', { type: 'text', value: ans.aliases.join(', '), 'aria-label': 'Aliases', placeholder: 'comma, separated', oninput: listInput(ans.aliases) })),
+        h('td', { class: 'num', title: signalsTitle(ans) }, ans.share ? `${pct(ans.share)} · r${Math.round(ans.rarity || 0)}` : '-'),
+        h('td', {}, h('textarea', { rows: 1, 'aria-label': 'Note', placeholder: 'Why is it worth knowing?', oninput: (e) => { ans.note = e.target.value; touch(); } }, ans.note || '')),
+        h('td', { class: 'chk' }, h('input', { type: 'checkbox', title: 'Locked (nothing will change it)', checked: ans.locked, onchange: (e) => { ans.locked = e.target.checked; touch(); } })),
+        h('td', {}, h('button', { class: 'icon', title: 'Remove', onclick: () => { aq.answers.splice(i, 1); touch(); rerender(); } }, '×')));
+    });
+    const wrongRows = aq.wrong.map((w, i) => {
+      w.aliases = w.aliases || [];
+      return h('tr', {},
+        h('td', {}, h('input', { type: 'text', value: w.name, 'aria-label': 'Wrong answer', oninput: (e) => { w.name = e.target.value; touch(); } })),
+        h('td', {}, h('input', { type: 'text', value: w.aliases.join(', '), 'aria-label': 'Aliases', oninput: listInput(w.aliases) })),
+        h('td', {}, h('input', { type: 'text', value: w.reason, 'aria-label': 'Why it’s wrong', placeholder: 'Why it’s wrong', oninput: (e) => { w.reason = e.target.value; touch(); } })),
+        h('td', {}, h('button', { class: 'icon', title: 'Remove', onclick: () => { aq.wrong.splice(i, 1); touch(); rerender(); } }, '×')));
+    });
     return h('div', { class: 'card' }, head,
       h('div', { class: 'scroll' }, h('table', {},
         h('thead', {}, h('tr', {}, h('th', { class: 'w-chk', title: 'Reviewed' }, '✓'), h('th', { class: 'w-tier' }, 'Tier'), h('th', {}, 'Answer'),
           h('th', {}, 'Aliases'), h('th', { class: 'w-num', title: 'Estimated share of players · rarity (hover for the raw numbers)' }, 'Share'),
           h('th', {}, 'Note'), h('th', { class: 'w-chk', title: 'Locked' }, '🔒'), h('th', { class: 'w-x' }))),
         h('tbody', {}, rows))),
-      h('button', { class: 'link', onclick: () => { a.answers.push(blank()); touch(); renderDay(); } }, '+ Add answer'),
-      h('details', { open: a.wrong.length ? true : null },
-        h('summary', { class: 'muted' }, `Wrong answers (${a.wrong.length})`),
+      h('button', { class: 'link', onclick: () => { aq.answers.push(blank()); touch(); rerender(); } }, '+ Add answer'),
+      h('details', { open: aq.wrong.length ? true : null },
+        h('summary', { class: 'muted' }, `Wrong answers (${aq.wrong.length})`),
         h('div', { class: 'scroll' }, h('table', {},
           h('thead', {}, h('tr', {}, h('th', {}, 'Wrong answer'), h('th', {}, 'Aliases'), h('th', {}, 'Why it’s wrong'), h('th', { class: 'w-x' }))),
           h('tbody', {}, wrongRows))),
-        h('button', { class: 'link', onclick: () => { a.wrong.push({ name: '', reason: '', aliases: [] }); touch(); renderDay(); } }, '+ Add wrong answer')));
+        h('button', { class: 'link', onclick: () => { aq.wrong.push({ name: '', reason: '', aliases: [] }); touch(); rerender(); } }, '+ Add wrong answer')));
   }
 
-  function blank() {
-    const tiers = state.overview.tiers.filter((t) => !t.elite).sort((x, y) => x.minRarity - y.minRarity);
-    return { id: '', tier: tiers[0].id, name: '', aliases: [], reviewed: true };
+  function backButton() {
+    return h('button', { onclick: () => go(state.tab) }, '← Back');
   }
 
-  function markAll() {
-    for (const q of state.answers.questions) for (const a of q.answers) a.reviewed = true;
-    touch();
-    renderDay();
+  // A scheduled day.
+  async function openDay(date) {
+    show(h('div', { class: 'empty muted' }, 'Loading…'));
+    try {
+      const day = await api(`api/day?date=${encodeURIComponent(date)}`);
+      state.edit = { kind: 'day', date, day, answers: day.answers ? structuredClone(day.answers) : { date, questions: [] } };
+      renderDay();
+    } catch (e) { show(backButton(), h('div', { class: 'card' }, e.message)); }
   }
 
-  // ------------------------------------------------------------- actions
+  function renderDay() {
+    const { day, answers } = state.edit;
+    const aqFor = (id) => answers.questions.find((x) => x.id === id);
+    const create = (id) => () => { let a = aqFor(id); if (!a) { a = { id, answers: [], wrong: [] }; answers.questions.push(a); } return a; };
+    show(
+      h('div', { class: 'bar' }, backButton(), h('h2', {}, `#${day.number} · ${day.date}`),
+        h('button', { id: 'save', class: 'primary', disabled: true, onclick: save }, 'Save'),
+        h('button', { onclick: () => { answers.questions.forEach((q) => q.answers.forEach((a) => { a.reviewed = true; })); touch(); renderDay(); } }, 'Mark all reviewed'),
+        state.overview.canAutofill && h('button', { onclick: () => refill({ date: day.date, refresh: !!day.answers }) }, day.answers ? 'Re-score' : 'Fill answers')),
+      h('div', { id: 'status', class: 'status small' }),
+      day.issues.length ? h('ul', { class: 'issues' }, day.issues.map((i) => h('li', { class: i.level }, h('strong', {}, `${i.level}: `), i.msg))) : null,
+      ...day.questions.map((q) => questionCard(q, aqFor(q.id), create(q.id), renderDay)));
+    setDirty(state.dirty);
+  }
+
+  // A question waiting in the pool.
+  async function openPool(id) {
+    show(h('div', { class: 'empty muted' }, 'Loading…'));
+    try {
+      const p = await api(`api/pool?id=${encodeURIComponent(id)}`);
+      state.edit = { kind: 'pool', id, pool: p, aq: p.answers ? structuredClone(p.answers) : null };
+      renderPool();
+    } catch (e) { show(backButton(), h('div', { class: 'card' }, e.message)); }
+  }
+
+  function renderPool() {
+    const ed = state.edit;
+    const p = ed.pool;
+    show(
+      h('div', { class: 'bar' }, backButton(), h('h2', {}, `Waiting #${p.position}`),
+        h('button', { id: 'save', class: 'primary', disabled: true, onclick: save }, 'Save'),
+        state.overview.canAutofill && h('button', { onclick: () => refill({ date: 'pool', id: ed.id, refresh: true }) }, ed.aq ? 'Re-score' : 'Fill answers'),
+        h('button', { class: 'danger', onclick: removeFromPool }, 'Remove from pool')),
+      h('div', { id: 'status', class: 'status small' }),
+      h('p', { class: 'muted' }, p.expected ? `Likely to be played on ${p.expected}.` : ''),
+      questionCard(p.question, ed.aq, () => { ed.aq = { id: ed.id, answers: [], wrong: [] }; return ed.aq; }, renderPool));
+    setDirty(state.dirty);
+  }
 
   async function save() {
+    const ed = state.edit;
     state.busy = true;
     setDirty(state.dirty);
     status('Saving…');
     try {
-      const day = await api(`/api/day?date=${encodeURIComponent(state.date)}`, state.answers);
-      useDay(day);
-      status(`Saved answers/${state.date}.xml`, 'muted');
-      loadOverview();
+      if (ed.kind === 'day') {
+        const day = await api(`api/day?date=${encodeURIComponent(ed.date)}`, ed.answers);
+        ed.day = day;
+        ed.answers = structuredClone(day.answers);
+        setDirty(false);
+        renderDay();
+      } else {
+        const p = await api(`api/pool?id=${encodeURIComponent(ed.id)}`, ed.aq || { id: ed.id, answers: [], wrong: [] });
+        ed.pool = p;
+        ed.aq = p.answers ? structuredClone(p.answers) : null;
+        setDirty(false);
+        renderPool();
+      }
+      status('Saved.', 'good');
+      loadOverview().then(renderTabs);
     } catch (e) {
       status(e.message, 'bad');
     } finally {
@@ -296,24 +400,85 @@
     }
   }
 
-  async function runAutofill(refresh) {
-    if (state.dirty && !confirm('Autofill reloads the day from disk. Discard your unsaved changes?')) return;
-    status('Asking Wikimedia… (clickstream sources can take a few minutes)');
+  async function refill(body) {
+    if (state.dirty && !confirm('This reloads the answers from disk. Discard your unsaved changes?')) return;
+    status('Asking Wikimedia (and your own rarity hooks)… this can take a minute.');
     try {
-      const r = await api('/api/autofill', { date: state.date, refresh });
-      useDay(r.day);
-      status(r.warnings && r.warnings.length ? `Done, with warnings: ${r.warnings.join(' · ')}` : 'Done. Review the drafted tiers below.', r.warnings && r.warnings.length ? 'warn' : 'muted');
-      loadOverview();
-    } catch (e) {
-      status(e.message, 'bad');
-    }
+      const r = await api('api/autofill', body);
+      setDirty(false);
+      if (r.day) { state.edit.day = r.day; state.edit.answers = r.day.answers ? structuredClone(r.day.answers) : { date: r.day.date, questions: [] }; renderDay(); }
+      if (r.pool) { state.edit.pool = r.pool; state.edit.aq = r.pool.answers ? structuredClone(r.pool.answers) : null; renderPool(); }
+      status(r.warnings && r.warnings.length ? `Done, with warnings: ${r.warnings.join(' · ')}` : 'Done.', r.warnings && r.warnings.length ? 'warn' : 'good');
+      loadOverview().then(renderTabs);
+    } catch (e) { status(e.message, 'bad'); }
   }
 
-  loadOverview().then(() => {
+  async function removeFromPool() {
+    if (!confirm('Remove this question and its answers from the pool?')) return;
+    try {
+      await api(`api/pool/remove?id=${encodeURIComponent(state.edit.id)}`, {});
+      setDirty(false);
+      await loadOverview();
+      go('pool');
+    } catch (e) { status(e.message, 'bad'); }
+  }
+
+  // --------------------------------------------------------------- add
+
+  function renderAdd() {
     const o = state.overview;
-    const pick = (o.days || []).find((d) => d.date >= o.today && (!d.hasAnswers || d.unreviewed)) || (o.days || [])[0];
-    if (pick) openDay(pick.date);
+    const prompt = h('input', { type: 'text', name: 'prompt', required: true, placeholder: 'Name a Pixar film' });
+    const hint = h('input', { type: 'text', name: 'hint', placeholder: 'Feature films only' });
+    const ctx = h('input', { type: 'text', name: 'context', placeholder: 'Pixar' });
+    const cands = h('textarea', { name: 'candidates', rows: 10, required: true, placeholder: 'Toy Story\nUp | Up (2009 film)\nCars | Cars (film) | Lightning McQueen' });
+    const result = h('div', { id: 'status', class: 'status small' });
+    const submit = h('button', { class: 'primary', type: 'submit' }, o.canAutofill ? 'Add and fill answers' : 'Add to pool');
+    const form = h('form', { class: 'add', onsubmit: async (e) => {
+      e.preventDefault();
+      submit.disabled = true;
+      result.className = 'status small';
+      result.textContent = o.canAutofill ? 'Adding and looking every answer up… this can take a minute.' : 'Adding…';
+      try {
+        const r = await api('api/questions', { prompt: prompt.value, hint: hint.value, context: ctx.value, candidates: cands.value });
+        await loadOverview();
+        renderTabs();
+        result.className = `status small ${r.error ? 'warn' : 'good'}`;
+        result.replaceChildren(...[r.error || (r.date ? `Added - it's scheduled for ${r.date}. ` : 'Added to the bottom of the pool. '),
+          h('a', { href: r.date ? `#day/${r.date}?from=upcoming` : `#pool/${encodeURIComponent(r.id)}?from=pool` }, 'Open it'),
+          r.warnings && r.warnings.length ? h('div', { class: 'muted' }, `Warnings: ${r.warnings.join(' · ')}`) : null].filter(Boolean));
+        prompt.value = hint.value = ctx.value = cands.value = '';
+        prompt.focus();
+      } catch (err) {
+        result.className = 'status small bad';
+        result.textContent = err.message;
+      } finally { submit.disabled = false; }
+    } },
+    h('label', {}, 'Question', prompt),
+    h('label', {}, 'Hint ', h('span', {}, '(optional, shown under the question)'), hint),
+    h('label', {}, 'Topic article ', h('span', {}, '(optional: the Wikipedia article about the whole question, for clickstream sources)'), ctx),
+    h('label', {}, 'Valid answers ', h('span', {}, 'one per line - Name | Wikipedia article (if its title differs) | aliases, comma separated'), cands),
+    h('div', {}, submit),
+    result);
+    show(
+      h('div', { class: 'bar' }, h('h2', {}, 'Add a question')),
+      h('p', { class: 'muted' }, `New questions go to the bottom of the pool, so everything already waiting is played first. ${o.canAutofill ? 'Answers are looked up and tiered straight away - you don’t need to do anything else, though you can review them.' : ''}`),
+      form);
+    prompt.focus();
+  }
+
+  // --------------------------------------------------------------- boot
+
+  $('maintain').addEventListener('click', async (e) => {
+    e.target.disabled = true;
+    try {
+      const r = await api('api/maintain', {});
+      alert(`Done: ${r.report}${r.warnings && r.warnings.length ? `\nWarnings: ${r.warnings.join('\n')}` : ''}`);
+      await loadOverview();
+      route();
+    } catch (err) { alert(err.message); } finally { e.target.disabled = false; }
   });
+
+  loadOverview().then((ok) => { if (ok) route(); });
 })();
 </script>
 </body>

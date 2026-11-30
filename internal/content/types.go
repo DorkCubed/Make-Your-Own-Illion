@@ -31,6 +31,29 @@ type Config struct {
 	Tiers    []Tier   `xml:"tiers>tier"`
 	Rarity   Rarity   `xml:"rarity"`
 	Schedule Schedule `xml:"schedule"`
+	UI       UI       `xml:"ui"`
+}
+
+// UI is the game page's language: a built-in locale (en, pt, es) plus any
+// lines the creator wants to word differently.
+type UI struct {
+	Lang  string   `xml:"lang,attr"`
+	Texts []UIText `xml:"text"`
+}
+
+// UIText overrides one interface string, e.g. <text key="play">Kick off</text>.
+type UIText struct {
+	Key   string `xml:"key,attr"`
+	Value string `xml:",chardata"`
+}
+
+// Overrides returns the creator's strings by key.
+func (u UI) Overrides() map[string]string {
+	out := map[string]string{}
+	for _, t := range u.Texts {
+		out[t.Key] = strings.TrimSpace(t.Value)
+	}
+	return out
 }
 
 // Rules are the gameplay knobs.
@@ -83,16 +106,39 @@ type Rarity struct {
 // RaritySource is one Wikimedia signal. Each source's numbers are turned
 // into shares within the question, then sources are averaged by weight.
 type RaritySource struct {
-	// Kind is "pageviews" (how often the answer's article is read) or
-	// "clickstream" (how often readers click from the question's <context>
-	// article to the answer's article - popularity in context).
+	// Kind is one of:
+	//   pageviews   how often the answer's article is read (Wikimedia)
+	//   clickstream how often readers click from the question's <context>
+	//               article to the answer's (Wikimedia; popularity in context)
+	//   command     your own program: gets the question as JSON on stdin and
+	//               prints numbers / tiers / notes as JSON (see examples/rarity)
+	//   http        the same JSON, POSTed to your own web service
+	//   go          a Go function registered with autofill.RegisterHook
 	Kind    string  `xml:"kind,attr" json:"kind"`
-	Project string  `xml:"project,attr" json:"project"` // e.g. "en.wikipedia", "pt.wikipedia"
+	Project string  `xml:"project,attr" json:"project,omitempty"` // Wikimedia kinds, e.g. "en.wikipedia"
 	Weight  float64 `xml:"weight,attr" json:"weight"`
+	// Hook kinds:
+	Name     string `xml:"name,attr" json:"name,omitempty"`         // a short label, e.g. "reddit"
+	Command  string `xml:"command,attr" json:"command,omitempty"`   // command: run in the illion folder
+	URL      string `xml:"url,attr" json:"url,omitempty"`           // http: where to POST
+	TokenEnv string `xml:"tokenEnv,attr" json:"tokenEnv,omitempty"` // http: env var holding a bearer token
+	Timeout  int    `xml:"timeout,attr" json:"timeout,omitempty"`   // hook kinds: seconds (default 120)
 }
 
-// Key identifies a source in signals: "pageviews:en.wikipedia".
-func (s RaritySource) Key() string { return s.Kind + ":" + s.Project }
+// Hook reports whether the source is user-written rather than Wikimedia.
+func (s RaritySource) Hook() bool { return s.Kind == "command" || s.Kind == "http" || s.Kind == "go" }
+
+// Key identifies a source in signals: "pageviews:en.wikipedia", "command:reddit".
+func (s RaritySource) Key() string {
+	if s.Hook() {
+		name := s.Name
+		if name == "" {
+			name = s.Kind
+		}
+		return s.Kind + ":" + name
+	}
+	return s.Kind + ":" + s.Project
+}
 
 // EliteRule decides which obscure answers are promoted to the elite tier.
 type EliteRule struct {
@@ -128,6 +174,9 @@ type Schedule struct {
 func (c *Config) ApplyDefaults() {
 	if c.Timezone == "" {
 		c.Timezone = "UTC"
+	}
+	if c.UI.Lang == "" {
+		c.UI.Lang = "en"
 	}
 	if c.Rules.AnswersPerQuestion <= 0 {
 		c.Rules.AnswersPerQuestion = 1
@@ -190,7 +239,14 @@ func DefaultTiers() []Tier {
 
 // PrimaryProject is the wiki that <candidate wiki="..."> titles live on:
 // the first source's project.
-func (c *Config) PrimaryProject() string { return c.Rarity.Sources[0].Project }
+func (c *Config) PrimaryProject() string {
+	for _, s := range c.Rarity.Sources {
+		if !s.Hook() && s.Project != "" {
+			return s.Project
+		}
+	}
+	return "en.wikipedia"
+}
 
 // TierByID finds a tier.
 func (c *Config) TierByID(id string) (Tier, bool) {
@@ -226,9 +282,12 @@ type Theme struct {
 }
 
 // Logo is an emoji and/or an image path relative to the illion folder.
+// Favicon is the browser-tab icon (.png, .ico or .svg in the folder); without
+// it the logo image is used, or else the emoji.
 type Logo struct {
-	Emoji string `xml:"emoji,attr"`
-	Image string `xml:"image,attr"`
+	Emoji   string `xml:"emoji,attr"`
+	Image   string `xml:"image,attr"`
+	Favicon string `xml:"favicon,attr"`
 }
 
 // Fonts are CSS font-family stacks, plus an optional stylesheet to import.
@@ -435,10 +494,10 @@ type Signals struct {
 
 // Signal is one source's measurement of one answer.
 type Signal struct {
-	Kind    string `xml:"kind,attr" json:"kind"`
-	Project string `xml:"project,attr" json:"project"`
-	Title   string `xml:"title,attr,omitempty" json:"title,omitempty"`
-	Value   int64  `xml:"value,attr" json:"value"` // median monthly views, or clicks from the context
+	Kind    string  `xml:"kind,attr" json:"kind"`
+	Project string  `xml:"project,attr" json:"project"`
+	Title   string  `xml:"title,attr,omitempty" json:"title,omitempty"`
+	Value   float64 `xml:"value,attr" json:"value"` // median monthly views, clicks from the context, or a hook's number
 }
 
 // Wrong is a common wrong answer with an explanation.

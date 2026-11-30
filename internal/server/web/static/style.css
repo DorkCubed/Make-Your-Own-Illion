@@ -232,7 +232,7 @@ select {
 .reveal-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--border); }
 .reveal-list li:first-child { border-top: 0; }
 .reveal-list .nm { flex: 1; font-weight: 600; min-width: 40%; }
-.reveal-list .yours .nm::after { content: " ← you"; color: var(--accent); font-weight: 700; }
+.reveal-list .you { color: var(--accent); font-weight: 700; }
 .reveal-list .pct { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
 .reveal-list .note { flex-basis: 100%; font-size: 0.9rem; margin-top: 2px; }
 details summary { cursor: pointer; color: var(--muted); }

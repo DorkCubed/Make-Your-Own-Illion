@@ -1,0 +1,112 @@
+# GitHub Pages hosting, fully automatic:
+#   every morning: move the oldest pool questions onto today/tomorrow, fill in
+#   their answers from Wikimedia, commit that, and publish the site.
+#   on every push: publish the site.
+#
+# One-time setup (or let `illion setup` do it with the GitHub CLI):
+#   Settings -> Pages -> Source: "GitHub Actions"
+#   Settings -> Actions -> General -> Workflow permissions: "Read and write permissions"
+# Set the cron to just after midnight in your games' timezone (03:05 UTC is
+# 00:05 in São Paulo). Want to approve each day's answers first? Add a repo
+# variable ILLION_REVIEW_PRS = true and the daily run opens a pull request instead.
+#
+# Self-hosting instead? `illion setup` adds .illion-self-hosted to the repo and
+# this workflow does nothing - your server keeps the game up to date itself.
+name: GitHub Pages
+
+on:
+  push:
+    branches: [master, main]
+  schedule:
+    - cron: "5 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  pull-requests: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.mode.outputs.enabled }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Is this game on GitHub Pages?
+        id: mode
+        run: |
+          if [ -f .illion-self-hosted ]; then
+            echo "Self-hosted (.illion-self-hosted exists) - nothing to do."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-go@v6
+        if: steps.mode.outputs.enabled == 'true'
+        with:
+          go-version-file: go.mod
+
+      - uses: actions/cache@v4
+        if: steps.mode.outputs.enabled == 'true'
+        with:
+          path: data/wikimedia-cache
+          key: wikimedia-${{ github.run_id }}
+          restore-keys: wikimedia-
+
+      - name: Prepare today and tomorrow
+        if: steps.mode.outputs.enabled == 'true' && github.event_name != 'push'
+        env:
+          ILLION_CONTACT: ${{ github.server_url }}/${{ github.repository }}
+        run: go run ./cmd/illion maintain --dir illions
+
+      - name: Save the new questions and answers
+        if: steps.mode.outputs.enabled == 'true' && github.event_name != 'push' && vars.ILLION_REVIEW_PRS != 'true'
+        run: |
+          git add illions
+          if git diff --cached --quiet; then
+            echo "Nothing new today."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Daily questions for $(date -u +%F)"
+            git push
+          fi
+
+      - name: Open a pull request instead (ILLION_REVIEW_PRS)
+        if: steps.mode.outputs.enabled == 'true' && github.event_name != 'push' && vars.ILLION_REVIEW_PRS == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: illion/daily
+          delete-branch: true
+          add-paths: illions
+          commit-message: "Daily questions"
+          title: "Review the next days' questions and answers"
+          body: "Scheduled from the pool and answered from Wikimedia. Check them (locally: `illion review`), then merge."
+
+      - name: Build the site
+        if: steps.mode.outputs.enabled == 'true'
+        run: go run ./cmd/illion export --dir illions --out _site
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.mode.outputs.enabled == 'true'
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.enabled == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

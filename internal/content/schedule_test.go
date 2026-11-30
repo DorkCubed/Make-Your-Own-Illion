@@ -27,7 +27,7 @@ const poolXML = `<?xml version="1.0" encoding="UTF-8"?>
 `
 
 func TestSchedulePool(t *testing.T) {
-	out, done, err := schedulePool([]byte(poolXML), []string{"2030-01-01", "2030-01-02", "2030-01-03"}, 2)
+	out, done, err := schedulePool([]byte(poolXML), []string{"2030-01-01", "2030-01-02", "2030-01-03"}, 2, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -59,8 +59,55 @@ func TestSchedulePool(t *testing.T) {
 }
 
 func TestSchedulePoolNothingToDo(t *testing.T) {
-	out, done, err := schedulePool([]byte(poolXML), []string{"2030-01-01"}, 1)
+	out, done, err := schedulePool([]byte(poolXML), []string{"2030-01-01"}, 1, false)
 	if err != nil || len(done) != 0 || string(out) != poolXML {
 		t.Fatalf("expected no change: %v %v", done, err)
+	}
+}
+
+func TestSchedulePartialDay(t *testing.T) {
+	_, done, err := schedulePool([]byte(poolXML), []string{"2030-01-02", "2030-01-03"}, 2, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// p1+p2 on the 2nd, and the leftover p3 isn't stranded.
+	if len(done) != 2 || strings.Join(done[1].Questions, ",") != "p3" {
+		t.Fatalf("done = %+v", done)
+	}
+}
+
+func TestAppendToPool(t *testing.T) {
+	q := Question{Prompt: "Name a <tricky> \"thing\"", Hint: "Any", Contexts: []string{"Things"},
+		Candidates: []Candidate{{Name: "A & B", Wiki: "A and B"}, {Name: "C", Aliases: "See|Sea"}}}
+	out, added, err := appendToPool([]byte(poolXML), q)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if added.ID != "name-a-tricky-thing" {
+		t.Errorf("id = %q", added.ID)
+	}
+	var qf QuestionsFile
+	if err := xml.NewDecoder(bytes.NewReader(out)).Decode(&qf); err != nil {
+		t.Fatalf("invalid XML: %v\n%s", err, out)
+	}
+	last := qf.Pool[len(qf.Pool)-1]
+	if len(qf.Pool) != 4 || last.Prompt != q.Prompt || last.Candidates[0].Name != "A & B" || last.Candidates[0].Wiki != "A and B" ||
+		last.Candidates[1].Aliases != "See|Sea" || last.Contexts[0] != "Things" {
+		t.Fatalf("pool = %+v", qf.Pool)
+	}
+	// Same prompt again gets a unique id; a file without a pool gets one.
+	out2, again, _ := appendToPool(out, q)
+	if again.ID != "name-a-tricky-thing-2" {
+		t.Errorf("second id = %q", again.ID)
+	}
+	_ = out2
+	noPool := "<questions>\n  <day date=\"2030-01-01\"><question id=\"a\"><prompt>A</prompt></question></day>\n</questions>\n"
+	out3, _, err := appendToPool([]byte(noPool), Question{Prompt: "New one"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var fresh QuestionsFile
+	if err := xml.NewDecoder(bytes.NewReader(out3)).Decode(&fresh); err != nil || len(fresh.Pool) != 1 {
+		t.Fatalf("no-pool file: %v\n%s", err, out3)
 	}
 }

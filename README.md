@@ -1,9 +1,9 @@
 # Make Your Own Illion
 
-Build your own daily **rarity trivia game** in Go. Each question has many correct answers, and the
-rarer the answer you give, the more it scores. You write the questions, `illion autofill` drafts
-the answers and how rare each one is from Wikimedia data, you check the drafts in a local review
-page, and a single Go binary serves the game.
+Build your own daily **rarity trivia game**. Each question has many correct answers, and the
+rarer the answer you give, the more it scores. You write questions, illion works out which
+answers are common and which are deep cuts from Wikipedia data, and it publishes a new game
+every day.
 
 The sample game, **Brazillion** ⚽, is about football.
 
@@ -14,257 +14,250 @@ The sample game, **Brazillion** ⚽, is about football.
 
 ---
 
-## Quick start
+## Set up your own illion
 
-You need Go 1.26 or newer. With `GOTOOLCHAIN=auto`, the default, an older Go downloads it for you.
+### 1. Get the code and build it
 
-```sh
-go run ./cmd/illion serve  --dir illions/brazillion --today 2026-11-30   # play: http://localhost:8080
-go run ./cmd/illion review --dir illions/brazillion                      # edit answers: http://127.0.0.1:8090
-```
-
-`--today` pins the date so you can play the sample's first day. Any date after the last
-scheduled day gets a **rerun**: a repeatable random mix of past questions.
+You need [Go 1.26 or newer](https://go.dev/dl/) and git.
 
 ```sh
-go install github.com/dorkcubed/Make-Your-Own-Illion/cmd/illion@latest   # puts `illion` on your PATH
+git clone https://github.com/dorkcubed/Make-Your-Own-Illion.git my-illion
+cd my-illion
+go build -o illion ./cmd/illion        # on Windows: go build -o illion.exe ./cmd/illion
 ```
 
-## Make your own
+Then put it in a repository of your own on GitHub. Make it **public** if you'll use GitHub
+Pages, which is free only for public repositories. Make it **private** if you'll host the game
+yourself, so nobody can read tomorrow's answers.
 
 ```sh
-illion new illions/planetillion --name Planetillion
-illion autofill --dir illions/planetillion     # draft answers from Wikimedia
-illion review   --dir illions/planetillion     # check them in your browser
-illion serve    --dir illions/planetillion
+git remote set-url origin https://github.com/<you>/<your-repo>.git
+git push -u origin HEAD
 ```
 
-| File | What it's for |
+### 2. Run setup
+
+```sh
+./illion
+```
+
+The first run walks you through everything. Press Enter to accept a suggested answer; pressing
+Enter all the way through gives you Brazillion on GitHub Pages. It asks:
+
+1. **Where the game lives.** There are three choices:
+   - **GitHub Pages:** free, with no server to run. The drawbacks are explained before you pick.
+   - **Your own server, behind a reverse proxy** you already run, such as nginx or Caddy. Setup
+     asks for the port.
+   - **Your own server, with automatic HTTPS.** Setup asks for your domain, has you point a DNS
+     A record at the server, checks that it resolves, and then gets a free Let's Encrypt
+     certificate.
+2. **Your game:** name, tagline, logo emoji, browser-tab icon, questions per day, seconds per
+   question, timezone, language, and which language's Wikipedia decides rarity. You can keep
+   Brazillion, edit it, or make a new illion.
+3. **The admin page:** setup makes a secret link and a password. **Write them down**: they're
+   shown only once.
+
+Run `illion setup` again at any time to change the setup, make another illion, or get a new
+admin password.
+
+### 3a. If you chose GitHub Pages
+
+Setup tells you the address, for example `https://<you>.github.io/<your-repo>/brazillion/`. Then:
+
+1. **Turn on Pages:** on github.com, open your repository's **Settings → Pages** and set
+   **Source** to "GitHub Actions". Setup can do this for you if the
+   [GitHub CLI](https://cli.github.com/) is installed.
+2. **Allow write access:** in **Settings → Actions → General → Workflow permissions**, choose
+   "Read and write permissions".
+3. **Publish:** `git add -A && git commit -m "My illion" && git push`.
+
+That's it. Every morning, the **GitHub Pages** workflow:
+
+1. puts the next questions from your pool on today's date,
+2. looks up their answers,
+3. commits the result, and
+4. publishes the site.
+
+The workflow runs at 03:05 UTC, which is just after midnight in São Paulo. Edit the `cron` line in
+`.github/workflows/pages.yml` to match your timezone.
+
+To add or check questions, run `./illion start` and open the admin page it prints (a local
+preview), then commit and push.
+
+### 3b. If you're hosting it yourself
+
+On a Linux server, after setup:
+
+```sh
+sudo ./illion service install
+```
+
+illion now runs in the background, starts on boot, and restarts if it stops. With automatic
+HTTPS it uses ports 80 and 443 and renews its own certificate. Everything else happens on its
+own:
+- **Every hour** it makes sure today and tomorrow have questions with answers.
+- **Logs** go to `data/illion.log`, capped at 10 MB with 3 old files kept, and to
+  `journalctl -u illion`.
+- **Backups:** if you said yes during setup, it pushes your questions and answers to your
+  (private) git repository every hour.
+
+Behind your own proxy, forward to the port you chose, and pass `X-Forwarded-Proto`. With Caddy:
+
+```
+play.example.com {
+    reverse_proxy 127.0.0.1:8080
+}
+```
+
+Not on Linux? Keep `./illion start` running (on Windows, add it to Task Scheduler).
+
+### 4. Add questions
+
+From the terminal:
+
+```sh
+./illion questions add
+```
+
+It asks for the question, an optional hint, and the valid answers, one per line. If an answer's
+Wikipedia article has a different title, add it after a `|`, and add aliases after a second
+`|`:
+
+```
+Question: Name a Pixar film
+  > Toy Story
+  > Up | Up (2009 film)
+  > Cars | Cars (film) | Lightning McQueen
+  >
+```
+
+Or in one line: `./illion questions add --prompt "Name a Pixar film" --answers "Toy Story; Up | Up (2009 film); Cars | Cars (film)"`.
+
+The answers are looked up and given tiers straight away, so **there's nothing else to do**. New
+questions go to the bottom of the pool, so everything already waiting is played first. When the
+pool runs dry, illion replays a random mix of past questions; it's the same mix for every
+player on a given day. `./illion questions list` shows what's waiting.
+
+The **admin page** does the same from your browser, plus more:
+
+| Tab | What it's for |
 |---|---|
-| `illion.xml` | Name, rules, tiers, rarity sources, player data, what happens on empty dates |
-| `theme.xml` | Colours (light and dark), fonts, logo, tier colours and share emoji |
-| `questions.xml` | One `<day date="…">` per date, plus a `<pool>` of questions without a date yet |
-| `answers/<date>.xml` | Each day's valid answers: drafted by autofill, checked by you |
+| Upcoming days / Past days | Check and edit any day's answers: tiers, aliases, notes, and wrong answers with reasons |
+| Waiting pool | Everything not played yet, with the date it will probably be played |
+| All questions | Every question, played or not |
+| + Add question | Add a question; its answers are filled in automatically |
+
+Lists show 20 rows per page and can be filtered.
+
+### 5. Keys and secrets
+
+- **API keys** go in **environment variables**, never in a file in the repository. That
+  includes keys for your own rarity sources, such as Reddit or an AI model.
+  - **On your own computer:** `export NAME=value`.
+  - **On a server installed as a service:** add `NAME=value` lines to `/etc/illion/env`
+    (readable only by root), then `sudo systemctl restart illion`.
+- **`ILLION_CONTACT`:** set it to your site's address or an email, so Wikimedia can reach you
+  about your traffic.
+- **`data/`** holds the admin secrets, player data, the log and certificates. It is already
+  git-ignored; keep it out of git.
+
+### Updating illion
+
+```sh
+git pull                              # get the new version (your games are untouched)
+go build -o illion ./cmd/illion
+sudo systemctl restart illion         # self-hosted only
+```
+
+---
 
 ## How a game plays
 
-```xml
-<rules answersPerQuestion="1" maxAttempts="0" timeLimit="30"/>
-```
-
-- **Unlimited attempts by default.** A wrong answer, or one that isn't on the list, just means
-  "try again" until the clock runs out. Players can also give up on a question. Set
-  `maxAttempts` to cap tries.
-- **Checking an answer never costs time.** The page pauses its countdown while the server checks
-  each answer. The server keeps the real clock, so reloading doesn't reset the timer. It allows
-  5 s of slack plus 2 s per answer checked (15 s at most), so a tampered page can't pause the
-  clock indefinitely.
-- **Autocorrect.** Matching runs in three steps:
-  1. **Exact:** ignores case, accents, punctuation and spacing. A valid answer typed exactly
-     always counts as that answer, so "Austria" is never "corrected" to "Australia".
-  2. **Partial:** whole words that fit exactly one answer, so `messi` becomes Lionel Messi.
-  3. **Typos:** `ronaldino` becomes Ronaldinho.
-
-  If an input fits several answers, as `Ronaldo` does, the player is asked which one they meant,
-  and that doesn't use up an attempt.
-- **Wrong answers with reasons.** `<wrong>` entries turn a miss into a fact ("Co-hosting in 2030,
-  not yet!").
-- **Sharing.** The results screen has a spoiler-free **Share** button; it opens the share sheet
-  on phones and copies the text elsewhere. A reveal of every answer, with notes and "% of
-  players", unlocks once you finish.
+- **Answering:** players get as many tries as they like until the clock runs out (set
+  `maxAttempts` to limit them), and they can give up. Checking an answer never uses up time:
+  the clock pauses while the server checks, and the server keeps the real time, so reloading
+  doesn't help.
+- **Autocorrect:** spelling slips and partial names are corrected, so `ronaldino` becomes
+  Ronaldinho and `messi` becomes Lionel Messi. If an input fits several answers, the player is
+  asked which one they meant. Known wrong answers explain themselves ("Co-hosting in 2030 - not
+  yet!").
+- **Sharing and reveal:** a spoiler-free **Share** button. After finishing, players see every
+  answer, with notes and "% of players".
+- **Settings** in `illion.xml`: tiers and points (the top tier is **Elite**), language (English,
+  Brazilian Portuguese, Spanish, or your own wording for any line), and player data.
+- **Looks:** `theme.xml` sets colours, fonts, the logo and tier emoji.
+- **Link previews:** shared links get a preview image drawn from your theme.
 
 ## How rarity is decided
 
-### Tiers come from normalised percentages
+- **The rarity score:** each answer gets a *rarity*, the percentage of players who'd give a more
+  popular answer. Tiers are bands of rarity (by default common 0, uncommon 50, rare 75, deep
+  cut 90), so every question spreads across the tiers.
+- **Where popularity comes from:**
+  - **Wikipedia page views**, in any language. You can combine several, such as English and
+    Portuguese.
+  - **Clickstream:** how often readers click from the question's topic article to each answer.
+  - **Your own sources**, such as Reddit or an AI model. See [examples/rarity](examples/rarity):
+    a small program or web service receives the question as JSON and returns numbers, tiers or
+    notes.
+- **Elite:** answers that are obscure but covered by many languages' Wikipedias get suggested.
+- **Player data** (optional): real answers gradually take over from the estimate, and each day's
+  scores are settled at midnight so everyone is scored the same.
+- **Report:** `illion report` shows how good the predictions were.
 
-Each answer gets a **rarity**: the percentage of players who'd give a *more popular* answer to
-the same question. The most popular answer scores 0, and an answer almost nobody gives scores
-close to 100. Tiers are rarity boundaries:
+Human decisions always win: answers you mark *reviewed* keep their tier, and *locked* answers
+never change.
 
-```xml
-<tier id="common"   label="Common"   points="10"  minRarity="0"/>
-<tier id="uncommon" label="Uncommon" points="30"  minRarity="50"/>
-<tier id="rare"     label="Rare"     points="60"  minRarity="75"/>
-<tier id="deep"     label="Deep Cut" points="85"  minRarity="90"/>
-<tier id="elite"    label="Elite"    points="100" elite="true" minRarity="75"/>
-```
+## Cheating and your repository
 
-Rarity is relative to the question, so a question with 12 answers spreads across the tiers just
-as one with 50 does. Brazillion's 12 Libertadores winners come out as 6 common, 3 uncommon,
-2 rare and 1 deep cut.
-
-### Sources: any Wikimedia project, weighted
-
-```xml
-<rarity months="12" curve="0.5">
-  <source kind="pageviews"   project="en.wikipedia" weight="1"/>
-  <source kind="pageviews"   project="pt.wikipedia" weight="1"/>
-  <source kind="clickstream" project="pt.wikipedia" weight="1"/>
-</rarity>
-```
-
-- **pageviews**: the median monthly views of the answer's article over the last 12 months. The
-  median ignores one-off spikes. It works with any project: `pt.wikipedia`, `es.wikipedia`,
-  `en.wiktionary` and so on.
-- **clickstream**: how often readers click from the question's `<context>` article to the
-  answer's article. This measures popularity *in context*: clicks from "Copa Libertadores" to
-  each club, rather than how famous each club is overall. It streams Wikimedia's monthly dump
-  (17 MB for Portuguese, about 460 MB for English) and caches the result for each context article.
-  Available for the de, en, es, fa, fr, it, ja, pl, pt, ru and zh Wikipedias.
-- **Projects:** `<candidate wiki="…">` titles are on the first source's project. Titles on
-  other projects are found through Wikidata.
-- **Combining:** each source's numbers become shares within the question, and the shares are
-  averaged by `weight`.
-- **curve** dampens the raw numbers (`value^curve`) before they become shares. Readership is
-  much more top-heavy than what people actually recall: a superstar's article can get 300 times
-  a legend's views without being 300 times likelier to be named.
-
-### Elite is not "the rarest"
-
-An elite answer is obscure *and* worth knowing. Autofill suggests answers that are rarer than the
-elite tier's `minRarity` but covered by many language editions of Wikipedia (Wikidata
-sitelinks): notable around the world, but little read about now. The `max` setting caps how many
-each question can have, and you decide in review.
-
-### Player data (a toggle), settled at midnight
-
-```xml
-<playerData enabled="true" priorWeight="50" minPlayers="20" settle="midnight"/>
-```
-
-Once `minPlayers` have answered a question, each answer's share blends the Wikimedia estimate
-with what players actually said:
-`(priorWeight × estimate + times_said) / (priorWeight + total)`.
-
-- **`settle="midnight"`** (the default): points shown during the day are provisional. Once the
-  day is over, everyone's points are recalculated from the final counts, so early and late
-  players are scored the same.
-- **Live answers only.** Only answers given on the day itself count. Plays from the archive
-  can't shift a settled day.
-- **Elite.** Player data can knock an answer out of elite but can never promote one.
-- **Locked** answers never move.
-
-### Check the predictions
-
-```sh
-illion report --dir illions/brazillion --db illion.db --date 2026-11-30
-```
-
-For each answer, the report compares the predicted tier with what players actually did. It also
-ranks each source by how well it predicted real answers (rank correlation), so you know which
-weight to raise, and lists the most common answers that matched nothing (missing aliases or
-forgotten answers).
-
-## Scheduling
-
-- **`<day date="…">`**: fixed dates.
-- **`<pool>`**: questions without a date. `illion schedule --ahead 14` moves them onto empty
-  dates. It edits `questions.xml` as text, so your comments and formatting survive.
-- **Reruns**: on a date with nothing scheduled, `<schedule fallback="rerun" questions="3"
-  cooldown="7"/>` replays a random mix of past questions. It's the same mix for everyone on a
-  given date, and skips questions first played in the last `cooldown` days.
-
-## Reviewing answers
-
-`illion review` opens a local page (127.0.0.1 only) that lists every day with what still needs
-checking. For each answer you can:
-
-- change its tier
-- edit its name, aliases and note
-- mark it reviewed or locked
-- add or remove answers and wrong answers
-
-Hovering an answer's share shows the raw numbers from each source. Buttons run autofill, re-score
-a day, and schedule pool questions. Ctrl+S saves straight to `answers/<date>.xml`.
-
-The answers file looks like this:
-
-```xml
-<answer id="cruzeiro" tier="deep" share="0.065" rarity="93.5" reviewed="true">
-  <name>Cruzeiro</name>
-  <alias>Cruzeiro Esporte Clube</alias>
-  <wiki>Cruzeiro EC</wiki>
-  <signals sitelinks="56">
-    <signal kind="pageviews"   project="en.wikipedia" title="Cruzeiro EC" value="…"/>
-    <signal kind="pageviews"   project="pt.wikipedia" title="Cruzeiro Esporte Clube" value="…"/>
-    <signal kind="clickstream" project="pt.wikipedia" title="Cruzeiro Esporte Clube" value="…"/>
-  </signals>
-</answer>
-```
-
-- `reviewed="true"`: autofill keeps updating the numbers but never changes the tier or adds aliases.
-- `locked="true"`: nothing ever changes the answer.
-
-## Theme
-
-`theme.xml` controls the look: hex colours for light and dark mode, CSS font stacks plus an
-optional `https://` font stylesheet, a logo (an emoji, or an image in the folder), and each
-tier's colour and share emoji. Values that aren't valid hex colours or plain font names are
-ignored, so a typo can't break the page.
-
-## GitHub Actions
-
-| Workflow | When | What |
-|---|---|---|
-| `ci.yml` | Every push and PR | `go vet`, `go test`, and `illion validate` on every illion. Problems appear as annotations on the file. |
-| `daily-autofill.yml` | Daily at 06:17 UTC, or by hand | Schedules pool questions onto empty dates and drafts answers for the next 7 days, then opens a **review PR** with a checklist. Opens an issue when the schedule runs dry. |
-
-To let the daily workflow open pull requests, go to **Settings → Actions → General → Workflow
-permissions**, choose "Read and write permissions", and tick "Allow GitHub Actions to create and
-approve pull requests". PRs opened with the default token don't trigger CI; to fix that, use a
-fine-grained token or a GitHub App token.
-
-The workflow uses your repository URL as the contact in its Wikimedia User-Agent. Locally, pass
-`--contact` or set `ILLION_CONTACT` to a URL or email you own
-([Wikimedia User-Agent policy](https://meta.wikimedia.org/wiki/User-Agent_policy)).
-
-## Deploying
-
-`illion serve` is one binary with the web page built in. It stores guesses in SQLite (pure Go,
-no cgo needed). Keep that file on persistent storage.
-
-```sh
-docker build -t brazillion .
-docker run -p 8080:8080 -v illion-data:/data brazillion
-```
-
-- **Port:** listens on `$PORT` when it's set.
-- **Hot reload:** reloads your XML when the files change, so new days go live without a restart.
-- **Timezone:** decides "today" in your illion's `timezone`.
-- **Spoilers:** never serves future days.
+Questions and answers are plain files in your repository:
+- **Self-hosted:** keep the repository **private**. The server keeps today's answers to itself,
+  and setup adds `.illion-self-hosted` so the GitHub Pages workflow stands down; the server is
+  the only thing that writes.
+- **GitHub Pages:** the repository and the site's files are public, so a determined player can
+  find answers. That's the trade-off for free hosting, and setup explains it.
 
 ## Commands
 
 | Command | |
 |---|---|
-| `illion new <dir> --name X` | Start a new illion |
-| `illion validate --dir D [--strict] [--today DATE]` | Check every file (alias: `lint`) |
-| `illion schedule --dir D [--ahead 14] [--per-day N]` | Move pool questions onto empty dates |
-| `illion autofill --dir D [--ahead 7 \| --date DATE] [--refresh] [--contact URL]` | Draft answers from Wikimedia |
-| `illion review --dir D [--addr 127.0.0.1:8090]` | Check and edit answers in your browser |
-| `illion serve --dir D [--addr :8080] [--db illion.db] [--today DATE]` | Run the game |
-| `illion report --dir D --db illion.db [--date DATE]` | Predicted vs actual tiers, source accuracy, missed answers |
+| `illion` | First run: setup. Afterwards: start. |
+| `illion setup` | Set up or change hosting, the admin page and your games |
+| `illion start [--today DATE]` | Run everything setup configured |
+| `illion questions add [--prompt … --answers …]` | Add a question; its answers are filled in automatically |
+| `illion questions list` | The pool, oldest first |
+| `illion service install \| uninstall \| status` | Run as a systemd service (Linux) |
+| `illion maintain [--dir D]` | Prepare today and tomorrow now (the server and the Pages workflow do this daily) |
+| `illion validate --dir D` | Check a game's files |
+| `illion export --dir illions --out site` | Build the static site yourself |
+| `illion report --dir D --db data/<game>.db --date DATE` | Predicted vs actual tiers, and answers players typed that matched nothing |
+| `illion review --dir D` | Admin page on localhost, with no password (for your own computer) |
+| `illion serve`, `autofill`, `schedule`, `new` | Lower-level tools, see `illion help` |
 
-## Project layout
+## Files
 
 ```
-cmd/illion/          the CLI
-internal/content/    XML formats, validation, puzzles and reruns, pool scheduling
-internal/match/      autocorrect (exact, then partial, then typo, with "did you mean")
-internal/game/       rarity percentiles, tiers, player-data blending
-internal/wiki/       Wikipedia / Wikidata / pageviews / clickstream client (cached, polite)
-internal/autofill/   drafting answers files from questions.xml
-internal/review/     the local review page
-internal/report/     calibration report
-internal/store/      SQLite guess log and question timers
-internal/server/     game API and the embedded web UI (no build step)
-illions/brazillion/  the sample game
+illions/<game>/
+  illion.xml          name, rules, tiers, rarity sources, schedule, language
+  theme.xml           colours, fonts, logo, favicon, tier emoji
+  questions.xml       <day date="…"> blocks, plus the <pool> of questions waiting
+  answers/<date>.xml  each day's answers (filled automatically, editable)
+  answers/pool.xml    answers for pool questions, ready before they're scheduled
+data/                 site.xml (admin secrets), databases, log, certificates - never committed
+examples/rarity/      your own rarity sources: template, Reddit, Claude
 ```
+
+## Developing illion itself
+
+```sh
+go test ./...                                            # Go tests
+node --test internal/server/jstest/local.test.mjs        # the in-browser matcher vs. the Go one
+```
+
+See [ROADMAP.md](ROADMAP.md) for what's next.
 
 ## License
 
 [GNU General Public License v3.0 or later](LICENSE). You can use, change and share this engine,
 including for games you run publicly. If you distribute a modified version of the engine, share
 its source under the same license. Your questions, answers and themes are your own.
-
-See [ROADMAP.md](ROADMAP.md) for what's next.

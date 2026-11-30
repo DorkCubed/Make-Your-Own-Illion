@@ -65,6 +65,9 @@ var files = map[string]string{
 
   <!-- Empty dates rerun a random mix of past questions ("none" to switch off). -->
   <schedule fallback="rerun" questions="0" cooldown="7"/>
+
+  <!-- Page language (en, pt, es built in); override any line with <text key="play">Go!</text>. -->
+  <ui lang="en"/>
 </illion>
 `,
 	"theme.xml": `<?xml version="1.0" encoding="UTF-8"?>

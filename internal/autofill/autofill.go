@@ -23,6 +23,7 @@ import (
 	"fmt"
 	"io"
 	"math"
+	"slices"
 	"sort"
 	"strings"
 	"sync"
@@ -48,6 +49,7 @@ type Wiki interface {
 type Options struct {
 	Dates   []string  // days to fill
 	Refresh bool      // re-score questions that already have answers
+	Only    []string  // if set, only these question ids
 	Now     time.Time // for data windows and the "generated" stamp
 	Log     io.Writer
 }
@@ -62,6 +64,49 @@ type Result struct {
 
 // Run fills the requested days and writes their answers files.
 func Run(ctx context.Context, ill *content.Illion, w Wiki, opts Options) ([]Result, error) {
+	f, err := newFiller(ill, w, opts)
+	if err != nil {
+		return nil, err
+	}
+	var targets []*target
+	var results []Result
+	for _, date := range f.opts.Dates {
+		t, ok := f.dayTarget(date)
+		if !ok {
+			results = append(results, Result{Date: date, Warnings: []string{"nothing scheduled"}})
+			continue
+		}
+		targets = append(targets, t)
+	}
+	if err := f.prefetchClickstream(ctx, targets); err != nil {
+		return nil, err
+	}
+	for _, t := range targets {
+		r, err := f.fill(ctx, t)
+		if err != nil {
+			return results, fmt.Errorf("%s: %w", t.label, err)
+		}
+		results = append(results, r)
+	}
+	return results, nil
+}
+
+// RunPool fills <pool> questions that have no answers yet (all of them with
+// Refresh), writing answers/pool.xml. When a pool question is scheduled its
+// answers move with it, so it's playable straight away.
+func RunPool(ctx context.Context, ill *content.Illion, w Wiki, opts Options) (Result, error) {
+	f, err := newFiller(ill, w, opts)
+	if err != nil {
+		return Result{}, err
+	}
+	t := f.poolTarget()
+	if err := f.prefetchClickstream(ctx, []*target{t}); err != nil {
+		return Result{}, err
+	}
+	return f.fill(ctx, t)
+}
+
+func newFiller(ill *content.Illion, w Wiki, opts Options) (*filler, error) {
 	if ill.Config.Rarity.Manual {
 		return nil, fmt.Errorf("illion.xml says <rarity manual=\"true\"> - write answers by hand, or remove manual to use Wikimedia")
 	}
@@ -71,20 +116,8 @@ func Run(ctx context.Context, ill *content.Illion, w Wiki, opts Options) ([]Resu
 	if opts.Log == nil {
 		opts.Log = io.Discard
 	}
-	f := &filler{ill: ill, wiki: w, opts: opts, tiers: game.NewTiers(&ill.Config),
-		primary: ill.Config.PrimaryProject(), clicks: map[string]map[string]map[string]int64{}}
-	if err := f.prefetchClickstream(ctx); err != nil {
-		return nil, err
-	}
-	var results []Result
-	for _, date := range opts.Dates {
-		r, err := f.day(ctx, date)
-		if err != nil {
-			return results, fmt.Errorf("%s: %w", date, err)
-		}
-		results = append(results, r)
-	}
-	return results, nil
+	return &filler{ill: ill, wiki: w, opts: opts, tiers: game.NewTiers(&ill.Config),
+		primary: ill.Config.PrimaryProject(), clicks: map[string]map[string]map[string]int64{}}, nil
 }
 
 type filler struct {
@@ -94,6 +127,7 @@ type filler struct {
 	tiers   *game.Tiers
 	primary string
 	clicks  map[string]map[string]map[string]int64 // project -> context -> article -> clicks
+	label   string                                 // the date (or "pool") being filled
 }
 
 type candidate struct {
@@ -102,16 +136,45 @@ type candidate struct {
 	aliases []string
 }
 
-// toFill lists the questions a run will (re)score.
-func (f *filler) toFill(date string) []content.Question {
+// target is a group of questions that share one answers file: a day, or
+// the pool.
+type target struct {
+	label string
+	all   []content.Question
+	af    *content.AnswersFile
+	store func(*content.AnswersFile)
+}
+
+func (f *filler) dayTarget(date string) (*target, bool) {
 	day, ok := f.ill.Day(date)
 	if !ok {
-		return nil
+		return nil, false
 	}
 	af := f.ill.Answers[date]
+	if af == nil {
+		af = &content.AnswersFile{Date: date}
+	}
+	return &target{label: date, all: day.Questions, af: af,
+		store: func(af *content.AnswersFile) { f.ill.Answers[date] = af }}, true
+}
+
+func (f *filler) poolTarget() *target {
+	af := f.ill.PoolAnswers
+	if af == nil {
+		af = &content.AnswersFile{Date: content.PoolDate}
+	}
+	return &target{label: content.PoolDate, all: f.ill.Questions.Pool, af: af,
+		store: func(af *content.AnswersFile) { f.ill.PoolAnswers = af }}
+}
+
+// pending lists the questions a run will (re)score.
+func (f *filler) pending(t *target) []content.Question {
 	var out []content.Question
-	for _, q := range day.Questions {
-		if af != nil && af.Question(q.ID) != nil && !f.opts.Refresh {
+	for _, q := range t.all {
+		if t.af.Question(q.ID) != nil && !f.opts.Refresh {
+			continue
+		}
+		if len(f.opts.Only) > 0 && !slices.Contains(f.opts.Only, q.ID) {
 			continue
 		}
 		out = append(out, q)
@@ -119,18 +182,11 @@ func (f *filler) toFill(date string) []content.Question {
 	return out
 }
 
-func (f *filler) day(ctx context.Context, date string) (Result, error) {
-	res := Result{Date: date}
-	day, ok := f.ill.Day(date)
-	if !ok {
-		res.Warnings = append(res.Warnings, "nothing scheduled")
-		return res, nil
-	}
-	af := f.ill.Answers[date]
-	if af == nil {
-		af = &content.AnswersFile{Date: date}
-	}
-	for _, q := range f.toFill(date) {
+func (f *filler) fill(ctx context.Context, t *target) (Result, error) {
+	res := Result{Date: t.label}
+	f.label = t.label
+	af := t.af
+	for _, q := range f.pending(t) {
 		existing := af.Question(q.ID)
 		cands, warns, err := f.candidates(ctx, q)
 		res.Warnings = append(res.Warnings, warns...)
@@ -143,7 +199,7 @@ func (f *filler) day(ctx context.Context, date string) (Result, error) {
 			}
 			continue
 		}
-		fmt.Fprintf(f.opts.Log, "  %s/%s: scoring %d candidates\n", date, q.ID, len(cands))
+		fmt.Fprintf(f.opts.Log, "  %s/%s: scoring %d candidates\n", t.label, q.ID, len(cands))
 		aq, warns, err := f.question(ctx, q, existing, cands)
 		res.Warnings = append(res.Warnings, warns...)
 		if err != nil {
@@ -160,7 +216,7 @@ func (f *filler) day(ctx context.Context, date string) (Result, error) {
 		return res, nil
 	}
 	order := map[string]int{}
-	for i, q := range day.Questions {
+	for i, q := range t.all {
 		order[q.ID] = i
 	}
 	sort.SliceStable(af.Questions, func(i, j int) bool { return order[af.Questions[i].ID] < order[af.Questions[j].ID] })
@@ -173,7 +229,7 @@ func (f *filler) day(ctx context.Context, date string) (Result, error) {
 	if err := f.ill.WriteAnswers(af); err != nil {
 		return res, err
 	}
-	f.ill.Answers[date] = af
+	t.store(af)
 	res.Written = true
 	return res, nil
 }
@@ -219,12 +275,16 @@ type scored struct {
 	answer *content.Answer
 	page   wiki.Page
 	links  wiki.Sitelinks
-	values map[string]int64  // source key -> value
-	titles map[string]string // source key -> title used
+	values map[string]float64 // source key -> value
+	titles map[string]string  // source key -> title used
 	share  float64
 	ok     bool // we found its article
+	hooked bool // a user-written source scored it
 	auto   bool // autofill may change its tier
 }
+
+// has reports whether any source could measure the answer.
+func (it *scored) has() bool { return it.ok || it.hooked }
 
 func (f *filler) question(ctx context.Context, q content.Question, existing *content.AnswerQuestion, cands []candidate) (content.AnswerQuestion, []string, error) {
 	var warns []string
@@ -259,7 +319,7 @@ func (f *filler) question(ctx context.Context, q content.Question, existing *con
 			a = content.Answer{ID: id, Name: c.name}
 		}
 		a.Aliases = mergeAliases(a.Aliases, c.aliases)
-		it := &scored{page: pages[c.wiki], auto: !a.Reviewed && !a.Locked, values: map[string]int64{}, titles: map[string]string{}}
+		it := &scored{page: pages[c.wiki], auto: !a.Reviewed && !a.Locked, values: map[string]float64{}, titles: map[string]string{}}
 		switch {
 		case it.page.Missing:
 			warns = append(warns, fmt.Sprintf("%s: no %s article %q for %q - set wiki=\"...\" on the candidate", q.ID, f.primary, c.wiki, c.name))
@@ -316,6 +376,9 @@ func (f *filler) question(ctx context.Context, q content.Question, existing *con
 	// 4. Measure every answer with every source.
 	sources := f.ill.Config.Rarity.Sources
 	for _, src := range sources {
+		if src.Hook() {
+			continue
+		}
 		for _, it := range items {
 			if it.ok {
 				it.titles[src.Key()] = f.titleOn(src.Project, it.page, it.links)
@@ -343,9 +406,29 @@ func (f *filler) question(ctx context.Context, q content.Question, existing *con
 			for _, it := range items {
 				if t := it.titles[src.Key()]; t != "" {
 					for _, ct := range ctxTitles {
-						it.values[src.Key()] += clicks[ct][t]
+						it.values[src.Key()] += float64(clicks[ct][t])
 					}
 				}
+			}
+		}
+	}
+
+	// 4b. User-written sources see what Wikimedia measured and add their own.
+	var hookResps []HookResponse
+	for _, src := range sources {
+		if !src.Hook() {
+			continue
+		}
+		resp, err := callHook(ctx, src, f.ill.Dir, f.hookRequest(q, items))
+		if err != nil {
+			warns = append(warns, fmt.Sprintf("%s: %s failed: %v", q.ID, src.Key(), err))
+			continue
+		}
+		hookResps = append(hookResps, resp)
+		for _, it := range items {
+			if v, ok := resp.Values[it.answer.ID]; ok && v > 0 {
+				it.values[src.Key()] = v
+				it.hooked = true
 			}
 		}
 	}
@@ -357,8 +440,8 @@ func (f *filler) question(ctx context.Context, q content.Question, existing *con
 	for _, src := range sources {
 		total := 0.0
 		for _, it := range items {
-			if it.ok {
-				total += math.Pow(float64(it.values[src.Key()]), curve)
+			if it.has() {
+				total += math.Pow(it.values[src.Key()], curve)
 			}
 		}
 		if total == 0 {
@@ -370,14 +453,14 @@ func (f *filler) question(ctx context.Context, q content.Question, existing *con
 		}
 		weightSum += src.Weight
 		for _, it := range items {
-			if it.ok {
-				it.share += src.Weight * math.Pow(float64(it.values[src.Key()]), curve) / total
+			if it.has() {
+				it.share += src.Weight * math.Pow(it.values[src.Key()], curve) / total
 			}
 		}
 	}
 	var measured []*scored
 	for _, it := range items {
-		if !it.ok {
+		if !it.has() {
 			continue
 		}
 		if weightSum > 0 {
@@ -410,11 +493,28 @@ func (f *filler) question(ctx context.Context, q content.Question, existing *con
 		}
 	}
 	for _, it := range items {
-		if !it.ok && it.auto {
+		if !it.has() && it.auto {
 			it.answer.Tier, it.answer.Share, it.answer.Rarity = rarest, 0, 0
 		}
 	}
 	f.promoteElite(items)
+
+	// User-written sources may force tiers and supply notes; humans still win.
+	for _, resp := range hookResps {
+		for _, it := range items {
+			a := it.answer
+			if t, ok := resp.Tiers[a.ID]; ok && it.auto {
+				if _, valid := f.ill.Config.TierByID(t); valid {
+					a.Tier = t
+				} else {
+					warns = append(warns, fmt.Sprintf("%s: a rarity hook set %s to unknown tier %q", q.ID, a.ID, t))
+				}
+			}
+			if n, ok := resp.Notes[a.ID]; ok && a.Note == "" && !a.Locked {
+				a.Note = strings.TrimSpace(n)
+			}
+		}
+	}
 
 	// 7. Redirects become aliases (for drafts only), unless they'd collide
 	// with another answer.
@@ -480,7 +580,7 @@ func (f *filler) fetchViews(ctx context.Context, src content.RaritySource, items
 			if err != nil && firstErr == nil {
 				firstErr = err
 			}
-			it.values[src.Key()] = v
+			it.values[src.Key()] = float64(v)
 		}(it, title)
 	}
 	wg.Wait()
@@ -515,7 +615,7 @@ func (f *filler) clickstream(ctx context.Context, project string, contexts []str
 
 // prefetchClickstream fetches every context the run needs in one pass per
 // project, so a multi-day run streams each dump at most once.
-func (f *filler) prefetchClickstream(ctx context.Context) error {
+func (f *filler) prefetchClickstream(ctx context.Context, targets []*target) error {
 	var projects []string
 	for _, s := range f.ill.Config.Rarity.Sources {
 		if s.Kind == "clickstream" {
@@ -527,8 +627,8 @@ func (f *filler) prefetchClickstream(ctx context.Context) error {
 	}
 	seen := map[string]bool{}
 	var contexts []string
-	for _, date := range f.opts.Dates {
-		for _, q := range f.toFill(date) {
+	for _, t := range targets {
+		for _, q := range f.pending(t) {
 			for _, c := range q.Contexts {
 				if !seen[c] {
 					seen[c] = true
@@ -714,4 +814,30 @@ func medianInt(xs []int) int {
 	s := append([]int{}, xs...)
 	sort.Ints(s)
 	return s[len(s)/2]
+}
+
+// hookRequest describes a question and its candidates for user-written
+// rarity sources.
+func (f *filler) hookRequest(q content.Question, items []*scored) HookRequest {
+	req := HookRequest{
+		Illion:   f.ill.Config.Name,
+		Date:     f.label,
+		Question: HookQuestion{ID: q.ID, Prompt: q.Prompt, Hint: q.Hint, Contexts: q.Contexts},
+	}
+	common := f.tiers.Common().ID
+	ordered := []string{common}
+	for _, t := range f.ill.Config.Tiers {
+		if t.ID != common {
+			ordered = append(ordered, t.ID)
+		}
+	}
+	req.Tiers = ordered
+	for _, it := range items {
+		ha := HookAnswer{ID: it.answer.ID, Name: it.answer.Name, Aliases: it.answer.Aliases, Wiki: it.answer.Wiki, Signals: map[string]int64{}}
+		for k, v := range it.values {
+			ha.Signals[k] = int64(math.Round(v))
+		}
+		req.Answers = append(req.Answers, ha)
+	}
+	return req
 }

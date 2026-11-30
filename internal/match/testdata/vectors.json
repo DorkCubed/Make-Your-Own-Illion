@@ -1,0 +1,8724 @@
+[
+ {
+  "name": "2026-11-30/wc-hosts",
+  "entries": [
+   {
+    "id": "brazil",
+    "name": "Brazil",
+    "aliases": [
+     "Brasil"
+    ]
+   },
+   {
+    "id": "qatar",
+    "name": "Qatar"
+   },
+   {
+    "id": "russia",
+    "name": "Russia"
+   },
+   {
+    "id": "united-states",
+    "name": "United States",
+    "aliases": [
+     "USA",
+     "US",
+     "United States of America",
+     "America"
+    ]
+   },
+   {
+    "id": "germany",
+    "name": "Germany",
+    "aliases": [
+     "West Germany",
+     "Deutschland"
+    ]
+   },
+   {
+    "id": "south-africa",
+    "name": "South Africa"
+   },
+   {
+    "id": "france",
+    "name": "France"
+   },
+   {
+    "id": "mexico",
+    "name": "Mexico"
+   },
+   {
+    "id": "italy",
+    "name": "Italy",
+    "aliases": [
+     "Italia"
+    ]
+   },
+   {
+    "id": "spain",
+    "name": "Spain",
+    "aliases": [
+     "España"
+    ]
+   },
+   {
+    "id": "england",
+    "name": "England"
+   },
+   {
+    "id": "argentina",
+    "name": "Argentina"
+   },
+   {
+    "id": "canada",
+    "name": "Canada"
+   },
+   {
+    "id": "japan",
+    "name": "Japan"
+   },
+   {
+    "id": "south-korea",
+    "name": "South Korea",
+    "aliases": [
+     "Korea",
+     "Korea Republic",
+     "Republic of Korea"
+    ]
+   },
+   {
+    "id": "uruguay",
+    "name": "Uruguay"
+   },
+   {
+    "id": "sweden",
+    "name": "Sweden"
+   },
+   {
+    "id": "switzerland",
+    "name": "Switzerland"
+   },
+   {
+    "id": "chile",
+    "name": "Chile"
+   },
+   {
+    "id": "wrong:portugal",
+    "name": "Portugal",
+    "wrong": true
+   },
+   {
+    "id": "wrong:morocco",
+    "name": "Morocco",
+    "wrong": true
+   },
+   {
+    "id": "wrong:saudi-arabia",
+    "name": "Saudi Arabia",
+    "wrong": true
+   },
+   {
+    "id": "wrong:australia",
+    "name": "Australia",
+    "wrong": true
+   },
+   {
+    "id": "wrong:austria",
+    "name": "Austria",
+    "wrong": true
+   },
+   {
+    "id": "wrong:north-korea",
+    "name": "North Korea",
+    "wrong": true
+   },
+   {
+    "id": "wrong:netherlands",
+    "name": "Netherlands",
+    "aliases": [
+     "Holland"
+    ],
+    "wrong": true
+   }
+  ],
+  "cases": [
+   {
+    "input": "",
+    "kind": "nomatch"
+   },
+   {
+    "input": "  ",
+    "kind": "nomatch"
+   },
+   {
+    "input": "1958",
+    "kind": "nomatch"
+   },
+   {
+    "input": "ARGENTINA",
+    "kind": "match",
+    "id": "argentina"
+   },
+   {
+    "input": "AUSTRALIA",
+    "kind": "wrong",
+    "id": "wrong:australia"
+   },
+   {
+    "input": "AUSTRIA",
+    "kind": "wrong",
+    "id": "wrong:austria"
+   },
+   {
+    "input": "Africa",
+    "kind": "match",
+    "id": "south-africa",
+    "corrected": true
+   },
+   {
+    "input": "America",
+    "kind": "match",
+    "id": "united-states",
+    "corrected": true
+   },
+   {
+    "input": "Arabia",
+    "kind": "wrong",
+    "id": "wrong:saudi-arabia",
+    "corrected": true
+   },
+   {
+    "input": "Argenntina",
+    "kind": "match",
+    "id": "argentina",
+    "corrected": true
+   },
+   {
+    "input": "Argentina",
+    "kind": "match",
+    "id": "argentina"
+   },
+   {
+    "input": "Argetina",
+    "kind": "match",
+    "id": "argentina",
+    "corrected": true
+   },
+   {
+    "input": "Argnetina",
+    "kind": "match",
+    "id": "argentina",
+    "corrected": true
+   },
+   {
+    "input": "Atlantis",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Atletico",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Ausria",
+    "kind": "wrong",
+    "id": "wrong:austria",
+    "corrected": true
+   },
+   {
+    "input": "Ausrtalia",
+    "kind": "wrong",
+    "id": "wrong:australia",
+    "corrected": true
+   },
+   {
+    "input": "Austalia",
+    "kind": "wrong",
+    "id": "wrong:australia",
+    "corrected": true
+   },
+   {
+    "input": "Australia",
+    "kind": "wrong",
+    "id": "wrong:australia"
+   },
+   {
+    "input": "Austria",
+    "kind": "wrong",
+    "id": "wrong:austria"
+   },
+   {
+    "input": "Austrralia",
+    "kind": "wrong",
+    "id": "wrong:australia",
+    "corrected": true
+   },
+   {
+    "input": "Austtria",
+    "kind": "wrong",
+    "id": "wrong:austria",
+    "corrected": true
+   },
+   {
+    "input": "Autsria",
+    "kind": "wrong",
+    "id": "wrong:austria",
+    "corrected": true
+   },
+   {
+    "input": "BRASIL",
+    "kind": "match",
+    "id": "brazil",
+    "corrected": true
+   },
+   {
+    "input": "BRAZIL",
+    "kind": "match",
+    "id": "brazil"
+   },
+   {
+    "input": "Brail",
+    "kind": "match",
+    "id": "brazil",
+    "corrected": true
+   },
+   {
+    "input": "Brasil",
+    "kind": "match",
+    "id": "brazil",
+    "corrected": true
+   },
+   {
+    "input": "Brazil",
+    "kind": "match",
+    "id": "brazil"
+   },
+   {
+    "input": "Brazzil",
+    "kind": "match",
+    "id": "brazil",
+    "corrected": true
+   },
+   {
+    "input": "Brzail",
+    "kind": "match",
+    "id": "brazil",
+    "corrected": true
+   },
+   {
+    "input": "CANADA",
+    "kind": "match",
+    "id": "canada"
+   },
+   {
+    "input": "CHILE",
+    "kind": "match",
+    "id": "chile"
+   },
+   {
+    "input": "Caanda",
+    "kind": "match",
+    "id": "canada",
+    "corrected": true
+   },
+   {
+    "input": "Canaada",
+    "kind": "match",
+    "id": "canada",
+    "corrected": true
+   },
+   {
+    "input": "Canada",
+    "kind": "match",
+    "id": "canada"
+   },
+   {
+    "input": "Canda",
+    "kind": "match",
+    "id": "canada",
+    "corrected": true
+   },
+   {
+    "input": "Chiile",
+    "kind": "match",
+    "id": "chile",
+    "corrected": true
+   },
+   {
+    "input": "Chile",
+    "kind": "match",
+    "id": "chile"
+   },
+   {
+    "input": "Chle",
+    "kind": "match",
+    "id": "chile",
+    "corrected": true
+   },
+   {
+    "input": "Cihle",
+    "kind": "match",
+    "id": "chile",
+    "corrected": true
+   },
+   {
+    "input": "Czech",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Deutschland",
+    "kind": "match",
+    "id": "germany",
+    "corrected": true
+   },
+   {
+    "input": "ENGLAND",
+    "kind": "match",
+    "id": "england"
+   },
+   {
+    "input": "Engand",
+    "kind": "match",
+    "id": "england",
+    "corrected": true
+   },
+   {
+    "input": "England",
+    "kind": "match",
+    "id": "england"
+   },
+   {
+    "input": "Englland",
+    "kind": "match",
+    "id": "england",
+    "corrected": true
+   },
+   {
+    "input": "Enlgand",
+    "kind": "match",
+    "id": "england",
+    "corrected": true
+   },
+   {
+    "input": "España",
+    "kind": "match",
+    "id": "spain",
+    "corrected": true
+   },
+   {
+    "input": "FRANCE",
+    "kind": "match",
+    "id": "france"
+   },
+   {
+    "input": "Fluminese",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Frace",
+    "kind": "match",
+    "id": "france",
+    "corrected": true
+   },
+   {
+    "input": "France",
+    "kind": "match",
+    "id": "france"
+   },
+   {
+    "input": "Frannce",
+    "kind": "match",
+    "id": "france",
+    "corrected": true
+   },
+   {
+    "input": "Frnace",
+    "kind": "match",
+    "id": "france",
+    "corrected": true
+   },
+   {
+    "input": "GERMANY",
+    "kind": "match",
+    "id": "germany"
+   },
+   {
+    "input": "Galo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Gemrany",
+    "kind": "match",
+    "id": "germany",
+    "corrected": true
+   },
+   {
+    "input": "Gerany",
+    "kind": "match",
+    "id": "germany",
+    "corrected": true
+   },
+   {
+    "input": "Gerd Mueller",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Germany",
+    "kind": "match",
+    "id": "germany"
+   },
+   {
+    "input": "Germmany",
+    "kind": "match",
+    "id": "germany",
+    "corrected": true
+   },
+   {
+    "input": "ITALY",
+    "kind": "match",
+    "id": "italy"
+   },
+   {
+    "input": "Iatly",
+    "kind": "match",
+    "id": "italy",
+    "corrected": true
+   },
+   {
+    "input": "Inter",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Itaaly",
+    "kind": "match",
+    "id": "italy",
+    "corrected": true
+   },
+   {
+    "input": "Italia",
+    "kind": "match",
+    "id": "italy",
+    "corrected": true
+   },
+   {
+    "input": "Italy",
+    "kind": "match",
+    "id": "italy"
+   },
+   {
+    "input": "Itly",
+    "kind": "match",
+    "id": "italy",
+    "corrected": true
+   },
+   {
+    "input": "JAPAN",
+    "kind": "match",
+    "id": "japan"
+   },
+   {
+    "input": "Jaan",
+    "kind": "match",
+    "id": "japan",
+    "corrected": true
+   },
+   {
+    "input": "Japan",
+    "kind": "match",
+    "id": "japan"
+   },
+   {
+    "input": "Jappan",
+    "kind": "match",
+    "id": "japan",
+    "corrected": true
+   },
+   {
+    "input": "Jpaan",
+    "kind": "match",
+    "id": "japan",
+    "corrected": true
+   },
+   {
+    "input": "Juninho",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Kleberson",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Korea",
+    "kind": "match",
+    "id": "south-korea",
+    "corrected": true
+   },
+   {
+    "input": "Korea Republic",
+    "kind": "match",
+    "id": "south-korea",
+    "corrected": true
+   },
+   {
+    "input": "L. Messi",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Lionel Mesii",
+    "kind": "nomatch"
+   },
+   {
+    "input": "MEXICO",
+    "kind": "match",
+    "id": "mexico"
+   },
+   {
+    "input": "MOROCCO",
+    "kind": "wrong",
+    "id": "wrong:morocco"
+   },
+   {
+    "input": "Matthaeus",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Meixco",
+    "kind": "match",
+    "id": "mexico",
+    "corrected": true
+   },
+   {
+    "input": "Mexco",
+    "kind": "match",
+    "id": "mexico",
+    "corrected": true
+   },
+   {
+    "input": "Mexico",
+    "kind": "match",
+    "id": "mexico"
+   },
+   {
+    "input": "Mexiico",
+    "kind": "match",
+    "id": "mexico",
+    "corrected": true
+   },
+   {
+    "input": "Moorcco",
+    "kind": "wrong",
+    "id": "wrong:morocco",
+    "corrected": true
+   },
+   {
+    "input": "Morcco",
+    "kind": "wrong",
+    "id": "wrong:morocco",
+    "corrected": true
+   },
+   {
+    "input": "Morocco",
+    "kind": "wrong",
+    "id": "wrong:morocco"
+   },
+   {
+    "input": "Moroocco",
+    "kind": "wrong",
+    "id": "wrong:morocco",
+    "corrected": true
+   },
+   {
+    "input": "NETHERLANDS",
+    "kind": "wrong",
+    "id": "wrong:netherlands"
+   },
+   {
+    "input": "NORTH KOREA",
+    "kind": "wrong",
+    "id": "wrong:north-korea"
+   },
+   {
+    "input": "Nethelands",
+    "kind": "wrong",
+    "id": "wrong:netherlands",
+    "corrected": true
+   },
+   {
+    "input": "Netherlands",
+    "kind": "wrong",
+    "id": "wrong:netherlands"
+   },
+   {
+    "input": "Netherrlands",
+    "kind": "wrong",
+    "id": "wrong:netherlands",
+    "corrected": true
+   },
+   {
+    "input": "Nethrelands",
+    "kind": "wrong",
+    "id": "wrong:netherlands",
+    "corrected": true
+   },
+   {
+    "input": "Neymar Jr",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Nort hKorea",
+    "kind": "wrong",
+    "id": "wrong:north-korea",
+    "corrected": true
+   },
+   {
+    "input": "North",
+    "kind": "wrong",
+    "id": "wrong:north-korea",
+    "corrected": true
+   },
+   {
+    "input": "North  Korea",
+    "kind": "wrong",
+    "id": "wrong:north-korea"
+   },
+   {
+    "input": "North Korea",
+    "kind": "wrong",
+    "id": "wrong:north-korea"
+   },
+   {
+    "input": "NorthKorea",
+    "kind": "wrong",
+    "id": "wrong:north-korea",
+    "corrected": true
+   },
+   {
+    "input": "PORTUGAL",
+    "kind": "wrong",
+    "id": "wrong:portugal"
+   },
+   {
+    "input": "Portgal",
+    "kind": "wrong",
+    "id": "wrong:portugal",
+    "corrected": true
+   },
+   {
+    "input": "Portugal",
+    "kind": "wrong",
+    "id": "wrong:portugal"
+   },
+   {
+    "input": "Portuugal",
+    "kind": "wrong",
+    "id": "wrong:portugal",
+    "corrected": true
+   },
+   {
+    "input": "Porutgal",
+    "kind": "wrong",
+    "id": "wrong:portugal",
+    "corrected": true
+   },
+   {
+    "input": "QATAR",
+    "kind": "match",
+    "id": "qatar"
+   },
+   {
+    "input": "Qaar",
+    "kind": "match",
+    "id": "qatar",
+    "corrected": true
+   },
+   {
+    "input": "Qatar",
+    "kind": "match",
+    "id": "qatar"
+   },
+   {
+    "input": "Qattar",
+    "kind": "match",
+    "id": "qatar",
+    "corrected": true
+   },
+   {
+    "input": "Qtaar",
+    "kind": "match",
+    "id": "qatar",
+    "corrected": true
+   },
+   {
+    "input": "RUSSIA",
+    "kind": "match",
+    "id": "russia"
+   },
+   {
+    "input": "Republic of Korea",
+    "kind": "match",
+    "id": "south-korea",
+    "corrected": true
+   },
+   {
+    "input": "Ronaldo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Ronaldo Nazario",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Rusia",
+    "kind": "match",
+    "id": "russia",
+    "corrected": true
+   },
+   {
+    "input": "Russia",
+    "kind": "match",
+    "id": "russia"
+   },
+   {
+    "input": "Russsia",
+    "kind": "match",
+    "id": "russia",
+    "corrected": true
+   },
+   {
+    "input": "SAUDI ARABIA",
+    "kind": "wrong",
+    "id": "wrong:saudi-arabia"
+   },
+   {
+    "input": "SOUTH AFRICA",
+    "kind": "match",
+    "id": "south-africa"
+   },
+   {
+    "input": "SOUTH KOREA",
+    "kind": "match",
+    "id": "south-korea"
+   },
+   {
+    "input": "SPAIN",
+    "kind": "match",
+    "id": "spain"
+   },
+   {
+    "input": "SWEDEN",
+    "kind": "match",
+    "id": "sweden"
+   },
+   {
+    "input": "SWITZERLAND",
+    "kind": "match",
+    "id": "switzerland"
+   },
+   {
+    "input": "Sapin",
+    "kind": "match",
+    "id": "spain",
+    "corrected": true
+   },
+   {
+    "input": "Saudi",
+    "kind": "wrong",
+    "id": "wrong:saudi-arabia",
+    "corrected": true
+   },
+   {
+    "input": "Saudi AArabia",
+    "kind": "wrong",
+    "id": "wrong:saudi-arabia",
+    "corrected": true
+   },
+   {
+    "input": "Saudi Arabia",
+    "kind": "wrong",
+    "id": "wrong:saudi-arabia"
+   },
+   {
+    "input": "Saudi rabia",
+    "kind": "wrong",
+    "id": "wrong:saudi-arabia",
+    "corrected": true
+   },
+   {
+    "input": "SaudiA rabia",
+    "kind": "wrong",
+    "id": "wrong:saudi-arabia",
+    "corrected": true
+   },
+   {
+    "input": "Sout hKorea",
+    "kind": "match",
+    "id": "south-korea",
+    "corrected": true
+   },
+   {
+    "input": "South",
+    "kind": "ambiguous",
+    "candidates": [
+     "south-africa",
+     "south-korea"
+    ]
+   },
+   {
+    "input": "South  Korea",
+    "kind": "match",
+    "id": "south-korea"
+   },
+   {
+    "input": "South AAfrica",
+    "kind": "match",
+    "id": "south-africa",
+    "corrected": true
+   },
+   {
+    "input": "South Africa",
+    "kind": "match",
+    "id": "south-africa"
+   },
+   {
+    "input": "South Korea",
+    "kind": "match",
+    "id": "south-korea"
+   },
+   {
+    "input": "South frica",
+    "kind": "match",
+    "id": "south-africa",
+    "corrected": true
+   },
+   {
+    "input": "SouthA frica",
+    "kind": "match",
+    "id": "south-africa",
+    "corrected": true
+   },
+   {
+    "input": "SouthKorea",
+    "kind": "match",
+    "id": "south-korea",
+    "corrected": true
+   },
+   {
+    "input": "Spaain",
+    "kind": "match",
+    "id": "spain",
+    "corrected": true
+   },
+   {
+    "input": "Spain",
+    "kind": "match",
+    "id": "spain"
+   },
+   {
+    "input": "Spin",
+    "kind": "match",
+    "id": "spain",
+    "corrected": true
+   },
+   {
+    "input": "States",
+    "kind": "match",
+    "id": "united-states",
+    "corrected": true
+   },
+   {
+    "input": "Swdeen",
+    "kind": "match",
+    "id": "sweden",
+    "corrected": true
+   },
+   {
+    "input": "Swedden",
+    "kind": "match",
+    "id": "sweden",
+    "corrected": true
+   },
+   {
+    "input": "Sweden",
+    "kind": "match",
+    "id": "sweden"
+   },
+   {
+    "input": "Sween",
+    "kind": "match",
+    "id": "sweden",
+    "corrected": true
+   },
+   {
+    "input": "Switezrland",
+    "kind": "match",
+    "id": "switzerland",
+    "corrected": true
+   },
+   {
+    "input": "Switzeerland",
+    "kind": "match",
+    "id": "switzerland",
+    "corrected": true
+   },
+   {
+    "input": "Switzerland",
+    "kind": "match",
+    "id": "switzerland"
+   },
+   {
+    "input": "Switzrland",
+    "kind": "match",
+    "id": "switzerland",
+    "corrected": true
+   },
+   {
+    "input": "UNITED STATES",
+    "kind": "match",
+    "id": "united-states"
+   },
+   {
+    "input": "URUGUAY",
+    "kind": "match",
+    "id": "uruguay"
+   },
+   {
+    "input": "US",
+    "kind": "match",
+    "id": "united-states",
+    "corrected": true
+   },
+   {
+    "input": "USA",
+    "kind": "match",
+    "id": "united-states",
+    "corrected": true
+   },
+   {
+    "input": "Unite dStates",
+    "kind": "match",
+    "id": "united-states",
+    "corrected": true
+   },
+   {
+    "input": "United",
+    "kind": "match",
+    "id": "united-states",
+    "corrected": true
+   },
+   {
+    "input": "United  States",
+    "kind": "match",
+    "id": "united-states"
+   },
+   {
+    "input": "United States",
+    "kind": "match",
+    "id": "united-states"
+   },
+   {
+    "input": "United States of America",
+    "kind": "match",
+    "id": "united-states",
+    "corrected": true
+   },
+   {
+    "input": "UnitedStates",
+    "kind": "match",
+    "id": "united-states",
+    "corrected": true
+   },
+   {
+    "input": "Urguuay",
+    "kind": "match",
+    "id": "uruguay",
+    "corrected": true
+   },
+   {
+    "input": "Urugguay",
+    "kind": "match",
+    "id": "uruguay",
+    "corrected": true
+   },
+   {
+    "input": "Uruguay",
+    "kind": "match",
+    "id": "uruguay"
+   },
+   {
+    "input": "Uruuay",
+    "kind": "match",
+    "id": "uruguay",
+    "corrected": true
+   },
+   {
+    "input": "West Germany",
+    "kind": "match",
+    "id": "germany",
+    "corrected": true
+   },
+   {
+    "input": "Zagalo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "argentina",
+    "kind": "match",
+    "id": "argentina"
+   },
+   {
+    "input": "australia",
+    "kind": "wrong",
+    "id": "wrong:australia"
+   },
+   {
+    "input": "austria",
+    "kind": "wrong",
+    "id": "wrong:austria"
+   },
+   {
+    "input": "brazil",
+    "kind": "match",
+    "id": "brazil"
+   },
+   {
+    "input": "canada",
+    "kind": "match",
+    "id": "canada"
+   },
+   {
+    "input": "chile",
+    "kind": "match",
+    "id": "chile"
+   },
+   {
+    "input": "england",
+    "kind": "match",
+    "id": "england"
+   },
+   {
+    "input": "fc",
+    "kind": "nomatch"
+   },
+   {
+    "input": "felipao",
+    "kind": "nomatch"
+   },
+   {
+    "input": "france",
+    "kind": "match",
+    "id": "france"
+   },
+   {
+    "input": "germany",
+    "kind": "match",
+    "id": "germany"
+   },
+   {
+    "input": "italy",
+    "kind": "match",
+    "id": "italy"
+   },
+   {
+    "input": "japan",
+    "kind": "match",
+    "id": "japan"
+   },
+   {
+    "input": "luis suarez",
+    "kind": "nomatch"
+   },
+   {
+    "input": "messi",
+    "kind": "nomatch"
+   },
+   {
+    "input": "mexico",
+    "kind": "match",
+    "id": "mexico"
+   },
+   {
+    "input": "morocco",
+    "kind": "wrong",
+    "id": "wrong:morocco"
+   },
+   {
+    "input": "netherlands",
+    "kind": "wrong",
+    "id": "wrong:netherlands"
+   },
+   {
+    "input": "north korea",
+    "kind": "wrong",
+    "id": "wrong:north-korea"
+   },
+   {
+    "input": "portugal",
+    "kind": "wrong",
+    "id": "wrong:portugal"
+   },
+   {
+    "input": "qatar",
+    "kind": "match",
+    "id": "qatar"
+   },
+   {
+    "input": "ronaldinho gaucho",
+    "kind": "nomatch"
+   },
+   {
+    "input": "russia",
+    "kind": "match",
+    "id": "russia"
+   },
+   {
+    "input": "sao paolo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "saudi arabia",
+    "kind": "wrong",
+    "id": "wrong:saudi-arabia"
+   },
+   {
+    "input": "south africa",
+    "kind": "match",
+    "id": "south-africa"
+   },
+   {
+    "input": "south korea",
+    "kind": "match",
+    "id": "south-korea"
+   },
+   {
+    "input": "spain",
+    "kind": "match",
+    "id": "spain"
+   },
+   {
+    "input": "sweden",
+    "kind": "match",
+    "id": "sweden"
+   },
+   {
+    "input": "switzerland",
+    "kind": "match",
+    "id": "switzerland"
+   },
+   {
+    "input": "são paulo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "the",
+    "kind": "nomatch"
+   },
+   {
+    "input": "united states",
+    "kind": "match",
+    "id": "united-states"
+   },
+   {
+    "input": "uruguay",
+    "kind": "match",
+    "id": "uruguay"
+   },
+   {
+    "input": "van basten",
+    "kind": "nomatch"
+   },
+   {
+    "input": "west germany",
+    "kind": "match",
+    "id": "germany",
+    "corrected": true
+   },
+   {
+    "input": "zzzz",
+    "kind": "nomatch"
+   }
+  ]
+ },
+ {
+  "name": "2026-11-30/ballon-dor",
+  "entries": [
+   {
+    "id": "lionel-messi",
+    "name": "Lionel Messi",
+    "aliases": [
+     "Leo Messi"
+    ]
+   },
+   {
+    "id": "cristiano-ronaldo",
+    "name": "Cristiano Ronaldo",
+    "aliases": [
+     "CR7"
+    ]
+   },
+   {
+    "id": "ronaldinho",
+    "name": "Ronaldinho",
+    "aliases": [
+     "Ronaldinho Gaúcho"
+    ]
+   },
+   {
+    "id": "kaka",
+    "name": "Kaká",
+    "aliases": [
+     "Ricardo Kaká"
+    ]
+   },
+   {
+    "id": "ronaldo-nazario",
+    "name": "Ronaldo Nazário",
+    "aliases": [
+     "R9",
+     "Ronaldo Fenômeno"
+    ]
+   },
+   {
+    "id": "luka-modric",
+    "name": "Luka Modrić"
+   },
+   {
+    "id": "karim-benzema",
+    "name": "Karim Benzema"
+   },
+   {
+    "id": "zinedine-zidane",
+    "name": "Zinedine Zidane",
+    "aliases": [
+     "Zizou"
+    ]
+   },
+   {
+    "id": "johan-cruyff",
+    "name": "Johan Cruyff",
+    "aliases": [
+     "Johan Cruijff"
+    ]
+   },
+   {
+    "id": "rodri",
+    "name": "Rodri",
+    "aliases": [
+     "Rodrigo Hernández"
+    ]
+   },
+   {
+    "id": "ousmane-dembele",
+    "name": "Ousmane Dembélé"
+   },
+   {
+    "id": "michel-platini",
+    "name": "Michel Platini"
+   },
+   {
+    "id": "marco-van-basten",
+    "name": "Marco van Basten"
+   },
+   {
+    "id": "rivaldo",
+    "name": "Rivaldo"
+   },
+   {
+    "id": "luis-figo",
+    "name": "Luís Figo"
+   },
+   {
+    "id": "franz-beckenbauer",
+    "name": "Franz Beckenbauer",
+    "aliases": [
+     "Der Kaiser"
+    ]
+   },
+   {
+    "id": "andriy-shevchenko",
+    "name": "Andriy Shevchenko",
+    "aliases": [
+     "Andrei Shevchenko"
+    ]
+   },
+   {
+    "id": "roberto-baggio",
+    "name": "Roberto Baggio"
+   },
+   {
+    "id": "michael-owen",
+    "name": "Michael Owen"
+   },
+   {
+    "id": "pavel-nedved",
+    "name": "Pavel Nedvěd"
+   },
+   {
+    "id": "fabio-cannavaro",
+    "name": "Fabio Cannavaro"
+   },
+   {
+    "id": "ruud-gullit",
+    "name": "Ruud Gullit"
+   },
+   {
+    "id": "lothar-matthaus",
+    "name": "Lothar Matthäus"
+   },
+   {
+    "id": "alfredo-di-stefano",
+    "name": "Alfredo Di Stéfano"
+   },
+   {
+    "id": "george-best",
+    "name": "George Best"
+   },
+   {
+    "id": "hristo-stoichkov",
+    "name": "Hristo Stoichkov"
+   },
+   {
+    "id": "paolo-rossi",
+    "name": "Paolo Rossi"
+   },
+   {
+    "id": "eusebio",
+    "name": "Eusébio"
+   },
+   {
+    "id": "bobby-charlton",
+    "name": "Bobby Charlton"
+   },
+   {
+    "id": "gerd-muller",
+    "name": "Gerd Müller"
+   },
+   {
+    "id": "kevin-keegan",
+    "name": "Kevin Keegan"
+   },
+   {
+    "id": "karl-heinz-rummenigge",
+    "name": "Karl-Heinz Rummenigge"
+   },
+   {
+    "id": "jean-pierre-papin",
+    "name": "Jean-Pierre Papin"
+   },
+   {
+    "id": "luis-suarez",
+    "name": "Luis Suárez",
+    "aliases": [
+     "Luis Suárez Miramontes"
+    ]
+   },
+   {
+    "id": "matthias-sammer",
+    "name": "Matthias Sammer"
+   },
+   {
+    "id": "denis-law",
+    "name": "Denis Law"
+   },
+   {
+    "id": "raymond-kopa",
+    "name": "Raymond Kopa"
+   },
+   {
+    "id": "omar-sivori",
+    "name": "Omar Sívori"
+   },
+   {
+    "id": "gianni-rivera",
+    "name": "Gianni Rivera"
+   },
+   {
+    "id": "oleg-blokhin",
+    "name": "Oleg Blokhin"
+   },
+   {
+    "id": "josef-masopust",
+    "name": "Josef Masopust"
+   },
+   {
+    "id": "florian-albert",
+    "name": "Flórián Albert"
+   },
+   {
+    "id": "allan-simonsen",
+    "name": "Allan Simonsen"
+   },
+   {
+    "id": "igor-belanov",
+    "name": "Igor Belanov"
+   },
+   {
+    "id": "george-weah",
+    "name": "George Weah"
+   },
+   {
+    "id": "lev-yashin",
+    "name": "Lev Yashin"
+   },
+   {
+    "id": "stanley-matthews",
+    "name": "Stanley Matthews"
+   },
+   {
+    "id": "wrong:neymar",
+    "name": "Neymar",
+    "aliases": [
+     "Neymar Jr"
+    ],
+    "wrong": true
+   },
+   {
+    "id": "wrong:andres-iniesta",
+    "name": "Andrés Iniesta",
+    "wrong": true
+   },
+   {
+    "id": "wrong:xavi",
+    "name": "Xavi",
+    "aliases": [
+     "Xavi Hernández"
+    ],
+    "wrong": true
+   },
+   {
+    "id": "wrong:robert-lewandowski",
+    "name": "Robert Lewandowski",
+    "wrong": true
+   },
+   {
+    "id": "wrong:thierry-henry",
+    "name": "Thierry Henry",
+    "wrong": true
+   },
+   {
+    "id": "wrong:erling-haaland",
+    "name": "Erling Haaland",
+    "wrong": true
+   },
+   {
+    "id": "wrong:lamine-yamal",
+    "name": "Lamine Yamal",
+    "wrong": true
+   },
+   {
+    "id": "wrong:paolo-maldini",
+    "name": "Paolo Maldini",
+    "wrong": true
+   }
+  ],
+  "cases": [
+   {
+    "input": "",
+    "kind": "nomatch"
+   },
+   {
+    "input": "  ",
+    "kind": "nomatch"
+   },
+   {
+    "input": "1958",
+    "kind": "nomatch"
+   },
+   {
+    "input": "ALFREDO DI STÉFANO",
+    "kind": "match",
+    "id": "alfredo-di-stefano"
+   },
+   {
+    "input": "ALLAN SIMONSEN",
+    "kind": "match",
+    "id": "allan-simonsen"
+   },
+   {
+    "input": "ANDRIY SHEVCHENKO",
+    "kind": "match",
+    "id": "andriy-shevchenko"
+   },
+   {
+    "input": "ANDRÉS INIESTA",
+    "kind": "wrong",
+    "id": "wrong:andres-iniesta"
+   },
+   {
+    "input": "Albert",
+    "kind": "match",
+    "id": "florian-albert",
+    "corrected": true
+   },
+   {
+    "input": "Alfredo",
+    "kind": "match",
+    "id": "alfredo-di-stefano",
+    "corrected": true
+   },
+   {
+    "input": "Alfredo D Stéfano",
+    "kind": "match",
+    "id": "alfredo-di-stefano",
+    "corrected": true
+   },
+   {
+    "input": "Alfredo Di Stéfano",
+    "kind": "match",
+    "id": "alfredo-di-stefano"
+   },
+   {
+    "input": "Alfredo Dii Stéfano",
+    "kind": "match",
+    "id": "alfredo-di-stefano",
+    "corrected": true
+   },
+   {
+    "input": "Alfredo iD Stéfano",
+    "kind": "match",
+    "id": "alfredo-di-stefano",
+    "corrected": true
+   },
+   {
+    "input": "Allan",
+    "kind": "match",
+    "id": "allan-simonsen",
+    "corrected": true
+   },
+   {
+    "input": "Allan Siimonsen",
+    "kind": "match",
+    "id": "allan-simonsen",
+    "corrected": true
+   },
+   {
+    "input": "Allan Simonsen",
+    "kind": "match",
+    "id": "allan-simonsen"
+   },
+   {
+    "input": "Allan Smonsen",
+    "kind": "match",
+    "id": "allan-simonsen",
+    "corrected": true
+   },
+   {
+    "input": "Allan iSmonsen",
+    "kind": "match",
+    "id": "allan-simonsen",
+    "corrected": true
+   },
+   {
+    "input": "Andrei Shevchenko",
+    "kind": "match",
+    "id": "andriy-shevchenko",
+    "corrected": true
+   },
+   {
+    "input": "Andriy",
+    "kind": "match",
+    "id": "andriy-shevchenko",
+    "corrected": true
+   },
+   {
+    "input": "Andriy Sevchenko",
+    "kind": "match",
+    "id": "andriy-shevchenko",
+    "corrected": true
+   },
+   {
+    "input": "Andriy Shevchenko",
+    "kind": "match",
+    "id": "andriy-shevchenko"
+   },
+   {
+    "input": "Andriy Shhevchenko",
+    "kind": "match",
+    "id": "andriy-shevchenko",
+    "corrected": true
+   },
+   {
+    "input": "Andriy hSevchenko",
+    "kind": "match",
+    "id": "andriy-shevchenko",
+    "corrected": true
+   },
+   {
+    "input": "Andrés",
+    "kind": "wrong",
+    "id": "wrong:andres-iniesta",
+    "corrected": true
+   },
+   {
+    "input": "Andrés IIniesta",
+    "kind": "wrong",
+    "id": "wrong:andres-iniesta",
+    "corrected": true
+   },
+   {
+    "input": "Andrés Iniesta",
+    "kind": "wrong",
+    "id": "wrong:andres-iniesta"
+   },
+   {
+    "input": "Andrés niesta",
+    "kind": "wrong",
+    "id": "wrong:andres-iniesta",
+    "corrected": true
+   },
+   {
+    "input": "AndrésI niesta",
+    "kind": "wrong",
+    "id": "wrong:andres-iniesta",
+    "corrected": true
+   },
+   {
+    "input": "Atlantis",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Atletico",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Austria",
+    "kind": "nomatch"
+   },
+   {
+    "input": "BOBBY CHARLTON",
+    "kind": "match",
+    "id": "bobby-charlton"
+   },
+   {
+    "input": "BRASIL",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Baggio",
+    "kind": "match",
+    "id": "roberto-baggio",
+    "corrected": true
+   },
+   {
+    "input": "Basten",
+    "kind": "match",
+    "id": "marco-van-basten",
+    "corrected": true
+   },
+   {
+    "input": "Beckenbauer",
+    "kind": "match",
+    "id": "franz-beckenbauer",
+    "corrected": true
+   },
+   {
+    "input": "Belanov",
+    "kind": "match",
+    "id": "igor-belanov",
+    "corrected": true
+   },
+   {
+    "input": "Benzema",
+    "kind": "match",
+    "id": "karim-benzema",
+    "corrected": true
+   },
+   {
+    "input": "Best",
+    "kind": "match",
+    "id": "george-best",
+    "corrected": true
+   },
+   {
+    "input": "Blokhin",
+    "kind": "match",
+    "id": "oleg-blokhin",
+    "corrected": true
+   },
+   {
+    "input": "Bobby",
+    "kind": "match",
+    "id": "bobby-charlton",
+    "corrected": true
+   },
+   {
+    "input": "Bobby Carlton",
+    "kind": "match",
+    "id": "bobby-charlton",
+    "corrected": true
+   },
+   {
+    "input": "Bobby Charlton",
+    "kind": "match",
+    "id": "bobby-charlton"
+   },
+   {
+    "input": "Bobby Chharlton",
+    "kind": "match",
+    "id": "bobby-charlton",
+    "corrected": true
+   },
+   {
+    "input": "Bobby hCarlton",
+    "kind": "match",
+    "id": "bobby-charlton",
+    "corrected": true
+   },
+   {
+    "input": "CR7",
+    "kind": "match",
+    "id": "cristiano-ronaldo",
+    "corrected": true
+   },
+   {
+    "input": "CRISTIANO RONALDO",
+    "kind": "match",
+    "id": "cristiano-ronaldo"
+   },
+   {
+    "input": "Cannavaro",
+    "kind": "match",
+    "id": "fabio-cannavaro",
+    "corrected": true
+   },
+   {
+    "input": "Charlton",
+    "kind": "match",
+    "id": "bobby-charlton",
+    "corrected": true
+   },
+   {
+    "input": "Cristian Ronaldo",
+    "kind": "match",
+    "id": "cristiano-ronaldo",
+    "corrected": true
+   },
+   {
+    "input": "Cristiano",
+    "kind": "match",
+    "id": "cristiano-ronaldo",
+    "corrected": true
+   },
+   {
+    "input": "Cristiano Ronaldo",
+    "kind": "match",
+    "id": "cristiano-ronaldo"
+   },
+   {
+    "input": "Cristianoo Ronaldo",
+    "kind": "match",
+    "id": "cristiano-ronaldo",
+    "corrected": true
+   },
+   {
+    "input": "Cristiaon Ronaldo",
+    "kind": "match",
+    "id": "cristiano-ronaldo",
+    "corrected": true
+   },
+   {
+    "input": "Cruyff",
+    "kind": "match",
+    "id": "johan-cruyff",
+    "corrected": true
+   },
+   {
+    "input": "Czech",
+    "kind": "nomatch"
+   },
+   {
+    "input": "DENIS LAW",
+    "kind": "match",
+    "id": "denis-law"
+   },
+   {
+    "input": "Dembélé",
+    "kind": "match",
+    "id": "ousmane-dembele",
+    "corrected": true
+   },
+   {
+    "input": "Deni Law",
+    "kind": "match",
+    "id": "denis-law",
+    "corrected": true
+   },
+   {
+    "input": "Denis",
+    "kind": "match",
+    "id": "denis-law",
+    "corrected": true
+   },
+   {
+    "input": "Denis Law",
+    "kind": "match",
+    "id": "denis-law"
+   },
+   {
+    "input": "Deniss Law",
+    "kind": "match",
+    "id": "denis-law",
+    "corrected": true
+   },
+   {
+    "input": "Densi Law",
+    "kind": "match",
+    "id": "denis-law",
+    "corrected": true
+   },
+   {
+    "input": "Der Kaiser",
+    "kind": "match",
+    "id": "franz-beckenbauer",
+    "corrected": true
+   },
+   {
+    "input": "ERLING HAALAND",
+    "kind": "wrong",
+    "id": "wrong:erling-haaland"
+   },
+   {
+    "input": "EUSÉBIO",
+    "kind": "match",
+    "id": "eusebio"
+   },
+   {
+    "input": "Erling",
+    "kind": "wrong",
+    "id": "wrong:erling-haaland",
+    "corrected": true
+   },
+   {
+    "input": "Erling HHaaland",
+    "kind": "wrong",
+    "id": "wrong:erling-haaland",
+    "corrected": true
+   },
+   {
+    "input": "Erling Haaland",
+    "kind": "wrong",
+    "id": "wrong:erling-haaland"
+   },
+   {
+    "input": "Erling aaland",
+    "kind": "wrong",
+    "id": "wrong:erling-haaland",
+    "corrected": true
+   },
+   {
+    "input": "ErlingH aaland",
+    "kind": "wrong",
+    "id": "wrong:erling-haaland",
+    "corrected": true
+   },
+   {
+    "input": "Eusbio",
+    "kind": "match",
+    "id": "eusebio",
+    "corrected": true
+   },
+   {
+    "input": "Eusébio",
+    "kind": "match",
+    "id": "eusebio"
+   },
+   {
+    "input": "Euséébio",
+    "kind": "match",
+    "id": "eusebio",
+    "corrected": true
+   },
+   {
+    "input": "Euésbio",
+    "kind": "match",
+    "id": "eusebio",
+    "corrected": true
+   },
+   {
+    "input": "FABIO CANNAVARO",
+    "kind": "match",
+    "id": "fabio-cannavaro"
+   },
+   {
+    "input": "FLÓRIÁN ALBERT",
+    "kind": "match",
+    "id": "florian-albert"
+   },
+   {
+    "input": "FRANZ BECKENBAUER",
+    "kind": "match",
+    "id": "franz-beckenbauer"
+   },
+   {
+    "input": "Fabio",
+    "kind": "match",
+    "id": "fabio-cannavaro",
+    "corrected": true
+   },
+   {
+    "input": "Fabio Caannavaro",
+    "kind": "match",
+    "id": "fabio-cannavaro",
+    "corrected": true
+   },
+   {
+    "input": "Fabio Cannavaro",
+    "kind": "match",
+    "id": "fabio-cannavaro"
+   },
+   {
+    "input": "Fabio Cnnavaro",
+    "kind": "match",
+    "id": "fabio-cannavaro",
+    "corrected": true
+   },
+   {
+    "input": "Fabio aCnnavaro",
+    "kind": "match",
+    "id": "fabio-cannavaro",
+    "corrected": true
+   },
+   {
+    "input": "Figo",
+    "kind": "match",
+    "id": "luis-figo",
+    "corrected": true
+   },
+   {
+    "input": "Fluminese",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Flóriá nAlbert",
+    "kind": "match",
+    "id": "florian-albert",
+    "corrected": true
+   },
+   {
+    "input": "Flórián",
+    "kind": "match",
+    "id": "florian-albert",
+    "corrected": true
+   },
+   {
+    "input": "Flórián  Albert",
+    "kind": "match",
+    "id": "florian-albert"
+   },
+   {
+    "input": "Flórián Albert",
+    "kind": "match",
+    "id": "florian-albert"
+   },
+   {
+    "input": "FlóriánAlbert",
+    "kind": "match",
+    "id": "florian-albert",
+    "corrected": true
+   },
+   {
+    "input": "Franz",
+    "kind": "match",
+    "id": "franz-beckenbauer",
+    "corrected": true
+   },
+   {
+    "input": "Franz Bcekenbauer",
+    "kind": "match",
+    "id": "franz-beckenbauer",
+    "corrected": true
+   },
+   {
+    "input": "Franz Becckenbauer",
+    "kind": "match",
+    "id": "franz-beckenbauer",
+    "corrected": true
+   },
+   {
+    "input": "Franz Beckenbauer",
+    "kind": "match",
+    "id": "franz-beckenbauer"
+   },
+   {
+    "input": "Franz Bekenbauer",
+    "kind": "match",
+    "id": "franz-beckenbauer",
+    "corrected": true
+   },
+   {
+    "input": "GEORGE BEST",
+    "kind": "match",
+    "id": "george-best"
+   },
+   {
+    "input": "GEORGE WEAH",
+    "kind": "match",
+    "id": "george-weah"
+   },
+   {
+    "input": "GERD MÜLLER",
+    "kind": "match",
+    "id": "gerd-muller"
+   },
+   {
+    "input": "GIANNI RIVERA",
+    "kind": "match",
+    "id": "gianni-rivera"
+   },
+   {
+    "input": "Galo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Georeg Best",
+    "kind": "match",
+    "id": "george-best",
+    "corrected": true
+   },
+   {
+    "input": "Georeg Weah",
+    "kind": "match",
+    "id": "george-weah",
+    "corrected": true
+   },
+   {
+    "input": "Georg Best",
+    "kind": "match",
+    "id": "george-best",
+    "corrected": true
+   },
+   {
+    "input": "Georg Weah",
+    "kind": "match",
+    "id": "george-weah",
+    "corrected": true
+   },
+   {
+    "input": "George",
+    "kind": "ambiguous",
+    "candidates": [
+     "george-best",
+     "george-weah"
+    ]
+   },
+   {
+    "input": "George Best",
+    "kind": "match",
+    "id": "george-best"
+   },
+   {
+    "input": "George Weah",
+    "kind": "match",
+    "id": "george-weah"
+   },
+   {
+    "input": "Georgee Best",
+    "kind": "match",
+    "id": "george-best",
+    "corrected": true
+   },
+   {
+    "input": "Georgee Weah",
+    "kind": "match",
+    "id": "george-weah",
+    "corrected": true
+   },
+   {
+    "input": "Gerd",
+    "kind": "match",
+    "id": "gerd-muller",
+    "corrected": true
+   },
+   {
+    "input": "Gerd MMüller",
+    "kind": "match",
+    "id": "gerd-muller",
+    "corrected": true
+   },
+   {
+    "input": "Gerd Mueller",
+    "kind": "match",
+    "id": "gerd-muller",
+    "corrected": true
+   },
+   {
+    "input": "Gerd Müller",
+    "kind": "match",
+    "id": "gerd-muller"
+   },
+   {
+    "input": "Gerd üller",
+    "kind": "match",
+    "id": "gerd-muller",
+    "corrected": true
+   },
+   {
+    "input": "GerdM üller",
+    "kind": "match",
+    "id": "gerd-muller",
+    "corrected": true
+   },
+   {
+    "input": "Giann iRivera",
+    "kind": "match",
+    "id": "gianni-rivera",
+    "corrected": true
+   },
+   {
+    "input": "Gianni",
+    "kind": "match",
+    "id": "gianni-rivera",
+    "corrected": true
+   },
+   {
+    "input": "Gianni  Rivera",
+    "kind": "match",
+    "id": "gianni-rivera"
+   },
+   {
+    "input": "Gianni Rivera",
+    "kind": "match",
+    "id": "gianni-rivera"
+   },
+   {
+    "input": "GianniRivera",
+    "kind": "match",
+    "id": "gianni-rivera",
+    "corrected": true
+   },
+   {
+    "input": "Gullit",
+    "kind": "match",
+    "id": "ruud-gullit",
+    "corrected": true
+   },
+   {
+    "input": "HRISTO STOICHKOV",
+    "kind": "match",
+    "id": "hristo-stoichkov"
+   },
+   {
+    "input": "Haaland",
+    "kind": "wrong",
+    "id": "wrong:erling-haaland",
+    "corrected": true
+   },
+   {
+    "input": "Henry",
+    "kind": "wrong",
+    "id": "wrong:thierry-henry",
+    "corrected": true
+   },
+   {
+    "input": "Hristo",
+    "kind": "match",
+    "id": "hristo-stoichkov",
+    "corrected": true
+   },
+   {
+    "input": "Hristo Soichkov",
+    "kind": "match",
+    "id": "hristo-stoichkov",
+    "corrected": true
+   },
+   {
+    "input": "Hristo Stoichkov",
+    "kind": "match",
+    "id": "hristo-stoichkov"
+   },
+   {
+    "input": "Hristo Sttoichkov",
+    "kind": "match",
+    "id": "hristo-stoichkov",
+    "corrected": true
+   },
+   {
+    "input": "Hristo tSoichkov",
+    "kind": "match",
+    "id": "hristo-stoichkov",
+    "corrected": true
+   },
+   {
+    "input": "IGOR BELANOV",
+    "kind": "match",
+    "id": "igor-belanov"
+   },
+   {
+    "input": "Igor",
+    "kind": "match",
+    "id": "igor-belanov",
+    "corrected": true
+   },
+   {
+    "input": "Igor Beelanov",
+    "kind": "match",
+    "id": "igor-belanov",
+    "corrected": true
+   },
+   {
+    "input": "Igor Belanov",
+    "kind": "match",
+    "id": "igor-belanov"
+   },
+   {
+    "input": "Igor Blanov",
+    "kind": "match",
+    "id": "igor-belanov",
+    "corrected": true
+   },
+   {
+    "input": "Igor eBlanov",
+    "kind": "match",
+    "id": "igor-belanov",
+    "corrected": true
+   },
+   {
+    "input": "Iniesta",
+    "kind": "wrong",
+    "id": "wrong:andres-iniesta",
+    "corrected": true
+   },
+   {
+    "input": "Inter",
+    "kind": "nomatch"
+   },
+   {
+    "input": "JEAN-PIERRE PAPIN",
+    "kind": "match",
+    "id": "jean-pierre-papin"
+   },
+   {
+    "input": "JOHAN CRUYFF",
+    "kind": "match",
+    "id": "johan-cruyff"
+   },
+   {
+    "input": "JOSEF MASOPUST",
+    "kind": "match",
+    "id": "josef-masopust"
+   },
+   {
+    "input": "Jean-Piere Papin",
+    "kind": "match",
+    "id": "jean-pierre-papin",
+    "corrected": true
+   },
+   {
+    "input": "Jean-Pierre",
+    "kind": "match",
+    "id": "jean-pierre-papin",
+    "corrected": true
+   },
+   {
+    "input": "Jean-Pierre Papin",
+    "kind": "match",
+    "id": "jean-pierre-papin"
+   },
+   {
+    "input": "Jean-Pierrre Papin",
+    "kind": "match",
+    "id": "jean-pierre-papin",
+    "corrected": true
+   },
+   {
+    "input": "Jean-Pirere Papin",
+    "kind": "match",
+    "id": "jean-pierre-papin",
+    "corrected": true
+   },
+   {
+    "input": "Johan",
+    "kind": "match",
+    "id": "johan-cruyff",
+    "corrected": true
+   },
+   {
+    "input": "Johan CCruyff",
+    "kind": "match",
+    "id": "johan-cruyff",
+    "corrected": true
+   },
+   {
+    "input": "Johan Cruijff",
+    "kind": "match",
+    "id": "johan-cruyff",
+    "corrected": true
+   },
+   {
+    "input": "Johan Cruyff",
+    "kind": "match",
+    "id": "johan-cruyff"
+   },
+   {
+    "input": "Johan ruyff",
+    "kind": "match",
+    "id": "johan-cruyff",
+    "corrected": true
+   },
+   {
+    "input": "JohanC ruyff",
+    "kind": "match",
+    "id": "johan-cruyff",
+    "corrected": true
+   },
+   {
+    "input": "Josef",
+    "kind": "match",
+    "id": "josef-masopust",
+    "corrected": true
+   },
+   {
+    "input": "Josef Maasopust",
+    "kind": "match",
+    "id": "josef-masopust",
+    "corrected": true
+   },
+   {
+    "input": "Josef Masopust",
+    "kind": "match",
+    "id": "josef-masopust"
+   },
+   {
+    "input": "Josef Msopust",
+    "kind": "match",
+    "id": "josef-masopust",
+    "corrected": true
+   },
+   {
+    "input": "Josef aMsopust",
+    "kind": "match",
+    "id": "josef-masopust",
+    "corrected": true
+   },
+   {
+    "input": "Juninho",
+    "kind": "nomatch"
+   },
+   {
+    "input": "KAKÁ",
+    "kind": "match",
+    "id": "kaka"
+   },
+   {
+    "input": "KARIM BENZEMA",
+    "kind": "match",
+    "id": "karim-benzema"
+   },
+   {
+    "input": "KARL-HEINZ RUMMENIGGE",
+    "kind": "match",
+    "id": "karl-heinz-rummenigge"
+   },
+   {
+    "input": "KEVIN KEEGAN",
+    "kind": "match",
+    "id": "kevin-keegan"
+   },
+   {
+    "input": "Kaká",
+    "kind": "match",
+    "id": "kaka"
+   },
+   {
+    "input": "Karim",
+    "kind": "match",
+    "id": "karim-benzema",
+    "corrected": true
+   },
+   {
+    "input": "Karim BBenzema",
+    "kind": "match",
+    "id": "karim-benzema",
+    "corrected": true
+   },
+   {
+    "input": "Karim Benzema",
+    "kind": "match",
+    "id": "karim-benzema"
+   },
+   {
+    "input": "Karim enzema",
+    "kind": "match",
+    "id": "karim-benzema",
+    "corrected": true
+   },
+   {
+    "input": "KarimB enzema",
+    "kind": "match",
+    "id": "karim-benzema",
+    "corrected": true
+   },
+   {
+    "input": "Karl-Hein zRummenigge",
+    "kind": "match",
+    "id": "karl-heinz-rummenigge",
+    "corrected": true
+   },
+   {
+    "input": "Karl-Heinz",
+    "kind": "match",
+    "id": "karl-heinz-rummenigge",
+    "corrected": true
+   },
+   {
+    "input": "Karl-Heinz  Rummenigge",
+    "kind": "match",
+    "id": "karl-heinz-rummenigge"
+   },
+   {
+    "input": "Karl-Heinz Rummenigge",
+    "kind": "match",
+    "id": "karl-heinz-rummenigge"
+   },
+   {
+    "input": "Karl-HeinzRummenigge",
+    "kind": "match",
+    "id": "karl-heinz-rummenigge",
+    "corrected": true
+   },
+   {
+    "input": "Keegan",
+    "kind": "match",
+    "id": "kevin-keegan",
+    "corrected": true
+   },
+   {
+    "input": "Kevin",
+    "kind": "match",
+    "id": "kevin-keegan",
+    "corrected": true
+   },
+   {
+    "input": "Kevin KKeegan",
+    "kind": "match",
+    "id": "kevin-keegan",
+    "corrected": true
+   },
+   {
+    "input": "Kevin Keegan",
+    "kind": "match",
+    "id": "kevin-keegan"
+   },
+   {
+    "input": "Kevin eegan",
+    "kind": "match",
+    "id": "kevin-keegan",
+    "corrected": true
+   },
+   {
+    "input": "KevinK eegan",
+    "kind": "match",
+    "id": "kevin-keegan",
+    "corrected": true
+   },
+   {
+    "input": "Kleberson",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Kopa",
+    "kind": "match",
+    "id": "raymond-kopa",
+    "corrected": true
+   },
+   {
+    "input": "L. Messi",
+    "kind": "match",
+    "id": "lionel-messi",
+    "corrected": true
+   },
+   {
+    "input": "LAMINE YAMAL",
+    "kind": "wrong",
+    "id": "wrong:lamine-yamal"
+   },
+   {
+    "input": "LEV YASHIN",
+    "kind": "match",
+    "id": "lev-yashin"
+   },
+   {
+    "input": "LIONEL MESSI",
+    "kind": "match",
+    "id": "lionel-messi"
+   },
+   {
+    "input": "LOTHAR MATTHÄUS",
+    "kind": "match",
+    "id": "lothar-matthaus"
+   },
+   {
+    "input": "LUIS SUÁREZ",
+    "kind": "match",
+    "id": "luis-suarez"
+   },
+   {
+    "input": "LUKA MODRIĆ",
+    "kind": "match",
+    "id": "luka-modric"
+   },
+   {
+    "input": "LUÍS FIGO",
+    "kind": "match",
+    "id": "luis-figo"
+   },
+   {
+    "input": "Lamin eYamal",
+    "kind": "wrong",
+    "id": "wrong:lamine-yamal",
+    "corrected": true
+   },
+   {
+    "input": "Lamine",
+    "kind": "wrong",
+    "id": "wrong:lamine-yamal",
+    "corrected": true
+   },
+   {
+    "input": "Lamine  Yamal",
+    "kind": "wrong",
+    "id": "wrong:lamine-yamal"
+   },
+   {
+    "input": "Lamine Yamal",
+    "kind": "wrong",
+    "id": "wrong:lamine-yamal"
+   },
+   {
+    "input": "LamineYamal",
+    "kind": "wrong",
+    "id": "wrong:lamine-yamal",
+    "corrected": true
+   },
+   {
+    "input": "Law",
+    "kind": "match",
+    "id": "denis-law",
+    "corrected": true
+   },
+   {
+    "input": "Leo Messi",
+    "kind": "match",
+    "id": "lionel-messi",
+    "corrected": true
+   },
+   {
+    "input": "Lev",
+    "kind": "match",
+    "id": "lev-yashin",
+    "corrected": true
+   },
+   {
+    "input": "Lev Yaashin",
+    "kind": "match",
+    "id": "lev-yashin",
+    "corrected": true
+   },
+   {
+    "input": "Lev Yashin",
+    "kind": "match",
+    "id": "lev-yashin"
+   },
+   {
+    "input": "Lev Yshin",
+    "kind": "match",
+    "id": "lev-yashin",
+    "corrected": true
+   },
+   {
+    "input": "Lev aYshin",
+    "kind": "match",
+    "id": "lev-yashin",
+    "corrected": true
+   },
+   {
+    "input": "Lewandowski",
+    "kind": "wrong",
+    "id": "wrong:robert-lewandowski",
+    "corrected": true
+   },
+   {
+    "input": "Lione lMessi",
+    "kind": "match",
+    "id": "lionel-messi",
+    "corrected": true
+   },
+   {
+    "input": "Lionel",
+    "kind": "match",
+    "id": "lionel-messi",
+    "corrected": true
+   },
+   {
+    "input": "Lionel  Messi",
+    "kind": "match",
+    "id": "lionel-messi"
+   },
+   {
+    "input": "Lionel Mesii",
+    "kind": "match",
+    "id": "lionel-messi",
+    "corrected": true
+   },
+   {
+    "input": "Lionel Messi",
+    "kind": "match",
+    "id": "lionel-messi"
+   },
+   {
+    "input": "LionelMessi",
+    "kind": "match",
+    "id": "lionel-messi",
+    "corrected": true
+   },
+   {
+    "input": "Lothar",
+    "kind": "match",
+    "id": "lothar-matthaus",
+    "corrected": true
+   },
+   {
+    "input": "Lothar MMatthäus",
+    "kind": "match",
+    "id": "lothar-matthaus",
+    "corrected": true
+   },
+   {
+    "input": "Lothar Matthäus",
+    "kind": "match",
+    "id": "lothar-matthaus"
+   },
+   {
+    "input": "Lothar atthäus",
+    "kind": "match",
+    "id": "lothar-matthaus",
+    "corrected": true
+   },
+   {
+    "input": "LotharM atthäus",
+    "kind": "match",
+    "id": "lothar-matthaus",
+    "corrected": true
+   },
+   {
+    "input": "Luis",
+    "kind": "ambiguous",
+    "candidates": [
+     "luis-figo",
+     "luis-suarez"
+    ]
+   },
+   {
+    "input": "Luis SSuárez",
+    "kind": "match",
+    "id": "luis-suarez",
+    "corrected": true
+   },
+   {
+    "input": "Luis Suárez",
+    "kind": "match",
+    "id": "luis-suarez"
+   },
+   {
+    "input": "Luis Suárez Miramontes",
+    "kind": "match",
+    "id": "luis-suarez",
+    "corrected": true
+   },
+   {
+    "input": "Luis uárez",
+    "kind": "match",
+    "id": "luis-suarez",
+    "corrected": true
+   },
+   {
+    "input": "LuisS uárez",
+    "kind": "match",
+    "id": "luis-suarez",
+    "corrected": true
+   },
+   {
+    "input": "Luka",
+    "kind": "match",
+    "id": "luka-modric",
+    "corrected": true
+   },
+   {
+    "input": "Luka MModrić",
+    "kind": "match",
+    "id": "luka-modric",
+    "corrected": true
+   },
+   {
+    "input": "Luka Modrić",
+    "kind": "match",
+    "id": "luka-modric"
+   },
+   {
+    "input": "Luka odrić",
+    "kind": "match",
+    "id": "luka-modric",
+    "corrected": true
+   },
+   {
+    "input": "LukaM odrić",
+    "kind": "match",
+    "id": "luka-modric",
+    "corrected": true
+   },
+   {
+    "input": "Luí sFigo",
+    "kind": "match",
+    "id": "luis-figo",
+    "corrected": true
+   },
+   {
+    "input": "Luís",
+    "kind": "ambiguous",
+    "candidates": [
+     "luis-figo",
+     "luis-suarez"
+    ]
+   },
+   {
+    "input": "Luís  Figo",
+    "kind": "match",
+    "id": "luis-figo"
+   },
+   {
+    "input": "Luís Figo",
+    "kind": "match",
+    "id": "luis-figo"
+   },
+   {
+    "input": "LuísFigo",
+    "kind": "match",
+    "id": "luis-figo",
+    "corrected": true
+   },
+   {
+    "input": "MARCO VAN BASTEN",
+    "kind": "match",
+    "id": "marco-van-basten"
+   },
+   {
+    "input": "MATTHIAS SAMMER",
+    "kind": "match",
+    "id": "matthias-sammer"
+   },
+   {
+    "input": "MICHAEL OWEN",
+    "kind": "match",
+    "id": "michael-owen"
+   },
+   {
+    "input": "MICHEL PLATINI",
+    "kind": "match",
+    "id": "michel-platini"
+   },
+   {
+    "input": "Maldini",
+    "kind": "wrong",
+    "id": "wrong:paolo-maldini",
+    "corrected": true
+   },
+   {
+    "input": "Marco",
+    "kind": "match",
+    "id": "marco-van-basten",
+    "corrected": true
+   },
+   {
+    "input": "Marco va Basten",
+    "kind": "match",
+    "id": "marco-van-basten",
+    "corrected": true
+   },
+   {
+    "input": "Marco van Basten",
+    "kind": "match",
+    "id": "marco-van-basten"
+   },
+   {
+    "input": "Marco vann Basten",
+    "kind": "match",
+    "id": "marco-van-basten",
+    "corrected": true
+   },
+   {
+    "input": "Marco vna Basten",
+    "kind": "match",
+    "id": "marco-van-basten",
+    "corrected": true
+   },
+   {
+    "input": "Masopust",
+    "kind": "match",
+    "id": "josef-masopust",
+    "corrected": true
+   },
+   {
+    "input": "Matthaeus",
+    "kind": "match",
+    "id": "lothar-matthaus",
+    "corrected": true
+   },
+   {
+    "input": "Matthews",
+    "kind": "match",
+    "id": "stanley-matthews",
+    "corrected": true
+   },
+   {
+    "input": "Matthia Sammer",
+    "kind": "match",
+    "id": "matthias-sammer",
+    "corrected": true
+   },
+   {
+    "input": "Matthias",
+    "kind": "match",
+    "id": "matthias-sammer",
+    "corrected": true
+   },
+   {
+    "input": "Matthias Sammer",
+    "kind": "match",
+    "id": "matthias-sammer"
+   },
+   {
+    "input": "Matthiass Sammer",
+    "kind": "match",
+    "id": "matthias-sammer",
+    "corrected": true
+   },
+   {
+    "input": "Matthisa Sammer",
+    "kind": "match",
+    "id": "matthias-sammer",
+    "corrected": true
+   },
+   {
+    "input": "Matthäus",
+    "kind": "match",
+    "id": "lothar-matthaus",
+    "corrected": true
+   },
+   {
+    "input": "Messi",
+    "kind": "match",
+    "id": "lionel-messi",
+    "corrected": true
+   },
+   {
+    "input": "Michae Owen",
+    "kind": "match",
+    "id": "michael-owen",
+    "corrected": true
+   },
+   {
+    "input": "Michael",
+    "kind": "match",
+    "id": "michael-owen",
+    "corrected": true
+   },
+   {
+    "input": "Michael Owen",
+    "kind": "match",
+    "id": "michael-owen"
+   },
+   {
+    "input": "Michaell Owen",
+    "kind": "match",
+    "id": "michael-owen",
+    "corrected": true
+   },
+   {
+    "input": "Michale Owen",
+    "kind": "match",
+    "id": "michael-owen",
+    "corrected": true
+   },
+   {
+    "input": "Michel",
+    "kind": "match",
+    "id": "michel-platini",
+    "corrected": true
+   },
+   {
+    "input": "Michel PPlatini",
+    "kind": "match",
+    "id": "michel-platini",
+    "corrected": true
+   },
+   {
+    "input": "Michel Platini",
+    "kind": "match",
+    "id": "michel-platini"
+   },
+   {
+    "input": "Michel latini",
+    "kind": "match",
+    "id": "michel-platini",
+    "corrected": true
+   },
+   {
+    "input": "MichelP latini",
+    "kind": "match",
+    "id": "michel-platini",
+    "corrected": true
+   },
+   {
+    "input": "Modrić",
+    "kind": "match",
+    "id": "luka-modric",
+    "corrected": true
+   },
+   {
+    "input": "Müller",
+    "kind": "match",
+    "id": "gerd-muller",
+    "corrected": true
+   },
+   {
+    "input": "NEYMAR",
+    "kind": "wrong",
+    "id": "wrong:neymar"
+   },
+   {
+    "input": "Nazário",
+    "kind": "match",
+    "id": "ronaldo-nazario",
+    "corrected": true
+   },
+   {
+    "input": "Nedvěd",
+    "kind": "match",
+    "id": "pavel-nedved",
+    "corrected": true
+   },
+   {
+    "input": "Nemyar",
+    "kind": "wrong",
+    "id": "wrong:neymar",
+    "corrected": true
+   },
+   {
+    "input": "Neyar",
+    "kind": "wrong",
+    "id": "wrong:neymar",
+    "corrected": true
+   },
+   {
+    "input": "Neymar",
+    "kind": "wrong",
+    "id": "wrong:neymar"
+   },
+   {
+    "input": "Neymar Jr",
+    "kind": "wrong",
+    "id": "wrong:neymar",
+    "corrected": true
+   },
+   {
+    "input": "Neymmar",
+    "kind": "wrong",
+    "id": "wrong:neymar",
+    "corrected": true
+   },
+   {
+    "input": "OLEG BLOKHIN",
+    "kind": "match",
+    "id": "oleg-blokhin"
+   },
+   {
+    "input": "OMAR SÍVORI",
+    "kind": "match",
+    "id": "omar-sivori"
+   },
+   {
+    "input": "OUSMANE DEMBÉLÉ",
+    "kind": "match",
+    "id": "ousmane-dembele"
+   },
+   {
+    "input": "Oleg",
+    "kind": "match",
+    "id": "oleg-blokhin",
+    "corrected": true
+   },
+   {
+    "input": "Oleg Bllokhin",
+    "kind": "match",
+    "id": "oleg-blokhin",
+    "corrected": true
+   },
+   {
+    "input": "Oleg Blokhin",
+    "kind": "match",
+    "id": "oleg-blokhin"
+   },
+   {
+    "input": "Oleg Bokhin",
+    "kind": "match",
+    "id": "oleg-blokhin",
+    "corrected": true
+   },
+   {
+    "input": "Oleg lBokhin",
+    "kind": "match",
+    "id": "oleg-blokhin",
+    "corrected": true
+   },
+   {
+    "input": "Omar",
+    "kind": "match",
+    "id": "omar-sivori",
+    "corrected": true
+   },
+   {
+    "input": "Omar SSívori",
+    "kind": "match",
+    "id": "omar-sivori",
+    "corrected": true
+   },
+   {
+    "input": "Omar Sívori",
+    "kind": "match",
+    "id": "omar-sivori"
+   },
+   {
+    "input": "Omar ívori",
+    "kind": "match",
+    "id": "omar-sivori",
+    "corrected": true
+   },
+   {
+    "input": "OmarS ívori",
+    "kind": "match",
+    "id": "omar-sivori",
+    "corrected": true
+   },
+   {
+    "input": "Ousman eDembélé",
+    "kind": "match",
+    "id": "ousmane-dembele",
+    "corrected": true
+   },
+   {
+    "input": "Ousmane",
+    "kind": "match",
+    "id": "ousmane-dembele",
+    "corrected": true
+   },
+   {
+    "input": "Ousmane  Dembélé",
+    "kind": "match",
+    "id": "ousmane-dembele"
+   },
+   {
+    "input": "Ousmane Dembélé",
+    "kind": "match",
+    "id": "ousmane-dembele"
+   },
+   {
+    "input": "OusmaneDembélé",
+    "kind": "match",
+    "id": "ousmane-dembele",
+    "corrected": true
+   },
+   {
+    "input": "Owen",
+    "kind": "match",
+    "id": "michael-owen",
+    "corrected": true
+   },
+   {
+    "input": "PAOLO MALDINI",
+    "kind": "wrong",
+    "id": "wrong:paolo-maldini"
+   },
+   {
+    "input": "PAOLO ROSSI",
+    "kind": "match",
+    "id": "paolo-rossi"
+   },
+   {
+    "input": "PAVEL NEDVĚD",
+    "kind": "match",
+    "id": "pavel-nedved"
+   },
+   {
+    "input": "Paol oRossi",
+    "kind": "match",
+    "id": "paolo-rossi",
+    "corrected": true
+   },
+   {
+    "input": "Paolo",
+    "kind": "match",
+    "id": "paolo-rossi",
+    "corrected": true
+   },
+   {
+    "input": "Paolo  Rossi",
+    "kind": "match",
+    "id": "paolo-rossi"
+   },
+   {
+    "input": "Paolo MMaldini",
+    "kind": "wrong",
+    "id": "wrong:paolo-maldini",
+    "corrected": true
+   },
+   {
+    "input": "Paolo Maldini",
+    "kind": "wrong",
+    "id": "wrong:paolo-maldini"
+   },
+   {
+    "input": "Paolo Rossi",
+    "kind": "match",
+    "id": "paolo-rossi"
+   },
+   {
+    "input": "Paolo aldini",
+    "kind": "wrong",
+    "id": "wrong:paolo-maldini",
+    "corrected": true
+   },
+   {
+    "input": "PaoloM aldini",
+    "kind": "wrong",
+    "id": "wrong:paolo-maldini",
+    "corrected": true
+   },
+   {
+    "input": "PaoloRossi",
+    "kind": "match",
+    "id": "paolo-rossi",
+    "corrected": true
+   },
+   {
+    "input": "Papin",
+    "kind": "match",
+    "id": "jean-pierre-papin",
+    "corrected": true
+   },
+   {
+    "input": "Pavel",
+    "kind": "match",
+    "id": "pavel-nedved",
+    "corrected": true
+   },
+   {
+    "input": "Pavel NNedvěd",
+    "kind": "match",
+    "id": "pavel-nedved",
+    "corrected": true
+   },
+   {
+    "input": "Pavel Nedvěd",
+    "kind": "match",
+    "id": "pavel-nedved"
+   },
+   {
+    "input": "Pavel edvěd",
+    "kind": "match",
+    "id": "pavel-nedved",
+    "corrected": true
+   },
+   {
+    "input": "PavelN edvěd",
+    "kind": "match",
+    "id": "pavel-nedved",
+    "corrected": true
+   },
+   {
+    "input": "Platini",
+    "kind": "match",
+    "id": "michel-platini",
+    "corrected": true
+   },
+   {
+    "input": "R9",
+    "kind": "match",
+    "id": "ronaldo-nazario",
+    "corrected": true
+   },
+   {
+    "input": "RAYMOND KOPA",
+    "kind": "match",
+    "id": "raymond-kopa"
+   },
+   {
+    "input": "RIVALDO",
+    "kind": "match",
+    "id": "rivaldo"
+   },
+   {
+    "input": "ROBERT LEWANDOWSKI",
+    "kind": "wrong",
+    "id": "wrong:robert-lewandowski"
+   },
+   {
+    "input": "ROBERTO BAGGIO",
+    "kind": "match",
+    "id": "roberto-baggio"
+   },
+   {
+    "input": "RODRI",
+    "kind": "match",
+    "id": "rodri"
+   },
+   {
+    "input": "RONALDINHO",
+    "kind": "match",
+    "id": "ronaldinho"
+   },
+   {
+    "input": "RONALDO NAZÁRIO",
+    "kind": "match",
+    "id": "ronaldo-nazario"
+   },
+   {
+    "input": "RUUD GULLIT",
+    "kind": "match",
+    "id": "ruud-gullit"
+   },
+   {
+    "input": "Raymodn Kopa",
+    "kind": "match",
+    "id": "raymond-kopa",
+    "corrected": true
+   },
+   {
+    "input": "Raymon Kopa",
+    "kind": "match",
+    "id": "raymond-kopa",
+    "corrected": true
+   },
+   {
+    "input": "Raymond",
+    "kind": "match",
+    "id": "raymond-kopa",
+    "corrected": true
+   },
+   {
+    "input": "Raymond Kopa",
+    "kind": "match",
+    "id": "raymond-kopa"
+   },
+   {
+    "input": "Raymondd Kopa",
+    "kind": "match",
+    "id": "raymond-kopa",
+    "corrected": true
+   },
+   {
+    "input": "Rdori",
+    "kind": "match",
+    "id": "rodri",
+    "corrected": true
+   },
+   {
+    "input": "Riavldo",
+    "kind": "match",
+    "id": "rivaldo",
+    "corrected": true
+   },
+   {
+    "input": "Ricardo Kaká",
+    "kind": "match",
+    "id": "kaka",
+    "corrected": true
+   },
+   {
+    "input": "Rivaaldo",
+    "kind": "match",
+    "id": "rivaldo",
+    "corrected": true
+   },
+   {
+    "input": "Rivaldo",
+    "kind": "match",
+    "id": "rivaldo"
+   },
+   {
+    "input": "Rivera",
+    "kind": "match",
+    "id": "gianni-rivera",
+    "corrected": true
+   },
+   {
+    "input": "Rivldo",
+    "kind": "match",
+    "id": "rivaldo",
+    "corrected": true
+   },
+   {
+    "input": "Robert",
+    "kind": "wrong",
+    "id": "wrong:robert-lewandowski",
+    "corrected": true
+   },
+   {
+    "input": "Robert Leandowski",
+    "kind": "wrong",
+    "id": "wrong:robert-lewandowski",
+    "corrected": true
+   },
+   {
+    "input": "Robert Lewandowski",
+    "kind": "wrong",
+    "id": "wrong:robert-lewandowski"
+   },
+   {
+    "input": "Robert Lewwandowski",
+    "kind": "wrong",
+    "id": "wrong:robert-lewandowski",
+    "corrected": true
+   },
+   {
+    "input": "Robert Lweandowski",
+    "kind": "wrong",
+    "id": "wrong:robert-lewandowski",
+    "corrected": true
+   },
+   {
+    "input": "Robert oBaggio",
+    "kind": "match",
+    "id": "roberto-baggio",
+    "corrected": true
+   },
+   {
+    "input": "Roberto",
+    "kind": "match",
+    "id": "roberto-baggio",
+    "corrected": true
+   },
+   {
+    "input": "Roberto  Baggio",
+    "kind": "match",
+    "id": "roberto-baggio"
+   },
+   {
+    "input": "Roberto Baggio",
+    "kind": "match",
+    "id": "roberto-baggio"
+   },
+   {
+    "input": "RobertoBaggio",
+    "kind": "match",
+    "id": "roberto-baggio",
+    "corrected": true
+   },
+   {
+    "input": "Roddri",
+    "kind": "match",
+    "id": "rodri",
+    "corrected": true
+   },
+   {
+    "input": "Rodri",
+    "kind": "match",
+    "id": "rodri"
+   },
+   {
+    "input": "Rodrigo Hernández",
+    "kind": "match",
+    "id": "rodri",
+    "corrected": true
+   },
+   {
+    "input": "Ronadlinho",
+    "kind": "match",
+    "id": "ronaldinho",
+    "corrected": true
+   },
+   {
+    "input": "Ronald oNazário",
+    "kind": "match",
+    "id": "ronaldo-nazario",
+    "corrected": true
+   },
+   {
+    "input": "Ronalddinho",
+    "kind": "match",
+    "id": "ronaldinho",
+    "corrected": true
+   },
+   {
+    "input": "Ronaldinho",
+    "kind": "match",
+    "id": "ronaldinho"
+   },
+   {
+    "input": "Ronaldinho Gaúcho",
+    "kind": "match",
+    "id": "ronaldinho",
+    "corrected": true
+   },
+   {
+    "input": "Ronaldo",
+    "kind": "ambiguous",
+    "candidates": [
+     "cristiano-ronaldo",
+     "ronaldo-nazario"
+    ]
+   },
+   {
+    "input": "Ronaldo  Nazário",
+    "kind": "match",
+    "id": "ronaldo-nazario"
+   },
+   {
+    "input": "Ronaldo Fenômeno",
+    "kind": "match",
+    "id": "ronaldo-nazario",
+    "corrected": true
+   },
+   {
+    "input": "Ronaldo Nazario",
+    "kind": "match",
+    "id": "ronaldo-nazario"
+   },
+   {
+    "input": "Ronaldo Nazário",
+    "kind": "match",
+    "id": "ronaldo-nazario"
+   },
+   {
+    "input": "RonaldoNazário",
+    "kind": "match",
+    "id": "ronaldo-nazario",
+    "corrected": true
+   },
+   {
+    "input": "Ronalinho",
+    "kind": "match",
+    "id": "ronaldinho",
+    "corrected": true
+   },
+   {
+    "input": "Rori",
+    "kind": "match",
+    "id": "rodri",
+    "corrected": true
+   },
+   {
+    "input": "Rossi",
+    "kind": "match",
+    "id": "paolo-rossi",
+    "corrected": true
+   },
+   {
+    "input": "Rummenigge",
+    "kind": "match",
+    "id": "karl-heinz-rummenigge",
+    "corrected": true
+   },
+   {
+    "input": "Ruud",
+    "kind": "match",
+    "id": "ruud-gullit",
+    "corrected": true
+   },
+   {
+    "input": "Ruud GGullit",
+    "kind": "match",
+    "id": "ruud-gullit",
+    "corrected": true
+   },
+   {
+    "input": "Ruud Gullit",
+    "kind": "match",
+    "id": "ruud-gullit"
+   },
+   {
+    "input": "Ruud ullit",
+    "kind": "match",
+    "id": "ruud-gullit",
+    "corrected": true
+   },
+   {
+    "input": "RuudG ullit",
+    "kind": "match",
+    "id": "ruud-gullit",
+    "corrected": true
+   },
+   {
+    "input": "STANLEY MATTHEWS",
+    "kind": "match",
+    "id": "stanley-matthews"
+   },
+   {
+    "input": "Sammer",
+    "kind": "match",
+    "id": "matthias-sammer",
+    "corrected": true
+   },
+   {
+    "input": "Shevchenko",
+    "kind": "match",
+    "id": "andriy-shevchenko",
+    "corrected": true
+   },
+   {
+    "input": "Simonsen",
+    "kind": "match",
+    "id": "allan-simonsen",
+    "corrected": true
+   },
+   {
+    "input": "Stanley",
+    "kind": "match",
+    "id": "stanley-matthews",
+    "corrected": true
+   },
+   {
+    "input": "Stanley MMatthews",
+    "kind": "match",
+    "id": "stanley-matthews",
+    "corrected": true
+   },
+   {
+    "input": "Stanley Matthews",
+    "kind": "match",
+    "id": "stanley-matthews"
+   },
+   {
+    "input": "Stanley atthews",
+    "kind": "match",
+    "id": "stanley-matthews",
+    "corrected": true
+   },
+   {
+    "input": "StanleyM atthews",
+    "kind": "match",
+    "id": "stanley-matthews",
+    "corrected": true
+   },
+   {
+    "input": "Stoichkov",
+    "kind": "match",
+    "id": "hristo-stoichkov",
+    "corrected": true
+   },
+   {
+    "input": "Stéfano",
+    "kind": "match",
+    "id": "alfredo-di-stefano",
+    "corrected": true
+   },
+   {
+    "input": "Suárez",
+    "kind": "match",
+    "id": "luis-suarez",
+    "corrected": true
+   },
+   {
+    "input": "Sívori",
+    "kind": "match",
+    "id": "omar-sivori",
+    "corrected": true
+   },
+   {
+    "input": "THIERRY HENRY",
+    "kind": "wrong",
+    "id": "wrong:thierry-henry"
+   },
+   {
+    "input": "Thierr Henry",
+    "kind": "wrong",
+    "id": "wrong:thierry-henry",
+    "corrected": true
+   },
+   {
+    "input": "Thierry",
+    "kind": "wrong",
+    "id": "wrong:thierry-henry",
+    "corrected": true
+   },
+   {
+    "input": "Thierry Henry",
+    "kind": "wrong",
+    "id": "wrong:thierry-henry"
+   },
+   {
+    "input": "Thierryy Henry",
+    "kind": "wrong",
+    "id": "wrong:thierry-henry",
+    "corrected": true
+   },
+   {
+    "input": "Thieryr Henry",
+    "kind": "wrong",
+    "id": "wrong:thierry-henry",
+    "corrected": true
+   },
+   {
+    "input": "Weah",
+    "kind": "match",
+    "id": "george-weah",
+    "corrected": true
+   },
+   {
+    "input": "XAVI",
+    "kind": "wrong",
+    "id": "wrong:xavi"
+   },
+   {
+    "input": "Xavi",
+    "kind": "wrong",
+    "id": "wrong:xavi"
+   },
+   {
+    "input": "Yamal",
+    "kind": "wrong",
+    "id": "wrong:lamine-yamal",
+    "corrected": true
+   },
+   {
+    "input": "Yashin",
+    "kind": "match",
+    "id": "lev-yashin",
+    "corrected": true
+   },
+   {
+    "input": "ZINEDINE ZIDANE",
+    "kind": "match",
+    "id": "zinedine-zidane"
+   },
+   {
+    "input": "Zagalo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Zidane",
+    "kind": "match",
+    "id": "zinedine-zidane",
+    "corrected": true
+   },
+   {
+    "input": "Zinedien Zidane",
+    "kind": "match",
+    "id": "zinedine-zidane",
+    "corrected": true
+   },
+   {
+    "input": "Zinedin Zidane",
+    "kind": "match",
+    "id": "zinedine-zidane",
+    "corrected": true
+   },
+   {
+    "input": "Zinedine",
+    "kind": "match",
+    "id": "zinedine-zidane",
+    "corrected": true
+   },
+   {
+    "input": "Zinedine Zidane",
+    "kind": "match",
+    "id": "zinedine-zidane"
+   },
+   {
+    "input": "Zinedinee Zidane",
+    "kind": "match",
+    "id": "zinedine-zidane",
+    "corrected": true
+   },
+   {
+    "input": "Zizou",
+    "kind": "match",
+    "id": "zinedine-zidane",
+    "corrected": true
+   },
+   {
+    "input": "alfredo di stefano",
+    "kind": "match",
+    "id": "alfredo-di-stefano"
+   },
+   {
+    "input": "allan simonsen",
+    "kind": "match",
+    "id": "allan-simonsen"
+   },
+   {
+    "input": "andres iniesta",
+    "kind": "wrong",
+    "id": "wrong:andres-iniesta"
+   },
+   {
+    "input": "andriy shevchenko",
+    "kind": "match",
+    "id": "andriy-shevchenko"
+   },
+   {
+    "input": "bobby charlton",
+    "kind": "match",
+    "id": "bobby-charlton"
+   },
+   {
+    "input": "cristiano ronaldo",
+    "kind": "match",
+    "id": "cristiano-ronaldo"
+   },
+   {
+    "input": "denis law",
+    "kind": "match",
+    "id": "denis-law"
+   },
+   {
+    "input": "erling haaland",
+    "kind": "wrong",
+    "id": "wrong:erling-haaland"
+   },
+   {
+    "input": "eusebio",
+    "kind": "match",
+    "id": "eusebio"
+   },
+   {
+    "input": "fabio cannavaro",
+    "kind": "match",
+    "id": "fabio-cannavaro"
+   },
+   {
+    "input": "fc",
+    "kind": "nomatch"
+   },
+   {
+    "input": "felipao",
+    "kind": "nomatch"
+   },
+   {
+    "input": "florian albert",
+    "kind": "match",
+    "id": "florian-albert"
+   },
+   {
+    "input": "franz beckenbauer",
+    "kind": "match",
+    "id": "franz-beckenbauer"
+   },
+   {
+    "input": "george best",
+    "kind": "match",
+    "id": "george-best"
+   },
+   {
+    "input": "george weah",
+    "kind": "match",
+    "id": "george-weah"
+   },
+   {
+    "input": "gerd muller",
+    "kind": "match",
+    "id": "gerd-muller"
+   },
+   {
+    "input": "gianni rivera",
+    "kind": "match",
+    "id": "gianni-rivera"
+   },
+   {
+    "input": "hristo stoichkov",
+    "kind": "match",
+    "id": "hristo-stoichkov"
+   },
+   {
+    "input": "igor belanov",
+    "kind": "match",
+    "id": "igor-belanov"
+   },
+   {
+    "input": "jean-pierre papin",
+    "kind": "match",
+    "id": "jean-pierre-papin"
+   },
+   {
+    "input": "johan cruyff",
+    "kind": "match",
+    "id": "johan-cruyff"
+   },
+   {
+    "input": "josef masopust",
+    "kind": "match",
+    "id": "josef-masopust"
+   },
+   {
+    "input": "kaka",
+    "kind": "match",
+    "id": "kaka"
+   },
+   {
+    "input": "karim benzema",
+    "kind": "match",
+    "id": "karim-benzema"
+   },
+   {
+    "input": "karl-heinz rummenigge",
+    "kind": "match",
+    "id": "karl-heinz-rummenigge"
+   },
+   {
+    "input": "kevin keegan",
+    "kind": "match",
+    "id": "kevin-keegan"
+   },
+   {
+    "input": "lamine yamal",
+    "kind": "wrong",
+    "id": "wrong:lamine-yamal"
+   },
+   {
+    "input": "lev yashin",
+    "kind": "match",
+    "id": "lev-yashin"
+   },
+   {
+    "input": "lionel messi",
+    "kind": "match",
+    "id": "lionel-messi"
+   },
+   {
+    "input": "lothar matthaus",
+    "kind": "match",
+    "id": "lothar-matthaus"
+   },
+   {
+    "input": "luis figo",
+    "kind": "match",
+    "id": "luis-figo"
+   },
+   {
+    "input": "luis suarez",
+    "kind": "match",
+    "id": "luis-suarez"
+   },
+   {
+    "input": "luka modric",
+    "kind": "match",
+    "id": "luka-modric"
+   },
+   {
+    "input": "marco van basten",
+    "kind": "match",
+    "id": "marco-van-basten"
+   },
+   {
+    "input": "matthias sammer",
+    "kind": "match",
+    "id": "matthias-sammer"
+   },
+   {
+    "input": "messi",
+    "kind": "match",
+    "id": "lionel-messi",
+    "corrected": true
+   },
+   {
+    "input": "michael owen",
+    "kind": "match",
+    "id": "michael-owen"
+   },
+   {
+    "input": "michel platini",
+    "kind": "match",
+    "id": "michel-platini"
+   },
+   {
+    "input": "neymar",
+    "kind": "wrong",
+    "id": "wrong:neymar"
+   },
+   {
+    "input": "north korea",
+    "kind": "nomatch"
+   },
+   {
+    "input": "oleg blokhin",
+    "kind": "match",
+    "id": "oleg-blokhin"
+   },
+   {
+    "input": "omar sivori",
+    "kind": "match",
+    "id": "omar-sivori"
+   },
+   {
+    "input": "ousmane dembele",
+    "kind": "match",
+    "id": "ousmane-dembele"
+   },
+   {
+    "input": "paolo maldini",
+    "kind": "wrong",
+    "id": "wrong:paolo-maldini"
+   },
+   {
+    "input": "paolo rossi",
+    "kind": "match",
+    "id": "paolo-rossi"
+   },
+   {
+    "input": "pavel nedved",
+    "kind": "match",
+    "id": "pavel-nedved"
+   },
+   {
+    "input": "raymond kopa",
+    "kind": "match",
+    "id": "raymond-kopa"
+   },
+   {
+    "input": "rivaldo",
+    "kind": "match",
+    "id": "rivaldo"
+   },
+   {
+    "input": "robert lewandowski",
+    "kind": "wrong",
+    "id": "wrong:robert-lewandowski"
+   },
+   {
+    "input": "roberto baggio",
+    "kind": "match",
+    "id": "roberto-baggio"
+   },
+   {
+    "input": "rodri",
+    "kind": "match",
+    "id": "rodri"
+   },
+   {
+    "input": "ronaldinho",
+    "kind": "match",
+    "id": "ronaldinho"
+   },
+   {
+    "input": "ronaldinho gaucho",
+    "kind": "match",
+    "id": "ronaldinho",
+    "corrected": true
+   },
+   {
+    "input": "ronaldo nazario",
+    "kind": "match",
+    "id": "ronaldo-nazario"
+   },
+   {
+    "input": "ruud gullit",
+    "kind": "match",
+    "id": "ruud-gullit"
+   },
+   {
+    "input": "sao paolo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "stanley matthews",
+    "kind": "match",
+    "id": "stanley-matthews"
+   },
+   {
+    "input": "são paulo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "the",
+    "kind": "nomatch"
+   },
+   {
+    "input": "thierry henry",
+    "kind": "wrong",
+    "id": "wrong:thierry-henry"
+   },
+   {
+    "input": "van basten",
+    "kind": "match",
+    "id": "marco-van-basten",
+    "corrected": true
+   },
+   {
+    "input": "west germany",
+    "kind": "nomatch"
+   },
+   {
+    "input": "xavi",
+    "kind": "wrong",
+    "id": "wrong:xavi"
+   },
+   {
+    "input": "zinedine zidane",
+    "kind": "match",
+    "id": "zinedine-zidane"
+   },
+   {
+    "input": "zzzz",
+    "kind": "nomatch"
+   }
+  ]
+ },
+ {
+  "name": "2026-11-30/final-2002",
+  "entries": [
+   {
+    "id": "ronaldo",
+    "name": "Ronaldo",
+    "aliases": [
+     "Ronaldo Nazário",
+     "R9"
+    ]
+   },
+   {
+    "id": "ronaldinho",
+    "name": "Ronaldinho"
+   },
+   {
+    "id": "rivaldo",
+    "name": "Rivaldo"
+   },
+   {
+    "id": "roberto-carlos",
+    "name": "Roberto Carlos"
+   },
+   {
+    "id": "cafu",
+    "name": "Cafu"
+   },
+   {
+    "id": "marcos",
+    "name": "Marcos"
+   },
+   {
+    "id": "lucio",
+    "name": "Lúcio"
+   },
+   {
+    "id": "gilberto-silva",
+    "name": "Gilberto Silva"
+   },
+   {
+    "id": "roque-junior",
+    "name": "Roque Júnior"
+   },
+   {
+    "id": "edmilson",
+    "name": "Edmílson"
+   },
+   {
+    "id": "denilson",
+    "name": "Denílson"
+   },
+   {
+    "id": "juninho-paulista",
+    "name": "Juninho Paulista"
+   },
+   {
+    "id": "kleberson",
+    "name": "Kléberson"
+   },
+   {
+    "id": "wrong:kaka",
+    "name": "Kaká",
+    "wrong": true
+   },
+   {
+    "id": "wrong:edilson",
+    "name": "Edílson",
+    "wrong": true
+   },
+   {
+    "id": "wrong:dida",
+    "name": "Dida",
+    "wrong": true
+   },
+   {
+    "id": "wrong:romario",
+    "name": "Romário",
+    "wrong": true
+   },
+   {
+    "id": "wrong:juninho-pernambucano",
+    "name": "Juninho Pernambucano",
+    "wrong": true
+   }
+  ],
+  "cases": [
+   {
+    "input": "",
+    "kind": "nomatch"
+   },
+   {
+    "input": "  ",
+    "kind": "nomatch"
+   },
+   {
+    "input": "1958",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Atlantis",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Atletico",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Austria",
+    "kind": "nomatch"
+   },
+   {
+    "input": "BRASIL",
+    "kind": "nomatch"
+   },
+   {
+    "input": "CAFU",
+    "kind": "match",
+    "id": "cafu"
+   },
+   {
+    "input": "Cafu",
+    "kind": "match",
+    "id": "cafu"
+   },
+   {
+    "input": "Carlos",
+    "kind": "match",
+    "id": "roberto-carlos",
+    "corrected": true
+   },
+   {
+    "input": "Czech",
+    "kind": "nomatch"
+   },
+   {
+    "input": "DENÍLSON",
+    "kind": "match",
+    "id": "denilson"
+   },
+   {
+    "input": "DIDA",
+    "kind": "wrong",
+    "id": "wrong:dida"
+   },
+   {
+    "input": "Denlíson",
+    "kind": "match",
+    "id": "denilson",
+    "corrected": true
+   },
+   {
+    "input": "Deníllson",
+    "kind": "match",
+    "id": "denilson",
+    "corrected": true
+   },
+   {
+    "input": "Denílson",
+    "kind": "match",
+    "id": "denilson"
+   },
+   {
+    "input": "Deníson",
+    "kind": "match",
+    "id": "denilson",
+    "corrected": true
+   },
+   {
+    "input": "Dida",
+    "kind": "wrong",
+    "id": "wrong:dida"
+   },
+   {
+    "input": "EDMÍLSON",
+    "kind": "match",
+    "id": "edmilson"
+   },
+   {
+    "input": "EDÍLSON",
+    "kind": "wrong",
+    "id": "wrong:edilson"
+   },
+   {
+    "input": "Edlíson",
+    "kind": "wrong",
+    "id": "wrong:edilson",
+    "corrected": true
+   },
+   {
+    "input": "Edmlíson",
+    "kind": "match",
+    "id": "edmilson",
+    "corrected": true
+   },
+   {
+    "input": "Edmíllson",
+    "kind": "match",
+    "id": "edmilson",
+    "corrected": true
+   },
+   {
+    "input": "Edmílson",
+    "kind": "match",
+    "id": "edmilson"
+   },
+   {
+    "input": "Edmíson",
+    "kind": "match",
+    "id": "edmilson",
+    "corrected": true
+   },
+   {
+    "input": "Edíllson",
+    "kind": "wrong",
+    "id": "wrong:edilson",
+    "corrected": true
+   },
+   {
+    "input": "Edílson",
+    "kind": "wrong",
+    "id": "wrong:edilson"
+   },
+   {
+    "input": "Edíson",
+    "kind": "wrong",
+    "id": "wrong:edilson",
+    "corrected": true
+   },
+   {
+    "input": "Fluminese",
+    "kind": "nomatch"
+   },
+   {
+    "input": "GILBERTO SILVA",
+    "kind": "match",
+    "id": "gilberto-silva"
+   },
+   {
+    "input": "Galo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Gerd Mueller",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Gilberot Silva",
+    "kind": "match",
+    "id": "gilberto-silva",
+    "corrected": true
+   },
+   {
+    "input": "Gilbert Silva",
+    "kind": "match",
+    "id": "gilberto-silva",
+    "corrected": true
+   },
+   {
+    "input": "Gilberto",
+    "kind": "match",
+    "id": "gilberto-silva",
+    "corrected": true
+   },
+   {
+    "input": "Gilberto Silva",
+    "kind": "match",
+    "id": "gilberto-silva"
+   },
+   {
+    "input": "Gilbertoo Silva",
+    "kind": "match",
+    "id": "gilberto-silva",
+    "corrected": true
+   },
+   {
+    "input": "Inter",
+    "kind": "nomatch"
+   },
+   {
+    "input": "JUNINHO PAULISTA",
+    "kind": "match",
+    "id": "juninho-paulista"
+   },
+   {
+    "input": "JUNINHO PERNAMBUCANO",
+    "kind": "wrong",
+    "id": "wrong:juninho-pernambucano"
+   },
+   {
+    "input": "Juninho",
+    "kind": "match",
+    "id": "juninho-paulista",
+    "corrected": true
+   },
+   {
+    "input": "Juninho PPaulista",
+    "kind": "match",
+    "id": "juninho-paulista",
+    "corrected": true
+   },
+   {
+    "input": "Juninho Paulista",
+    "kind": "match",
+    "id": "juninho-paulista"
+   },
+   {
+    "input": "Juninho Penambucano",
+    "kind": "wrong",
+    "id": "wrong:juninho-pernambucano",
+    "corrected": true
+   },
+   {
+    "input": "Juninho Pernambucano",
+    "kind": "wrong",
+    "id": "wrong:juninho-pernambucano"
+   },
+   {
+    "input": "Juninho Perrnambucano",
+    "kind": "wrong",
+    "id": "wrong:juninho-pernambucano",
+    "corrected": true
+   },
+   {
+    "input": "Juninho Prenambucano",
+    "kind": "wrong",
+    "id": "wrong:juninho-pernambucano",
+    "corrected": true
+   },
+   {
+    "input": "Juninho aulista",
+    "kind": "match",
+    "id": "juninho-paulista",
+    "corrected": true
+   },
+   {
+    "input": "JuninhoP aulista",
+    "kind": "match",
+    "id": "juninho-paulista",
+    "corrected": true
+   },
+   {
+    "input": "Júnior",
+    "kind": "match",
+    "id": "roque-junior",
+    "corrected": true
+   },
+   {
+    "input": "KAKÁ",
+    "kind": "wrong",
+    "id": "wrong:kaka"
+   },
+   {
+    "input": "KLÉBERSON",
+    "kind": "match",
+    "id": "kleberson"
+   },
+   {
+    "input": "Kaká",
+    "kind": "wrong",
+    "id": "wrong:kaka"
+   },
+   {
+    "input": "Kleberson",
+    "kind": "match",
+    "id": "kleberson"
+   },
+   {
+    "input": "Klébeerson",
+    "kind": "match",
+    "id": "kleberson",
+    "corrected": true
+   },
+   {
+    "input": "Kléberson",
+    "kind": "match",
+    "id": "kleberson"
+   },
+   {
+    "input": "Klébrson",
+    "kind": "match",
+    "id": "kleberson",
+    "corrected": true
+   },
+   {
+    "input": "Kléebrson",
+    "kind": "match",
+    "id": "kleberson",
+    "corrected": true
+   },
+   {
+    "input": "L. Messi",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Lcúio",
+    "kind": "match",
+    "id": "lucio",
+    "corrected": true
+   },
+   {
+    "input": "Lionel Mesii",
+    "kind": "nomatch"
+   },
+   {
+    "input": "LÚCIO",
+    "kind": "match",
+    "id": "lucio"
+   },
+   {
+    "input": "Lúccio",
+    "kind": "match",
+    "id": "lucio",
+    "corrected": true
+   },
+   {
+    "input": "Lúcio",
+    "kind": "match",
+    "id": "lucio"
+   },
+   {
+    "input": "Lúio",
+    "kind": "match",
+    "id": "lucio",
+    "corrected": true
+   },
+   {
+    "input": "MARCOS",
+    "kind": "match",
+    "id": "marcos"
+   },
+   {
+    "input": "Macros",
+    "kind": "match",
+    "id": "marcos",
+    "corrected": true
+   },
+   {
+    "input": "Marccos",
+    "kind": "match",
+    "id": "marcos",
+    "corrected": true
+   },
+   {
+    "input": "Marcos",
+    "kind": "match",
+    "id": "marcos"
+   },
+   {
+    "input": "Maros",
+    "kind": "match",
+    "id": "marcos",
+    "corrected": true
+   },
+   {
+    "input": "Matthaeus",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Neymar Jr",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Paulista",
+    "kind": "match",
+    "id": "juninho-paulista",
+    "corrected": true
+   },
+   {
+    "input": "Pernambucano",
+    "kind": "wrong",
+    "id": "wrong:juninho-pernambucano",
+    "corrected": true
+   },
+   {
+    "input": "R9",
+    "kind": "match",
+    "id": "ronaldo",
+    "corrected": true
+   },
+   {
+    "input": "RIVALDO",
+    "kind": "match",
+    "id": "rivaldo"
+   },
+   {
+    "input": "ROBERTO CARLOS",
+    "kind": "match",
+    "id": "roberto-carlos"
+   },
+   {
+    "input": "ROMÁRIO",
+    "kind": "wrong",
+    "id": "wrong:romario"
+   },
+   {
+    "input": "RONALDINHO",
+    "kind": "match",
+    "id": "ronaldinho"
+   },
+   {
+    "input": "RONALDO",
+    "kind": "match",
+    "id": "ronaldo"
+   },
+   {
+    "input": "ROQUE JÚNIOR",
+    "kind": "match",
+    "id": "roque-junior"
+   },
+   {
+    "input": "Riavldo",
+    "kind": "match",
+    "id": "rivaldo",
+    "corrected": true
+   },
+   {
+    "input": "Rivaaldo",
+    "kind": "match",
+    "id": "rivaldo",
+    "corrected": true
+   },
+   {
+    "input": "Rivaldo",
+    "kind": "match",
+    "id": "rivaldo"
+   },
+   {
+    "input": "Rivldo",
+    "kind": "match",
+    "id": "rivaldo",
+    "corrected": true
+   },
+   {
+    "input": "Roanldo",
+    "kind": "match",
+    "id": "ronaldo",
+    "corrected": true
+   },
+   {
+    "input": "Robert oCarlos",
+    "kind": "match",
+    "id": "roberto-carlos",
+    "corrected": true
+   },
+   {
+    "input": "Roberto",
+    "kind": "match",
+    "id": "roberto-carlos",
+    "corrected": true
+   },
+   {
+    "input": "Roberto  Carlos",
+    "kind": "match",
+    "id": "roberto-carlos"
+   },
+   {
+    "input": "Roberto Carlos",
+    "kind": "match",
+    "id": "roberto-carlos"
+   },
+   {
+    "input": "RobertoCarlos",
+    "kind": "match",
+    "id": "roberto-carlos",
+    "corrected": true
+   },
+   {
+    "input": "Romrio",
+    "kind": "wrong",
+    "id": "wrong:romario",
+    "corrected": true
+   },
+   {
+    "input": "Romário",
+    "kind": "wrong",
+    "id": "wrong:romario"
+   },
+   {
+    "input": "Romáário",
+    "kind": "wrong",
+    "id": "wrong:romario",
+    "corrected": true
+   },
+   {
+    "input": "Ronaaldo",
+    "kind": "match",
+    "id": "ronaldo",
+    "corrected": true
+   },
+   {
+    "input": "Ronadlinho",
+    "kind": "match",
+    "id": "ronaldinho",
+    "corrected": true
+   },
+   {
+    "input": "Ronalddinho",
+    "kind": "match",
+    "id": "ronaldinho",
+    "corrected": true
+   },
+   {
+    "input": "Ronaldinho",
+    "kind": "match",
+    "id": "ronaldinho"
+   },
+   {
+    "input": "Ronaldo",
+    "kind": "match",
+    "id": "ronaldo"
+   },
+   {
+    "input": "Ronaldo Nazario",
+    "kind": "match",
+    "id": "ronaldo",
+    "corrected": true
+   },
+   {
+    "input": "Ronaldo Nazário",
+    "kind": "match",
+    "id": "ronaldo",
+    "corrected": true
+   },
+   {
+    "input": "Ronalinho",
+    "kind": "match",
+    "id": "ronaldinho",
+    "corrected": true
+   },
+   {
+    "input": "Ronldo",
+    "kind": "match",
+    "id": "ronaldo",
+    "corrected": true
+   },
+   {
+    "input": "Roque",
+    "kind": "match",
+    "id": "roque-junior",
+    "corrected": true
+   },
+   {
+    "input": "Roque JJúnior",
+    "kind": "match",
+    "id": "roque-junior",
+    "corrected": true
+   },
+   {
+    "input": "Roque Júnior",
+    "kind": "match",
+    "id": "roque-junior"
+   },
+   {
+    "input": "Roque únior",
+    "kind": "match",
+    "id": "roque-junior",
+    "corrected": true
+   },
+   {
+    "input": "RoqueJ únior",
+    "kind": "match",
+    "id": "roque-junior",
+    "corrected": true
+   },
+   {
+    "input": "Roámrio",
+    "kind": "wrong",
+    "id": "wrong:romario",
+    "corrected": true
+   },
+   {
+    "input": "Silva",
+    "kind": "match",
+    "id": "gilberto-silva",
+    "corrected": true
+   },
+   {
+    "input": "Zagalo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "cafu",
+    "kind": "match",
+    "id": "cafu"
+   },
+   {
+    "input": "denilson",
+    "kind": "match",
+    "id": "denilson"
+   },
+   {
+    "input": "dida",
+    "kind": "wrong",
+    "id": "wrong:dida"
+   },
+   {
+    "input": "edilson",
+    "kind": "wrong",
+    "id": "wrong:edilson"
+   },
+   {
+    "input": "edmilson",
+    "kind": "match",
+    "id": "edmilson"
+   },
+   {
+    "input": "fc",
+    "kind": "nomatch"
+   },
+   {
+    "input": "felipao",
+    "kind": "nomatch"
+   },
+   {
+    "input": "gilberto silva",
+    "kind": "match",
+    "id": "gilberto-silva"
+   },
+   {
+    "input": "juninho paulista",
+    "kind": "match",
+    "id": "juninho-paulista"
+   },
+   {
+    "input": "juninho pernambucano",
+    "kind": "wrong",
+    "id": "wrong:juninho-pernambucano"
+   },
+   {
+    "input": "kaka",
+    "kind": "wrong",
+    "id": "wrong:kaka"
+   },
+   {
+    "input": "kleberson",
+    "kind": "match",
+    "id": "kleberson"
+   },
+   {
+    "input": "lucio",
+    "kind": "match",
+    "id": "lucio"
+   },
+   {
+    "input": "luis suarez",
+    "kind": "nomatch"
+   },
+   {
+    "input": "marcos",
+    "kind": "match",
+    "id": "marcos"
+   },
+   {
+    "input": "messi",
+    "kind": "nomatch"
+   },
+   {
+    "input": "north korea",
+    "kind": "nomatch"
+   },
+   {
+    "input": "rivaldo",
+    "kind": "match",
+    "id": "rivaldo"
+   },
+   {
+    "input": "roberto carlos",
+    "kind": "match",
+    "id": "roberto-carlos"
+   },
+   {
+    "input": "romario",
+    "kind": "wrong",
+    "id": "wrong:romario"
+   },
+   {
+    "input": "ronaldinho",
+    "kind": "match",
+    "id": "ronaldinho"
+   },
+   {
+    "input": "ronaldinho gaucho",
+    "kind": "nomatch"
+   },
+   {
+    "input": "ronaldo",
+    "kind": "match",
+    "id": "ronaldo"
+   },
+   {
+    "input": "roque junior",
+    "kind": "match",
+    "id": "roque-junior"
+   },
+   {
+    "input": "sao paolo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "são paulo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "the",
+    "kind": "nomatch"
+   },
+   {
+    "input": "van basten",
+    "kind": "nomatch"
+   },
+   {
+    "input": "west germany",
+    "kind": "nomatch"
+   },
+   {
+    "input": "zzzz",
+    "kind": "nomatch"
+   }
+  ]
+ },
+ {
+  "name": "2026-12-01/copa-america",
+  "entries": [
+   {
+    "id": "argentina",
+    "name": "Argentina"
+   },
+   {
+    "id": "brazil",
+    "name": "Brazil",
+    "aliases": [
+     "Brasil"
+    ]
+   },
+   {
+    "id": "uruguay",
+    "name": "Uruguay"
+   },
+   {
+    "id": "chile",
+    "name": "Chile"
+   },
+   {
+    "id": "colombia",
+    "name": "Colombia"
+   },
+   {
+    "id": "paraguay",
+    "name": "Paraguay"
+   },
+   {
+    "id": "peru",
+    "name": "Peru"
+   },
+   {
+    "id": "bolivia",
+    "name": "Bolivia"
+   },
+   {
+    "id": "wrong:mexico",
+    "name": "Mexico",
+    "wrong": true
+   },
+   {
+    "id": "wrong:united-states",
+    "name": "United States",
+    "aliases": [
+     "USA"
+    ],
+    "wrong": true
+   },
+   {
+    "id": "wrong:ecuador",
+    "name": "Ecuador",
+    "wrong": true
+   },
+   {
+    "id": "wrong:venezuela",
+    "name": "Venezuela",
+    "wrong": true
+   }
+  ],
+  "cases": [
+   {
+    "input": "",
+    "kind": "nomatch"
+   },
+   {
+    "input": "  ",
+    "kind": "nomatch"
+   },
+   {
+    "input": "1958",
+    "kind": "nomatch"
+   },
+   {
+    "input": "ARGENTINA",
+    "kind": "match",
+    "id": "argentina"
+   },
+   {
+    "input": "Argenntina",
+    "kind": "match",
+    "id": "argentina",
+    "corrected": true
+   },
+   {
+    "input": "Argentina",
+    "kind": "match",
+    "id": "argentina"
+   },
+   {
+    "input": "Argetina",
+    "kind": "match",
+    "id": "argentina",
+    "corrected": true
+   },
+   {
+    "input": "Argnetina",
+    "kind": "match",
+    "id": "argentina",
+    "corrected": true
+   },
+   {
+    "input": "Atlantis",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Atletico",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Austria",
+    "kind": "nomatch"
+   },
+   {
+    "input": "BOLIVIA",
+    "kind": "match",
+    "id": "bolivia"
+   },
+   {
+    "input": "BRASIL",
+    "kind": "match",
+    "id": "brazil",
+    "corrected": true
+   },
+   {
+    "input": "BRAZIL",
+    "kind": "match",
+    "id": "brazil"
+   },
+   {
+    "input": "Boilvia",
+    "kind": "match",
+    "id": "bolivia",
+    "corrected": true
+   },
+   {
+    "input": "Boliivia",
+    "kind": "match",
+    "id": "bolivia",
+    "corrected": true
+   },
+   {
+    "input": "Bolivia",
+    "kind": "match",
+    "id": "bolivia"
+   },
+   {
+    "input": "Bolvia",
+    "kind": "match",
+    "id": "bolivia",
+    "corrected": true
+   },
+   {
+    "input": "Brail",
+    "kind": "match",
+    "id": "brazil",
+    "corrected": true
+   },
+   {
+    "input": "Brasil",
+    "kind": "match",
+    "id": "brazil",
+    "corrected": true
+   },
+   {
+    "input": "Brazil",
+    "kind": "match",
+    "id": "brazil"
+   },
+   {
+    "input": "Brazzil",
+    "kind": "match",
+    "id": "brazil",
+    "corrected": true
+   },
+   {
+    "input": "Brzail",
+    "kind": "match",
+    "id": "brazil",
+    "corrected": true
+   },
+   {
+    "input": "CHILE",
+    "kind": "match",
+    "id": "chile"
+   },
+   {
+    "input": "COLOMBIA",
+    "kind": "match",
+    "id": "colombia"
+   },
+   {
+    "input": "Chiile",
+    "kind": "match",
+    "id": "chile",
+    "corrected": true
+   },
+   {
+    "input": "Chile",
+    "kind": "match",
+    "id": "chile"
+   },
+   {
+    "input": "Chle",
+    "kind": "match",
+    "id": "chile",
+    "corrected": true
+   },
+   {
+    "input": "Cihle",
+    "kind": "match",
+    "id": "chile",
+    "corrected": true
+   },
+   {
+    "input": "Colmobia",
+    "kind": "match",
+    "id": "colombia",
+    "corrected": true
+   },
+   {
+    "input": "Colobia",
+    "kind": "match",
+    "id": "colombia",
+    "corrected": true
+   },
+   {
+    "input": "Colombia",
+    "kind": "match",
+    "id": "colombia"
+   },
+   {
+    "input": "Colommbia",
+    "kind": "match",
+    "id": "colombia",
+    "corrected": true
+   },
+   {
+    "input": "Czech",
+    "kind": "nomatch"
+   },
+   {
+    "input": "ECUADOR",
+    "kind": "wrong",
+    "id": "wrong:ecuador"
+   },
+   {
+    "input": "Ecaudor",
+    "kind": "wrong",
+    "id": "wrong:ecuador",
+    "corrected": true
+   },
+   {
+    "input": "Ecuaador",
+    "kind": "wrong",
+    "id": "wrong:ecuador",
+    "corrected": true
+   },
+   {
+    "input": "Ecuador",
+    "kind": "wrong",
+    "id": "wrong:ecuador"
+   },
+   {
+    "input": "Ecudor",
+    "kind": "wrong",
+    "id": "wrong:ecuador",
+    "corrected": true
+   },
+   {
+    "input": "Fluminese",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Galo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Gerd Mueller",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Inter",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Juninho",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Kleberson",
+    "kind": "nomatch"
+   },
+   {
+    "input": "L. Messi",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Lionel Mesii",
+    "kind": "nomatch"
+   },
+   {
+    "input": "MEXICO",
+    "kind": "wrong",
+    "id": "wrong:mexico"
+   },
+   {
+    "input": "Matthaeus",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Meixco",
+    "kind": "wrong",
+    "id": "wrong:mexico",
+    "corrected": true
+   },
+   {
+    "input": "Mexco",
+    "kind": "wrong",
+    "id": "wrong:mexico",
+    "corrected": true
+   },
+   {
+    "input": "Mexico",
+    "kind": "wrong",
+    "id": "wrong:mexico"
+   },
+   {
+    "input": "Mexiico",
+    "kind": "wrong",
+    "id": "wrong:mexico",
+    "corrected": true
+   },
+   {
+    "input": "Neymar Jr",
+    "kind": "nomatch"
+   },
+   {
+    "input": "PARAGUAY",
+    "kind": "match",
+    "id": "paraguay"
+   },
+   {
+    "input": "PERU",
+    "kind": "match",
+    "id": "peru"
+   },
+   {
+    "input": "Paragguay",
+    "kind": "match",
+    "id": "paraguay",
+    "corrected": true
+   },
+   {
+    "input": "Paraguay",
+    "kind": "match",
+    "id": "paraguay"
+   },
+   {
+    "input": "Parauay",
+    "kind": "match",
+    "id": "paraguay",
+    "corrected": true
+   },
+   {
+    "input": "Pargauay",
+    "kind": "match",
+    "id": "paraguay",
+    "corrected": true
+   },
+   {
+    "input": "Peru",
+    "kind": "match",
+    "id": "peru"
+   },
+   {
+    "input": "Ronaldo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Ronaldo Nazario",
+    "kind": "nomatch"
+   },
+   {
+    "input": "States",
+    "kind": "wrong",
+    "id": "wrong:united-states",
+    "corrected": true
+   },
+   {
+    "input": "UNITED STATES",
+    "kind": "wrong",
+    "id": "wrong:united-states"
+   },
+   {
+    "input": "URUGUAY",
+    "kind": "match",
+    "id": "uruguay"
+   },
+   {
+    "input": "Unite dStates",
+    "kind": "wrong",
+    "id": "wrong:united-states",
+    "corrected": true
+   },
+   {
+    "input": "United",
+    "kind": "wrong",
+    "id": "wrong:united-states",
+    "corrected": true
+   },
+   {
+    "input": "United  States",
+    "kind": "wrong",
+    "id": "wrong:united-states"
+   },
+   {
+    "input": "United States",
+    "kind": "wrong",
+    "id": "wrong:united-states"
+   },
+   {
+    "input": "UnitedStates",
+    "kind": "wrong",
+    "id": "wrong:united-states",
+    "corrected": true
+   },
+   {
+    "input": "Urguuay",
+    "kind": "match",
+    "id": "uruguay",
+    "corrected": true
+   },
+   {
+    "input": "Urugguay",
+    "kind": "match",
+    "id": "uruguay",
+    "corrected": true
+   },
+   {
+    "input": "Uruguay",
+    "kind": "match",
+    "id": "uruguay"
+   },
+   {
+    "input": "Uruuay",
+    "kind": "match",
+    "id": "uruguay",
+    "corrected": true
+   },
+   {
+    "input": "VENEZUELA",
+    "kind": "wrong",
+    "id": "wrong:venezuela"
+   },
+   {
+    "input": "Veneuela",
+    "kind": "wrong",
+    "id": "wrong:venezuela",
+    "corrected": true
+   },
+   {
+    "input": "Venezuela",
+    "kind": "wrong",
+    "id": "wrong:venezuela"
+   },
+   {
+    "input": "Venezzuela",
+    "kind": "wrong",
+    "id": "wrong:venezuela",
+    "corrected": true
+   },
+   {
+    "input": "Venzeuela",
+    "kind": "wrong",
+    "id": "wrong:venezuela",
+    "corrected": true
+   },
+   {
+    "input": "Zagalo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "argentina",
+    "kind": "match",
+    "id": "argentina"
+   },
+   {
+    "input": "bolivia",
+    "kind": "match",
+    "id": "bolivia"
+   },
+   {
+    "input": "brazil",
+    "kind": "match",
+    "id": "brazil"
+   },
+   {
+    "input": "chile",
+    "kind": "match",
+    "id": "chile"
+   },
+   {
+    "input": "colombia",
+    "kind": "match",
+    "id": "colombia"
+   },
+   {
+    "input": "ecuador",
+    "kind": "wrong",
+    "id": "wrong:ecuador"
+   },
+   {
+    "input": "fc",
+    "kind": "nomatch"
+   },
+   {
+    "input": "felipao",
+    "kind": "nomatch"
+   },
+   {
+    "input": "luis suarez",
+    "kind": "nomatch"
+   },
+   {
+    "input": "messi",
+    "kind": "nomatch"
+   },
+   {
+    "input": "mexico",
+    "kind": "wrong",
+    "id": "wrong:mexico"
+   },
+   {
+    "input": "north korea",
+    "kind": "nomatch"
+   },
+   {
+    "input": "paraguay",
+    "kind": "match",
+    "id": "paraguay"
+   },
+   {
+    "input": "peru",
+    "kind": "match",
+    "id": "peru"
+   },
+   {
+    "input": "ronaldinho gaucho",
+    "kind": "nomatch"
+   },
+   {
+    "input": "sao paolo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "são paulo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "the",
+    "kind": "nomatch"
+   },
+   {
+    "input": "united states",
+    "kind": "wrong",
+    "id": "wrong:united-states"
+   },
+   {
+    "input": "uruguay",
+    "kind": "match",
+    "id": "uruguay"
+   },
+   {
+    "input": "van basten",
+    "kind": "nomatch"
+   },
+   {
+    "input": "venezuela",
+    "kind": "wrong",
+    "id": "wrong:venezuela"
+   },
+   {
+    "input": "west germany",
+    "kind": "nomatch"
+   },
+   {
+    "input": "zzzz",
+    "kind": "nomatch"
+   }
+  ]
+ },
+ {
+  "name": "2026-12-01/ronaldinho-clubs",
+  "entries": [
+   {
+    "id": "barcelona",
+    "name": "Barcelona",
+    "aliases": [
+     "FC Barcelona",
+     "Barça"
+    ]
+   },
+   {
+    "id": "paris-saint-germain",
+    "name": "Paris Saint-Germain",
+    "aliases": [
+     "PSG",
+     "Paris SG"
+    ]
+   },
+   {
+    "id": "ac-milan",
+    "name": "AC Milan",
+    "aliases": [
+     "Milan"
+    ]
+   },
+   {
+    "id": "gremio",
+    "name": "Grêmio"
+   },
+   {
+    "id": "flamengo",
+    "name": "Flamengo"
+   },
+   {
+    "id": "atletico-mineiro",
+    "name": "Atlético Mineiro",
+    "aliases": [
+     "Galo"
+    ]
+   },
+   {
+    "id": "fluminense",
+    "name": "Fluminense"
+   },
+   {
+    "id": "queretaro",
+    "name": "Querétaro"
+   },
+   {
+    "id": "wrong:real-madrid",
+    "name": "Real Madrid",
+    "wrong": true
+   },
+   {
+    "id": "wrong:manchester-united",
+    "name": "Manchester United",
+    "wrong": true
+   }
+  ],
+  "cases": [
+   {
+    "input": "",
+    "kind": "nomatch"
+   },
+   {
+    "input": "  ",
+    "kind": "nomatch"
+   },
+   {
+    "input": "1958",
+    "kind": "nomatch"
+   },
+   {
+    "input": "AC",
+    "kind": "nomatch"
+   },
+   {
+    "input": "AC MILAN",
+    "kind": "match",
+    "id": "ac-milan"
+   },
+   {
+    "input": "AC Miilan",
+    "kind": "match",
+    "id": "ac-milan",
+    "corrected": true
+   },
+   {
+    "input": "AC Milan",
+    "kind": "match",
+    "id": "ac-milan"
+   },
+   {
+    "input": "AC Mlan",
+    "kind": "match",
+    "id": "ac-milan",
+    "corrected": true
+   },
+   {
+    "input": "AC iMlan",
+    "kind": "match",
+    "id": "ac-milan",
+    "corrected": true
+   },
+   {
+    "input": "ATLÉTICO MINEIRO",
+    "kind": "match",
+    "id": "atletico-mineiro"
+   },
+   {
+    "input": "Atlantis",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Atletico",
+    "kind": "match",
+    "id": "atletico-mineiro",
+    "corrected": true
+   },
+   {
+    "input": "Atlétic oMineiro",
+    "kind": "match",
+    "id": "atletico-mineiro",
+    "corrected": true
+   },
+   {
+    "input": "Atlético",
+    "kind": "match",
+    "id": "atletico-mineiro",
+    "corrected": true
+   },
+   {
+    "input": "Atlético  Mineiro",
+    "kind": "match",
+    "id": "atletico-mineiro"
+   },
+   {
+    "input": "Atlético Mineiro",
+    "kind": "match",
+    "id": "atletico-mineiro"
+   },
+   {
+    "input": "AtléticoMineiro",
+    "kind": "match",
+    "id": "atletico-mineiro",
+    "corrected": true
+   },
+   {
+    "input": "Austria",
+    "kind": "nomatch"
+   },
+   {
+    "input": "BARCELONA",
+    "kind": "match",
+    "id": "barcelona"
+   },
+   {
+    "input": "BRASIL",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Barceelona",
+    "kind": "match",
+    "id": "barcelona",
+    "corrected": true
+   },
+   {
+    "input": "Barcelona",
+    "kind": "match",
+    "id": "barcelona"
+   },
+   {
+    "input": "Barclona",
+    "kind": "match",
+    "id": "barcelona",
+    "corrected": true
+   },
+   {
+    "input": "Bareclona",
+    "kind": "match",
+    "id": "barcelona",
+    "corrected": true
+   },
+   {
+    "input": "Barça",
+    "kind": "match",
+    "id": "barcelona",
+    "corrected": true
+   },
+   {
+    "input": "Czech",
+    "kind": "nomatch"
+   },
+   {
+    "input": "FC Barcelona",
+    "kind": "match",
+    "id": "barcelona",
+    "corrected": true
+   },
+   {
+    "input": "FLAMENGO",
+    "kind": "match",
+    "id": "flamengo"
+   },
+   {
+    "input": "FLUMINENSE",
+    "kind": "match",
+    "id": "fluminense"
+   },
+   {
+    "input": "Flaemngo",
+    "kind": "match",
+    "id": "flamengo",
+    "corrected": true
+   },
+   {
+    "input": "Flameengo",
+    "kind": "match",
+    "id": "flamengo",
+    "corrected": true
+   },
+   {
+    "input": "Flamengo",
+    "kind": "match",
+    "id": "flamengo"
+   },
+   {
+    "input": "Flamngo",
+    "kind": "match",
+    "id": "flamengo",
+    "corrected": true
+   },
+   {
+    "input": "Flumiense",
+    "kind": "match",
+    "id": "fluminense",
+    "corrected": true
+   },
+   {
+    "input": "Fluminense",
+    "kind": "match",
+    "id": "fluminense"
+   },
+   {
+    "input": "Fluminese",
+    "kind": "match",
+    "id": "fluminense",
+    "corrected": true
+   },
+   {
+    "input": "Fluminnense",
+    "kind": "match",
+    "id": "fluminense",
+    "corrected": true
+   },
+   {
+    "input": "Flumniense",
+    "kind": "match",
+    "id": "fluminense",
+    "corrected": true
+   },
+   {
+    "input": "GRÊMIO",
+    "kind": "match",
+    "id": "gremio"
+   },
+   {
+    "input": "Galo",
+    "kind": "match",
+    "id": "atletico-mineiro",
+    "corrected": true
+   },
+   {
+    "input": "Gerd Mueller",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Grmêio",
+    "kind": "match",
+    "id": "gremio",
+    "corrected": true
+   },
+   {
+    "input": "Grêio",
+    "kind": "match",
+    "id": "gremio",
+    "corrected": true
+   },
+   {
+    "input": "Grêmio",
+    "kind": "match",
+    "id": "gremio"
+   },
+   {
+    "input": "Grêmmio",
+    "kind": "match",
+    "id": "gremio",
+    "corrected": true
+   },
+   {
+    "input": "Inter",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Juninho",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Kleberson",
+    "kind": "nomatch"
+   },
+   {
+    "input": "L. Messi",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Lionel Mesii",
+    "kind": "nomatch"
+   },
+   {
+    "input": "MANCHESTER UNITED",
+    "kind": "wrong",
+    "id": "wrong:manchester-united"
+   },
+   {
+    "input": "Madrid",
+    "kind": "wrong",
+    "id": "wrong:real-madrid",
+    "corrected": true
+   },
+   {
+    "input": "Manchesetr United",
+    "kind": "wrong",
+    "id": "wrong:manchester-united",
+    "corrected": true
+   },
+   {
+    "input": "Manchesteer United",
+    "kind": "wrong",
+    "id": "wrong:manchester-united",
+    "corrected": true
+   },
+   {
+    "input": "Manchester",
+    "kind": "wrong",
+    "id": "wrong:manchester-united",
+    "corrected": true
+   },
+   {
+    "input": "Manchester United",
+    "kind": "wrong",
+    "id": "wrong:manchester-united"
+   },
+   {
+    "input": "Manchestr United",
+    "kind": "wrong",
+    "id": "wrong:manchester-united",
+    "corrected": true
+   },
+   {
+    "input": "Matthaeus",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Milan",
+    "kind": "match",
+    "id": "ac-milan",
+    "corrected": true
+   },
+   {
+    "input": "Mineiro",
+    "kind": "match",
+    "id": "atletico-mineiro",
+    "corrected": true
+   },
+   {
+    "input": "Neymar Jr",
+    "kind": "nomatch"
+   },
+   {
+    "input": "PARIS SAINT-GERMAIN",
+    "kind": "match",
+    "id": "paris-saint-germain"
+   },
+   {
+    "input": "PSG",
+    "kind": "match",
+    "id": "paris-saint-germain",
+    "corrected": true
+   },
+   {
+    "input": "Paris",
+    "kind": "match",
+    "id": "paris-saint-germain",
+    "corrected": true
+   },
+   {
+    "input": "Paris SG",
+    "kind": "match",
+    "id": "paris-saint-germain",
+    "corrected": true
+   },
+   {
+    "input": "Paris Sainnt-Germain",
+    "kind": "match",
+    "id": "paris-saint-germain",
+    "corrected": true
+   },
+   {
+    "input": "Paris Saint-Germain",
+    "kind": "match",
+    "id": "paris-saint-germain"
+   },
+   {
+    "input": "Paris Sait-Germain",
+    "kind": "match",
+    "id": "paris-saint-germain",
+    "corrected": true
+   },
+   {
+    "input": "Paris Sanit-Germain",
+    "kind": "match",
+    "id": "paris-saint-germain",
+    "corrected": true
+   },
+   {
+    "input": "QUERÉTARO",
+    "kind": "match",
+    "id": "queretaro"
+   },
+   {
+    "input": "Quertaro",
+    "kind": "match",
+    "id": "queretaro",
+    "corrected": true
+   },
+   {
+    "input": "Querétaro",
+    "kind": "match",
+    "id": "queretaro"
+   },
+   {
+    "input": "Queréétaro",
+    "kind": "match",
+    "id": "queretaro",
+    "corrected": true
+   },
+   {
+    "input": "Queértaro",
+    "kind": "match",
+    "id": "queretaro",
+    "corrected": true
+   },
+   {
+    "input": "REAL MADRID",
+    "kind": "wrong",
+    "id": "wrong:real-madrid"
+   },
+   {
+    "input": "Real",
+    "kind": "wrong",
+    "id": "wrong:real-madrid",
+    "corrected": true
+   },
+   {
+    "input": "Real MMadrid",
+    "kind": "wrong",
+    "id": "wrong:real-madrid",
+    "corrected": true
+   },
+   {
+    "input": "Real Madrid",
+    "kind": "wrong",
+    "id": "wrong:real-madrid"
+   },
+   {
+    "input": "Real adrid",
+    "kind": "wrong",
+    "id": "wrong:real-madrid",
+    "corrected": true
+   },
+   {
+    "input": "RealM adrid",
+    "kind": "wrong",
+    "id": "wrong:real-madrid",
+    "corrected": true
+   },
+   {
+    "input": "Ronaldo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Ronaldo Nazario",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Saint-Germain",
+    "kind": "match",
+    "id": "paris-saint-germain",
+    "corrected": true
+   },
+   {
+    "input": "United",
+    "kind": "wrong",
+    "id": "wrong:manchester-united",
+    "corrected": true
+   },
+   {
+    "input": "Zagalo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "ac milan",
+    "kind": "match",
+    "id": "ac-milan"
+   },
+   {
+    "input": "atletico mineiro",
+    "kind": "match",
+    "id": "atletico-mineiro"
+   },
+   {
+    "input": "barcelona",
+    "kind": "match",
+    "id": "barcelona"
+   },
+   {
+    "input": "fc",
+    "kind": "nomatch"
+   },
+   {
+    "input": "felipao",
+    "kind": "nomatch"
+   },
+   {
+    "input": "flamengo",
+    "kind": "match",
+    "id": "flamengo"
+   },
+   {
+    "input": "fluminense",
+    "kind": "match",
+    "id": "fluminense"
+   },
+   {
+    "input": "gremio",
+    "kind": "match",
+    "id": "gremio"
+   },
+   {
+    "input": "luis suarez",
+    "kind": "nomatch"
+   },
+   {
+    "input": "manchester united",
+    "kind": "wrong",
+    "id": "wrong:manchester-united"
+   },
+   {
+    "input": "messi",
+    "kind": "nomatch"
+   },
+   {
+    "input": "north korea",
+    "kind": "nomatch"
+   },
+   {
+    "input": "paris saint-germain",
+    "kind": "match",
+    "id": "paris-saint-germain"
+   },
+   {
+    "input": "queretaro",
+    "kind": "match",
+    "id": "queretaro"
+   },
+   {
+    "input": "real madrid",
+    "kind": "wrong",
+    "id": "wrong:real-madrid"
+   },
+   {
+    "input": "ronaldinho gaucho",
+    "kind": "nomatch"
+   },
+   {
+    "input": "sao paolo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "são paulo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "the",
+    "kind": "nomatch"
+   },
+   {
+    "input": "van basten",
+    "kind": "nomatch"
+   },
+   {
+    "input": "west germany",
+    "kind": "nomatch"
+   },
+   {
+    "input": "zzzz",
+    "kind": "nomatch"
+   }
+  ]
+ },
+ {
+  "name": "2026-12-01/final-scorers",
+  "entries": [
+   {
+    "id": "ronaldo",
+    "name": "Ronaldo",
+    "aliases": [
+     "Ronaldo Nazário",
+     "R9"
+    ]
+   },
+   {
+    "id": "pele",
+    "name": "Pelé",
+    "aliases": [
+     "Edson Arantes do Nascimento"
+    ]
+   },
+   {
+    "id": "carlos-alberto",
+    "name": "Carlos Alberto",
+    "aliases": [
+     "Carlos Alberto Torres"
+    ]
+   },
+   {
+    "id": "jairzinho",
+    "name": "Jairzinho"
+   },
+   {
+    "id": "mario-zagallo",
+    "name": "Mário Zagallo",
+    "aliases": [
+     "Zagallo",
+     "Zagalo"
+    ]
+   },
+   {
+    "id": "gerson",
+    "name": "Gérson"
+   },
+   {
+    "id": "zito",
+    "name": "Zito"
+   },
+   {
+    "id": "vava",
+    "name": "Vavá"
+   },
+   {
+    "id": "amarildo",
+    "name": "Amarildo"
+   },
+   {
+    "id": "wrong:romario",
+    "name": "Romário",
+    "wrong": true
+   },
+   {
+    "id": "wrong:bebeto",
+    "name": "Bebeto",
+    "wrong": true
+   },
+   {
+    "id": "wrong:rivaldo",
+    "name": "Rivaldo",
+    "wrong": true
+   },
+   {
+    "id": "wrong:garrincha",
+    "name": "Garrincha",
+    "wrong": true
+   }
+  ],
+  "cases": [
+   {
+    "input": "",
+    "kind": "nomatch"
+   },
+   {
+    "input": "  ",
+    "kind": "nomatch"
+   },
+   {
+    "input": "1958",
+    "kind": "nomatch"
+   },
+   {
+    "input": "AMARILDO",
+    "kind": "match",
+    "id": "amarildo"
+   },
+   {
+    "input": "Alberto",
+    "kind": "match",
+    "id": "carlos-alberto",
+    "corrected": true
+   },
+   {
+    "input": "Amairldo",
+    "kind": "match",
+    "id": "amarildo",
+    "corrected": true
+   },
+   {
+    "input": "Amariildo",
+    "kind": "match",
+    "id": "amarildo",
+    "corrected": true
+   },
+   {
+    "input": "Amarildo",
+    "kind": "match",
+    "id": "amarildo"
+   },
+   {
+    "input": "Amarldo",
+    "kind": "match",
+    "id": "amarildo",
+    "corrected": true
+   },
+   {
+    "input": "Atlantis",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Atletico",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Austria",
+    "kind": "nomatch"
+   },
+   {
+    "input": "BEBETO",
+    "kind": "wrong",
+    "id": "wrong:bebeto"
+   },
+   {
+    "input": "BRASIL",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Bebeeto",
+    "kind": "wrong",
+    "id": "wrong:bebeto",
+    "corrected": true
+   },
+   {
+    "input": "Bebeto",
+    "kind": "wrong",
+    "id": "wrong:bebeto"
+   },
+   {
+    "input": "Bebto",
+    "kind": "wrong",
+    "id": "wrong:bebeto",
+    "corrected": true
+   },
+   {
+    "input": "Beebto",
+    "kind": "wrong",
+    "id": "wrong:bebeto",
+    "corrected": true
+   },
+   {
+    "input": "CARLOS ALBERTO",
+    "kind": "match",
+    "id": "carlos-alberto"
+   },
+   {
+    "input": "Carlos",
+    "kind": "match",
+    "id": "carlos-alberto",
+    "corrected": true
+   },
+   {
+    "input": "Carlos AAlberto",
+    "kind": "match",
+    "id": "carlos-alberto",
+    "corrected": true
+   },
+   {
+    "input": "Carlos Alberto",
+    "kind": "match",
+    "id": "carlos-alberto"
+   },
+   {
+    "input": "Carlos Alberto Torres",
+    "kind": "match",
+    "id": "carlos-alberto",
+    "corrected": true
+   },
+   {
+    "input": "Carlos lberto",
+    "kind": "match",
+    "id": "carlos-alberto",
+    "corrected": true
+   },
+   {
+    "input": "CarlosA lberto",
+    "kind": "match",
+    "id": "carlos-alberto",
+    "corrected": true
+   },
+   {
+    "input": "Czech",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Edson Arantes do Nascimento",
+    "kind": "match",
+    "id": "pele",
+    "corrected": true
+   },
+   {
+    "input": "Fluminese",
+    "kind": "nomatch"
+   },
+   {
+    "input": "GARRINCHA",
+    "kind": "wrong",
+    "id": "wrong:garrincha"
+   },
+   {
+    "input": "Galo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Garirncha",
+    "kind": "wrong",
+    "id": "wrong:garrincha",
+    "corrected": true
+   },
+   {
+    "input": "Garriincha",
+    "kind": "wrong",
+    "id": "wrong:garrincha",
+    "corrected": true
+   },
+   {
+    "input": "Garrincha",
+    "kind": "wrong",
+    "id": "wrong:garrincha"
+   },
+   {
+    "input": "Garrncha",
+    "kind": "wrong",
+    "id": "wrong:garrincha",
+    "corrected": true
+   },
+   {
+    "input": "Gerd Mueller",
+    "kind": "nomatch"
+   },
+   {
+    "input": "GÉRSON",
+    "kind": "match",
+    "id": "gerson"
+   },
+   {
+    "input": "Géron",
+    "kind": "match",
+    "id": "gerson",
+    "corrected": true
+   },
+   {
+    "input": "Gérson",
+    "kind": "match",
+    "id": "gerson"
+   },
+   {
+    "input": "Gérsson",
+    "kind": "match",
+    "id": "gerson",
+    "corrected": true
+   },
+   {
+    "input": "Gésron",
+    "kind": "match",
+    "id": "gerson",
+    "corrected": true
+   },
+   {
+    "input": "Inter",
+    "kind": "nomatch"
+   },
+   {
+    "input": "JAIRZINHO",
+    "kind": "match",
+    "id": "jairzinho"
+   },
+   {
+    "input": "Jairinho",
+    "kind": "match",
+    "id": "jairzinho",
+    "corrected": true
+   },
+   {
+    "input": "Jairzinho",
+    "kind": "match",
+    "id": "jairzinho"
+   },
+   {
+    "input": "Jairzzinho",
+    "kind": "match",
+    "id": "jairzinho",
+    "corrected": true
+   },
+   {
+    "input": "Jaizrinho",
+    "kind": "match",
+    "id": "jairzinho",
+    "corrected": true
+   },
+   {
+    "input": "Juninho",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Kleberson",
+    "kind": "nomatch"
+   },
+   {
+    "input": "L. Messi",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Lionel Mesii",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Matthaeus",
+    "kind": "nomatch"
+   },
+   {
+    "input": "MÁRIO ZAGALLO",
+    "kind": "match",
+    "id": "mario-zagallo"
+   },
+   {
+    "input": "Mário",
+    "kind": "match",
+    "id": "mario-zagallo",
+    "corrected": true
+   },
+   {
+    "input": "Mário ZZagallo",
+    "kind": "match",
+    "id": "mario-zagallo",
+    "corrected": true
+   },
+   {
+    "input": "Mário Zagallo",
+    "kind": "match",
+    "id": "mario-zagallo"
+   },
+   {
+    "input": "Mário agallo",
+    "kind": "match",
+    "id": "mario-zagallo",
+    "corrected": true
+   },
+   {
+    "input": "MárioZ agallo",
+    "kind": "match",
+    "id": "mario-zagallo",
+    "corrected": true
+   },
+   {
+    "input": "Neymar Jr",
+    "kind": "nomatch"
+   },
+   {
+    "input": "PELÉ",
+    "kind": "match",
+    "id": "pele"
+   },
+   {
+    "input": "Pelé",
+    "kind": "match",
+    "id": "pele"
+   },
+   {
+    "input": "R9",
+    "kind": "match",
+    "id": "ronaldo",
+    "corrected": true
+   },
+   {
+    "input": "RIVALDO",
+    "kind": "wrong",
+    "id": "wrong:rivaldo"
+   },
+   {
+    "input": "ROMÁRIO",
+    "kind": "wrong",
+    "id": "wrong:romario"
+   },
+   {
+    "input": "RONALDO",
+    "kind": "match",
+    "id": "ronaldo"
+   },
+   {
+    "input": "Riavldo",
+    "kind": "wrong",
+    "id": "wrong:rivaldo",
+    "corrected": true
+   },
+   {
+    "input": "Rivaaldo",
+    "kind": "wrong",
+    "id": "wrong:rivaldo",
+    "corrected": true
+   },
+   {
+    "input": "Rivaldo",
+    "kind": "wrong",
+    "id": "wrong:rivaldo"
+   },
+   {
+    "input": "Rivldo",
+    "kind": "wrong",
+    "id": "wrong:rivaldo",
+    "corrected": true
+   },
+   {
+    "input": "Roanldo",
+    "kind": "match",
+    "id": "ronaldo",
+    "corrected": true
+   },
+   {
+    "input": "Romrio",
+    "kind": "wrong",
+    "id": "wrong:romario",
+    "corrected": true
+   },
+   {
+    "input": "Romário",
+    "kind": "wrong",
+    "id": "wrong:romario"
+   },
+   {
+    "input": "Romáário",
+    "kind": "wrong",
+    "id": "wrong:romario",
+    "corrected": true
+   },
+   {
+    "input": "Ronaaldo",
+    "kind": "match",
+    "id": "ronaldo",
+    "corrected": true
+   },
+   {
+    "input": "Ronaldo",
+    "kind": "match",
+    "id": "ronaldo"
+   },
+   {
+    "input": "Ronaldo Nazario",
+    "kind": "match",
+    "id": "ronaldo",
+    "corrected": true
+   },
+   {
+    "input": "Ronaldo Nazário",
+    "kind": "match",
+    "id": "ronaldo",
+    "corrected": true
+   },
+   {
+    "input": "Ronldo",
+    "kind": "match",
+    "id": "ronaldo",
+    "corrected": true
+   },
+   {
+    "input": "Roámrio",
+    "kind": "wrong",
+    "id": "wrong:romario",
+    "corrected": true
+   },
+   {
+    "input": "VAVÁ",
+    "kind": "match",
+    "id": "vava"
+   },
+   {
+    "input": "Vavá",
+    "kind": "match",
+    "id": "vava"
+   },
+   {
+    "input": "ZITO",
+    "kind": "match",
+    "id": "zito"
+   },
+   {
+    "input": "Zagallo",
+    "kind": "match",
+    "id": "mario-zagallo",
+    "corrected": true
+   },
+   {
+    "input": "Zagalo",
+    "kind": "match",
+    "id": "mario-zagallo",
+    "corrected": true
+   },
+   {
+    "input": "Zito",
+    "kind": "match",
+    "id": "zito"
+   },
+   {
+    "input": "amarildo",
+    "kind": "match",
+    "id": "amarildo"
+   },
+   {
+    "input": "bebeto",
+    "kind": "wrong",
+    "id": "wrong:bebeto"
+   },
+   {
+    "input": "carlos alberto",
+    "kind": "match",
+    "id": "carlos-alberto"
+   },
+   {
+    "input": "fc",
+    "kind": "nomatch"
+   },
+   {
+    "input": "felipao",
+    "kind": "nomatch"
+   },
+   {
+    "input": "garrincha",
+    "kind": "wrong",
+    "id": "wrong:garrincha"
+   },
+   {
+    "input": "gerson",
+    "kind": "match",
+    "id": "gerson"
+   },
+   {
+    "input": "jairzinho",
+    "kind": "match",
+    "id": "jairzinho"
+   },
+   {
+    "input": "luis suarez",
+    "kind": "nomatch"
+   },
+   {
+    "input": "mario zagallo",
+    "kind": "match",
+    "id": "mario-zagallo"
+   },
+   {
+    "input": "messi",
+    "kind": "nomatch"
+   },
+   {
+    "input": "north korea",
+    "kind": "nomatch"
+   },
+   {
+    "input": "pele",
+    "kind": "match",
+    "id": "pele"
+   },
+   {
+    "input": "rivaldo",
+    "kind": "wrong",
+    "id": "wrong:rivaldo"
+   },
+   {
+    "input": "romario",
+    "kind": "wrong",
+    "id": "wrong:romario"
+   },
+   {
+    "input": "ronaldinho gaucho",
+    "kind": "nomatch"
+   },
+   {
+    "input": "ronaldo",
+    "kind": "match",
+    "id": "ronaldo"
+   },
+   {
+    "input": "sao paolo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "são paulo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "the",
+    "kind": "nomatch"
+   },
+   {
+    "input": "van basten",
+    "kind": "nomatch"
+   },
+   {
+    "input": "vava",
+    "kind": "match",
+    "id": "vava"
+   },
+   {
+    "input": "west germany",
+    "kind": "nomatch"
+   },
+   {
+    "input": "zito",
+    "kind": "match",
+    "id": "zito"
+   },
+   {
+    "input": "zzzz",
+    "kind": "nomatch"
+   }
+  ]
+ },
+ {
+  "name": "2026-12-02/libertadores-br",
+  "entries": [
+   {
+    "id": "flamengo",
+    "name": "Flamengo",
+    "aliases": [
+     "Mengão",
+     "CdR Flamengo",
+     "Flamengo Rio de Janeiro",
+     "Clube de Regatas Flamengo"
+    ]
+   },
+   {
+    "id": "palmeiras",
+    "name": "Palmeiras",
+    "aliases": [
+     "Verdão",
+     "Sociedade Esportiva Palmeiras"
+    ]
+   },
+   {
+    "id": "santos",
+    "name": "Santos",
+    "aliases": [
+     "Santos FBC",
+     "Santos Football Club",
+     "Santos Futebol Clube"
+    ]
+   },
+   {
+    "id": "corinthians",
+    "name": "Corinthians",
+    "aliases": [
+     "Timão",
+     "Corinthians Paulista",
+     "Sport Club Corinthians Paulista"
+    ]
+   },
+   {
+    "id": "vasco-da-gama",
+    "name": "Vasco da Gama",
+    "aliases": [
+     "Vasco"
+    ]
+   },
+   {
+    "id": "sao-paulo",
+    "name": "São Paulo",
+    "aliases": [
+     "Tricolor Paulista",
+     "Sao Paolo Fc",
+     "Sao Paulo Futebol Clube",
+     "Sao Paulo football club"
+    ]
+   },
+   {
+    "id": "fluminense",
+    "name": "Fluminense",
+    "aliases": [
+     "Flu",
+     "Fluminense Futebol Clube",
+     "Fluminense Football Club"
+    ]
+   },
+   {
+    "id": "gremio",
+    "name": "Grêmio",
+    "aliases": [
+     "Gremio FBPA",
+     "Gremio Porto Alegre",
+     "Grêmio FB Porto Alegrense",
+     "Gremio Football Portoalegrence"
+    ]
+   },
+   {
+    "id": "atletico-mineiro",
+    "name": "Atlético Mineiro",
+    "aliases": [
+     "Galo",
+     "Atletico-MG",
+     "Clube Atletico Mineiro"
+    ]
+   },
+   {
+    "id": "internacional",
+    "name": "Internacional",
+    "aliases": [
+     "Inter de Porto Alegre",
+     "Sport Club Internacional",
+     "Internacional Porto Alegre"
+    ]
+   },
+   {
+    "id": "botafogo",
+    "name": "Botafogo",
+    "aliases": [
+     "Fogão",
+     "Botafogo Rio de Janeiro",
+     "Botafogo Futebol e Regatas"
+    ]
+   },
+   {
+    "id": "cruzeiro",
+    "name": "Cruzeiro",
+    "aliases": [
+     "Cruzeiro Esporte Clube",
+     "Cruzeiro Esporte Clube Belo Horizonte"
+    ]
+   },
+   {
+    "id": "wrong:athletico-paranaense",
+    "name": "Athletico Paranaense",
+    "aliases": [
+     "Atlético Paranaense"
+    ],
+    "wrong": true
+   },
+   {
+    "id": "wrong:boca-juniors",
+    "name": "Boca Juniors",
+    "wrong": true
+   },
+   {
+    "id": "wrong:bahia",
+    "name": "Bahia",
+    "wrong": true
+   }
+  ],
+  "cases": [
+   {
+    "input": "",
+    "kind": "nomatch"
+   },
+   {
+    "input": "  ",
+    "kind": "nomatch"
+   },
+   {
+    "input": "1958",
+    "kind": "nomatch"
+   },
+   {
+    "input": "ATHLETICO PARANAENSE",
+    "kind": "wrong",
+    "id": "wrong:athletico-paranaense"
+   },
+   {
+    "input": "ATLÉTICO MINEIRO",
+    "kind": "match",
+    "id": "atletico-mineiro"
+   },
+   {
+    "input": "Athletico",
+    "kind": "wrong",
+    "id": "wrong:athletico-paranaense",
+    "corrected": true
+   },
+   {
+    "input": "Athletico PParanaense",
+    "kind": "wrong",
+    "id": "wrong:athletico-paranaense",
+    "corrected": true
+   },
+   {
+    "input": "Athletico Paranaense",
+    "kind": "wrong",
+    "id": "wrong:athletico-paranaense"
+   },
+   {
+    "input": "Athletico aranaense",
+    "kind": "wrong",
+    "id": "wrong:athletico-paranaense",
+    "corrected": true
+   },
+   {
+    "input": "AthleticoP aranaense",
+    "kind": "wrong",
+    "id": "wrong:athletico-paranaense",
+    "corrected": true
+   },
+   {
+    "input": "Atlantis",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Atletico",
+    "kind": "match",
+    "id": "atletico-mineiro",
+    "corrected": true
+   },
+   {
+    "input": "Atletico-MG",
+    "kind": "match",
+    "id": "atletico-mineiro",
+    "corrected": true
+   },
+   {
+    "input": "Atlétic oMineiro",
+    "kind": "match",
+    "id": "atletico-mineiro",
+    "corrected": true
+   },
+   {
+    "input": "Atlético",
+    "kind": "match",
+    "id": "atletico-mineiro",
+    "corrected": true
+   },
+   {
+    "input": "Atlético  Mineiro",
+    "kind": "match",
+    "id": "atletico-mineiro"
+   },
+   {
+    "input": "Atlético Mineiro",
+    "kind": "match",
+    "id": "atletico-mineiro"
+   },
+   {
+    "input": "AtléticoMineiro",
+    "kind": "match",
+    "id": "atletico-mineiro",
+    "corrected": true
+   },
+   {
+    "input": "Austria",
+    "kind": "nomatch"
+   },
+   {
+    "input": "BAHIA",
+    "kind": "wrong",
+    "id": "wrong:bahia"
+   },
+   {
+    "input": "BOCA JUNIORS",
+    "kind": "wrong",
+    "id": "wrong:boca-juniors"
+   },
+   {
+    "input": "BOTAFOGO",
+    "kind": "match",
+    "id": "botafogo"
+   },
+   {
+    "input": "BRASIL",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Bahhia",
+    "kind": "wrong",
+    "id": "wrong:bahia",
+    "corrected": true
+   },
+   {
+    "input": "Bahia",
+    "kind": "wrong",
+    "id": "wrong:bahia"
+   },
+   {
+    "input": "Baia",
+    "kind": "wrong",
+    "id": "wrong:bahia",
+    "corrected": true
+   },
+   {
+    "input": "Bhaia",
+    "kind": "wrong",
+    "id": "wrong:bahia",
+    "corrected": true
+   },
+   {
+    "input": "Boca",
+    "kind": "wrong",
+    "id": "wrong:boca-juniors",
+    "corrected": true
+   },
+   {
+    "input": "Boca Jniors",
+    "kind": "wrong",
+    "id": "wrong:boca-juniors",
+    "corrected": true
+   },
+   {
+    "input": "Boca Juniors",
+    "kind": "wrong",
+    "id": "wrong:boca-juniors"
+   },
+   {
+    "input": "Boca Juuniors",
+    "kind": "wrong",
+    "id": "wrong:boca-juniors",
+    "corrected": true
+   },
+   {
+    "input": "Boca uJniors",
+    "kind": "wrong",
+    "id": "wrong:boca-juniors",
+    "corrected": true
+   },
+   {
+    "input": "Botaffogo",
+    "kind": "match",
+    "id": "botafogo",
+    "corrected": true
+   },
+   {
+    "input": "Botafogo",
+    "kind": "match",
+    "id": "botafogo"
+   },
+   {
+    "input": "Botafogo Futebol e Regatas",
+    "kind": "match",
+    "id": "botafogo",
+    "corrected": true
+   },
+   {
+    "input": "Botafogo Rio de Janeiro",
+    "kind": "match",
+    "id": "botafogo",
+    "corrected": true
+   },
+   {
+    "input": "Botaogo",
+    "kind": "match",
+    "id": "botafogo",
+    "corrected": true
+   },
+   {
+    "input": "Botfaogo",
+    "kind": "match",
+    "id": "botafogo",
+    "corrected": true
+   },
+   {
+    "input": "CORINTHIANS",
+    "kind": "match",
+    "id": "corinthians"
+   },
+   {
+    "input": "CRUZEIRO",
+    "kind": "match",
+    "id": "cruzeiro"
+   },
+   {
+    "input": "CdR Flamengo",
+    "kind": "match",
+    "id": "flamengo",
+    "corrected": true
+   },
+   {
+    "input": "Clube Atletico Mineiro",
+    "kind": "match",
+    "id": "atletico-mineiro",
+    "corrected": true
+   },
+   {
+    "input": "Clube de Regatas Flamengo",
+    "kind": "match",
+    "id": "flamengo",
+    "corrected": true
+   },
+   {
+    "input": "Corinhians",
+    "kind": "match",
+    "id": "corinthians",
+    "corrected": true
+   },
+   {
+    "input": "Corinthians",
+    "kind": "match",
+    "id": "corinthians"
+   },
+   {
+    "input": "Corinthians Paulista",
+    "kind": "match",
+    "id": "corinthians",
+    "corrected": true
+   },
+   {
+    "input": "Corintthians",
+    "kind": "match",
+    "id": "corinthians",
+    "corrected": true
+   },
+   {
+    "input": "Coritnhians",
+    "kind": "match",
+    "id": "corinthians",
+    "corrected": true
+   },
+   {
+    "input": "Crueziro",
+    "kind": "match",
+    "id": "cruzeiro",
+    "corrected": true
+   },
+   {
+    "input": "Cruzeeiro",
+    "kind": "match",
+    "id": "cruzeiro",
+    "corrected": true
+   },
+   {
+    "input": "Cruzeiro",
+    "kind": "match",
+    "id": "cruzeiro"
+   },
+   {
+    "input": "Cruzeiro Esporte Clube",
+    "kind": "match",
+    "id": "cruzeiro",
+    "corrected": true
+   },
+   {
+    "input": "Cruzeiro Esporte Clube Belo Horizonte",
+    "kind": "match",
+    "id": "cruzeiro",
+    "corrected": true
+   },
+   {
+    "input": "Cruziro",
+    "kind": "match",
+    "id": "cruzeiro",
+    "corrected": true
+   },
+   {
+    "input": "Czech",
+    "kind": "nomatch"
+   },
+   {
+    "input": "FLAMENGO",
+    "kind": "match",
+    "id": "flamengo"
+   },
+   {
+    "input": "FLUMINENSE",
+    "kind": "match",
+    "id": "fluminense"
+   },
+   {
+    "input": "Flaemngo",
+    "kind": "match",
+    "id": "flamengo",
+    "corrected": true
+   },
+   {
+    "input": "Flameengo",
+    "kind": "match",
+    "id": "flamengo",
+    "corrected": true
+   },
+   {
+    "input": "Flamengo",
+    "kind": "match",
+    "id": "flamengo"
+   },
+   {
+    "input": "Flamengo Rio de Janeiro",
+    "kind": "match",
+    "id": "flamengo",
+    "corrected": true
+   },
+   {
+    "input": "Flamngo",
+    "kind": "match",
+    "id": "flamengo",
+    "corrected": true
+   },
+   {
+    "input": "Flu",
+    "kind": "match",
+    "id": "fluminense",
+    "corrected": true
+   },
+   {
+    "input": "Flumiense",
+    "kind": "match",
+    "id": "fluminense",
+    "corrected": true
+   },
+   {
+    "input": "Fluminense",
+    "kind": "match",
+    "id": "fluminense"
+   },
+   {
+    "input": "Fluminense Football Club",
+    "kind": "match",
+    "id": "fluminense",
+    "corrected": true
+   },
+   {
+    "input": "Fluminense Futebol Clube",
+    "kind": "match",
+    "id": "fluminense",
+    "corrected": true
+   },
+   {
+    "input": "Fluminese",
+    "kind": "match",
+    "id": "fluminense",
+    "corrected": true
+   },
+   {
+    "input": "Fluminnense",
+    "kind": "match",
+    "id": "fluminense",
+    "corrected": true
+   },
+   {
+    "input": "Flumniense",
+    "kind": "match",
+    "id": "fluminense",
+    "corrected": true
+   },
+   {
+    "input": "Fogão",
+    "kind": "match",
+    "id": "botafogo",
+    "corrected": true
+   },
+   {
+    "input": "GRÊMIO",
+    "kind": "match",
+    "id": "gremio"
+   },
+   {
+    "input": "Galo",
+    "kind": "match",
+    "id": "atletico-mineiro",
+    "corrected": true
+   },
+   {
+    "input": "Gama",
+    "kind": "match",
+    "id": "vasco-da-gama",
+    "corrected": true
+   },
+   {
+    "input": "Gerd Mueller",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Gremio FBPA",
+    "kind": "match",
+    "id": "gremio",
+    "corrected": true
+   },
+   {
+    "input": "Gremio Football Portoalegrence",
+    "kind": "match",
+    "id": "gremio",
+    "corrected": true
+   },
+   {
+    "input": "Gremio Porto Alegre",
+    "kind": "match",
+    "id": "gremio",
+    "corrected": true
+   },
+   {
+    "input": "Grmêio",
+    "kind": "match",
+    "id": "gremio",
+    "corrected": true
+   },
+   {
+    "input": "Grêio",
+    "kind": "match",
+    "id": "gremio",
+    "corrected": true
+   },
+   {
+    "input": "Grêmio",
+    "kind": "match",
+    "id": "gremio"
+   },
+   {
+    "input": "Grêmio FB Porto Alegrense",
+    "kind": "match",
+    "id": "gremio",
+    "corrected": true
+   },
+   {
+    "input": "Grêmmio",
+    "kind": "match",
+    "id": "gremio",
+    "corrected": true
+   },
+   {
+    "input": "INTERNACIONAL",
+    "kind": "match",
+    "id": "internacional"
+   },
+   {
+    "input": "Inter",
+    "kind": "match",
+    "id": "internacional",
+    "corrected": true
+   },
+   {
+    "input": "Inter de Porto Alegre",
+    "kind": "match",
+    "id": "internacional",
+    "corrected": true
+   },
+   {
+    "input": "Interancional",
+    "kind": "match",
+    "id": "internacional",
+    "corrected": true
+   },
+   {
+    "input": "Internaacional",
+    "kind": "match",
+    "id": "internacional",
+    "corrected": true
+   },
+   {
+    "input": "Internacional",
+    "kind": "match",
+    "id": "internacional"
+   },
+   {
+    "input": "Internacional Porto Alegre",
+    "kind": "match",
+    "id": "internacional",
+    "corrected": true
+   },
+   {
+    "input": "Interncional",
+    "kind": "match",
+    "id": "internacional",
+    "corrected": true
+   },
+   {
+    "input": "Juninho",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Juniors",
+    "kind": "wrong",
+    "id": "wrong:boca-juniors",
+    "corrected": true
+   },
+   {
+    "input": "Kleberson",
+    "kind": "nomatch"
+   },
+   {
+    "input": "L. Messi",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Lionel Mesii",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Matthaeus",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Mengão",
+    "kind": "match",
+    "id": "flamengo",
+    "corrected": true
+   },
+   {
+    "input": "Mineiro",
+    "kind": "match",
+    "id": "atletico-mineiro",
+    "corrected": true
+   },
+   {
+    "input": "Neymar Jr",
+    "kind": "nomatch"
+   },
+   {
+    "input": "PALMEIRAS",
+    "kind": "match",
+    "id": "palmeiras"
+   },
+   {
+    "input": "Palemiras",
+    "kind": "match",
+    "id": "palmeiras",
+    "corrected": true
+   },
+   {
+    "input": "Palmeeiras",
+    "kind": "match",
+    "id": "palmeiras",
+    "corrected": true
+   },
+   {
+    "input": "Palmeiras",
+    "kind": "match",
+    "id": "palmeiras"
+   },
+   {
+    "input": "Palmiras",
+    "kind": "match",
+    "id": "palmeiras",
+    "corrected": true
+   },
+   {
+    "input": "Paranaense",
+    "kind": "wrong",
+    "id": "wrong:athletico-paranaense",
+    "corrected": true
+   },
+   {
+    "input": "Paulo",
+    "kind": "match",
+    "id": "sao-paulo",
+    "corrected": true
+   },
+   {
+    "input": "Ronaldo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Ronaldo Nazario",
+    "kind": "nomatch"
+   },
+   {
+    "input": "SANTOS",
+    "kind": "match",
+    "id": "santos"
+   },
+   {
+    "input": "Sanos",
+    "kind": "match",
+    "id": "santos",
+    "corrected": true
+   },
+   {
+    "input": "Santos",
+    "kind": "match",
+    "id": "santos"
+   },
+   {
+    "input": "Santos FBC",
+    "kind": "match",
+    "id": "santos",
+    "corrected": true
+   },
+   {
+    "input": "Santos Football Club",
+    "kind": "match",
+    "id": "santos",
+    "corrected": true
+   },
+   {
+    "input": "Santos Futebol Clube",
+    "kind": "match",
+    "id": "santos",
+    "corrected": true
+   },
+   {
+    "input": "Santtos",
+    "kind": "match",
+    "id": "santos",
+    "corrected": true
+   },
+   {
+    "input": "Sao Paolo Fc",
+    "kind": "match",
+    "id": "sao-paulo",
+    "corrected": true
+   },
+   {
+    "input": "Sao Paulo Futebol Clube",
+    "kind": "match",
+    "id": "sao-paulo",
+    "corrected": true
+   },
+   {
+    "input": "Sao Paulo football club",
+    "kind": "match",
+    "id": "sao-paulo",
+    "corrected": true
+   },
+   {
+    "input": "Satnos",
+    "kind": "match",
+    "id": "santos",
+    "corrected": true
+   },
+   {
+    "input": "Sociedade Esportiva Palmeiras",
+    "kind": "match",
+    "id": "palmeiras",
+    "corrected": true
+   },
+   {
+    "input": "Sport Club Corinthians Paulista",
+    "kind": "match",
+    "id": "corinthians",
+    "corrected": true
+   },
+   {
+    "input": "Sport Club Internacional",
+    "kind": "match",
+    "id": "internacional",
+    "corrected": true
+   },
+   {
+    "input": "SÃO PAULO",
+    "kind": "match",
+    "id": "sao-paulo"
+   },
+   {
+    "input": "São",
+    "kind": "match",
+    "id": "sao-paulo",
+    "corrected": true
+   },
+   {
+    "input": "São PPaulo",
+    "kind": "match",
+    "id": "sao-paulo",
+    "corrected": true
+   },
+   {
+    "input": "São Paulo",
+    "kind": "match",
+    "id": "sao-paulo"
+   },
+   {
+    "input": "São aulo",
+    "kind": "match",
+    "id": "sao-paulo",
+    "corrected": true
+   },
+   {
+    "input": "SãoP aulo",
+    "kind": "match",
+    "id": "sao-paulo",
+    "corrected": true
+   },
+   {
+    "input": "Timão",
+    "kind": "match",
+    "id": "corinthians",
+    "corrected": true
+   },
+   {
+    "input": "Tricolor Paulista",
+    "kind": "match",
+    "id": "sao-paulo",
+    "corrected": true
+   },
+   {
+    "input": "VASCO DA GAMA",
+    "kind": "match",
+    "id": "vasco-da-gama"
+   },
+   {
+    "input": "Vasco",
+    "kind": "match",
+    "id": "vasco-da-gama",
+    "corrected": true
+   },
+   {
+    "input": "Vasco a Gama",
+    "kind": "match",
+    "id": "vasco-da-gama",
+    "corrected": true
+   },
+   {
+    "input": "Vasco da Gama",
+    "kind": "match",
+    "id": "vasco-da-gama"
+   },
+   {
+    "input": "Vasco dda Gama",
+    "kind": "match",
+    "id": "vasco-da-gama",
+    "corrected": true
+   },
+   {
+    "input": "Vascod a Gama",
+    "kind": "match",
+    "id": "vasco-da-gama",
+    "corrected": true
+   },
+   {
+    "input": "Verdão",
+    "kind": "match",
+    "id": "palmeiras",
+    "corrected": true
+   },
+   {
+    "input": "Zagalo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "athletico paranaense",
+    "kind": "wrong",
+    "id": "wrong:athletico-paranaense"
+   },
+   {
+    "input": "atletico mineiro",
+    "kind": "match",
+    "id": "atletico-mineiro"
+   },
+   {
+    "input": "bahia",
+    "kind": "wrong",
+    "id": "wrong:bahia"
+   },
+   {
+    "input": "boca juniors",
+    "kind": "wrong",
+    "id": "wrong:boca-juniors"
+   },
+   {
+    "input": "botafogo",
+    "kind": "match",
+    "id": "botafogo"
+   },
+   {
+    "input": "corinthians",
+    "kind": "match",
+    "id": "corinthians"
+   },
+   {
+    "input": "cruzeiro",
+    "kind": "match",
+    "id": "cruzeiro"
+   },
+   {
+    "input": "fc",
+    "kind": "nomatch"
+   },
+   {
+    "input": "felipao",
+    "kind": "nomatch"
+   },
+   {
+    "input": "flamengo",
+    "kind": "match",
+    "id": "flamengo"
+   },
+   {
+    "input": "fluminense",
+    "kind": "match",
+    "id": "fluminense"
+   },
+   {
+    "input": "gremio",
+    "kind": "match",
+    "id": "gremio"
+   },
+   {
+    "input": "internacional",
+    "kind": "match",
+    "id": "internacional"
+   },
+   {
+    "input": "luis suarez",
+    "kind": "nomatch"
+   },
+   {
+    "input": "messi",
+    "kind": "nomatch"
+   },
+   {
+    "input": "north korea",
+    "kind": "nomatch"
+   },
+   {
+    "input": "palmeiras",
+    "kind": "match",
+    "id": "palmeiras"
+   },
+   {
+    "input": "ronaldinho gaucho",
+    "kind": "nomatch"
+   },
+   {
+    "input": "santos",
+    "kind": "match",
+    "id": "santos"
+   },
+   {
+    "input": "sao paolo",
+    "kind": "match",
+    "id": "sao-paulo",
+    "corrected": true
+   },
+   {
+    "input": "sao paulo",
+    "kind": "match",
+    "id": "sao-paulo"
+   },
+   {
+    "input": "são paulo",
+    "kind": "match",
+    "id": "sao-paulo"
+   },
+   {
+    "input": "the",
+    "kind": "nomatch"
+   },
+   {
+    "input": "van basten",
+    "kind": "nomatch"
+   },
+   {
+    "input": "vasco da gama",
+    "kind": "match",
+    "id": "vasco-da-gama"
+   },
+   {
+    "input": "west germany",
+    "kind": "nomatch"
+   },
+   {
+    "input": "zzzz",
+    "kind": "nomatch"
+   }
+  ]
+ },
+ {
+  "name": "2026-12-02/final-opponents",
+  "entries": [
+   {
+    "id": "germany",
+    "name": "Germany"
+   },
+   {
+    "id": "sweden",
+    "name": "Sweden"
+   },
+   {
+    "id": "italy",
+    "name": "Italy"
+   },
+   {
+    "id": "czechoslovakia",
+    "name": "Czechoslovakia"
+   },
+   {
+    "id": "wrong:france",
+    "name": "France",
+    "wrong": true
+   },
+   {
+    "id": "wrong:uruguay",
+    "name": "Uruguay",
+    "wrong": true
+   },
+   {
+    "id": "wrong:argentina",
+    "name": "Argentina",
+    "wrong": true
+   }
+  ],
+  "cases": [
+   {
+    "input": "",
+    "kind": "nomatch"
+   },
+   {
+    "input": "  ",
+    "kind": "nomatch"
+   },
+   {
+    "input": "1958",
+    "kind": "nomatch"
+   },
+   {
+    "input": "ARGENTINA",
+    "kind": "wrong",
+    "id": "wrong:argentina"
+   },
+   {
+    "input": "Argenntina",
+    "kind": "wrong",
+    "id": "wrong:argentina",
+    "corrected": true
+   },
+   {
+    "input": "Argentina",
+    "kind": "wrong",
+    "id": "wrong:argentina"
+   },
+   {
+    "input": "Argetina",
+    "kind": "wrong",
+    "id": "wrong:argentina",
+    "corrected": true
+   },
+   {
+    "input": "Argnetina",
+    "kind": "wrong",
+    "id": "wrong:argentina",
+    "corrected": true
+   },
+   {
+    "input": "Atlantis",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Atletico",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Austria",
+    "kind": "nomatch"
+   },
+   {
+    "input": "BRASIL",
+    "kind": "nomatch"
+   },
+   {
+    "input": "CZECHOSLOVAKIA",
+    "kind": "match",
+    "id": "czechoslovakia"
+   },
+   {
+    "input": "Czech",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Czecholsovakia",
+    "kind": "match",
+    "id": "czechoslovakia",
+    "corrected": true
+   },
+   {
+    "input": "Czechosllovakia",
+    "kind": "match",
+    "id": "czechoslovakia",
+    "corrected": true
+   },
+   {
+    "input": "Czechoslovakia",
+    "kind": "match",
+    "id": "czechoslovakia"
+   },
+   {
+    "input": "Czechosovakia",
+    "kind": "match",
+    "id": "czechoslovakia",
+    "corrected": true
+   },
+   {
+    "input": "FRANCE",
+    "kind": "wrong",
+    "id": "wrong:france"
+   },
+   {
+    "input": "Fluminese",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Frace",
+    "kind": "wrong",
+    "id": "wrong:france",
+    "corrected": true
+   },
+   {
+    "input": "France",
+    "kind": "wrong",
+    "id": "wrong:france"
+   },
+   {
+    "input": "Frannce",
+    "kind": "wrong",
+    "id": "wrong:france",
+    "corrected": true
+   },
+   {
+    "input": "Frnace",
+    "kind": "wrong",
+    "id": "wrong:france",
+    "corrected": true
+   },
+   {
+    "input": "GERMANY",
+    "kind": "match",
+    "id": "germany"
+   },
+   {
+    "input": "Galo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Gemrany",
+    "kind": "match",
+    "id": "germany",
+    "corrected": true
+   },
+   {
+    "input": "Gerany",
+    "kind": "match",
+    "id": "germany",
+    "corrected": true
+   },
+   {
+    "input": "Gerd Mueller",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Germany",
+    "kind": "match",
+    "id": "germany"
+   },
+   {
+    "input": "Germmany",
+    "kind": "match",
+    "id": "germany",
+    "corrected": true
+   },
+   {
+    "input": "ITALY",
+    "kind": "match",
+    "id": "italy"
+   },
+   {
+    "input": "Iatly",
+    "kind": "match",
+    "id": "italy",
+    "corrected": true
+   },
+   {
+    "input": "Inter",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Itaaly",
+    "kind": "match",
+    "id": "italy",
+    "corrected": true
+   },
+   {
+    "input": "Italy",
+    "kind": "match",
+    "id": "italy"
+   },
+   {
+    "input": "Itly",
+    "kind": "match",
+    "id": "italy",
+    "corrected": true
+   },
+   {
+    "input": "Juninho",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Kleberson",
+    "kind": "nomatch"
+   },
+   {
+    "input": "L. Messi",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Lionel Mesii",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Matthaeus",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Neymar Jr",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Ronaldo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Ronaldo Nazario",
+    "kind": "nomatch"
+   },
+   {
+    "input": "SWEDEN",
+    "kind": "match",
+    "id": "sweden"
+   },
+   {
+    "input": "Swdeen",
+    "kind": "match",
+    "id": "sweden",
+    "corrected": true
+   },
+   {
+    "input": "Swedden",
+    "kind": "match",
+    "id": "sweden",
+    "corrected": true
+   },
+   {
+    "input": "Sweden",
+    "kind": "match",
+    "id": "sweden"
+   },
+   {
+    "input": "Sween",
+    "kind": "match",
+    "id": "sweden",
+    "corrected": true
+   },
+   {
+    "input": "URUGUAY",
+    "kind": "wrong",
+    "id": "wrong:uruguay"
+   },
+   {
+    "input": "Urguuay",
+    "kind": "wrong",
+    "id": "wrong:uruguay",
+    "corrected": true
+   },
+   {
+    "input": "Urugguay",
+    "kind": "wrong",
+    "id": "wrong:uruguay",
+    "corrected": true
+   },
+   {
+    "input": "Uruguay",
+    "kind": "wrong",
+    "id": "wrong:uruguay"
+   },
+   {
+    "input": "Uruuay",
+    "kind": "wrong",
+    "id": "wrong:uruguay",
+    "corrected": true
+   },
+   {
+    "input": "Zagalo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "argentina",
+    "kind": "wrong",
+    "id": "wrong:argentina"
+   },
+   {
+    "input": "czechoslovakia",
+    "kind": "match",
+    "id": "czechoslovakia"
+   },
+   {
+    "input": "fc",
+    "kind": "nomatch"
+   },
+   {
+    "input": "felipao",
+    "kind": "nomatch"
+   },
+   {
+    "input": "france",
+    "kind": "wrong",
+    "id": "wrong:france"
+   },
+   {
+    "input": "germany",
+    "kind": "match",
+    "id": "germany"
+   },
+   {
+    "input": "italy",
+    "kind": "match",
+    "id": "italy"
+   },
+   {
+    "input": "luis suarez",
+    "kind": "nomatch"
+   },
+   {
+    "input": "messi",
+    "kind": "nomatch"
+   },
+   {
+    "input": "north korea",
+    "kind": "nomatch"
+   },
+   {
+    "input": "ronaldinho gaucho",
+    "kind": "nomatch"
+   },
+   {
+    "input": "sao paolo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "sweden",
+    "kind": "match",
+    "id": "sweden"
+   },
+   {
+    "input": "são paulo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "the",
+    "kind": "nomatch"
+   },
+   {
+    "input": "uruguay",
+    "kind": "wrong",
+    "id": "wrong:uruguay"
+   },
+   {
+    "input": "van basten",
+    "kind": "nomatch"
+   },
+   {
+    "input": "west germany",
+    "kind": "nomatch"
+   },
+   {
+    "input": "zzzz",
+    "kind": "nomatch"
+   }
+  ]
+ },
+ {
+  "name": "2026-12-02/wc-managers",
+  "entries": [
+   {
+    "id": "luiz-felipe-scolari",
+    "name": "Luiz Felipe Scolari",
+    "aliases": [
+     "Scolari",
+     "Felipão",
+     "Big Phil",
+     "Phil Scolari",
+     "Phillipe Scolari"
+    ]
+   },
+   {
+    "id": "mario-zagallo",
+    "name": "Mário Zagallo",
+    "aliases": [
+     "Zagallo",
+     "Zagalo",
+     "Mario Zagalo",
+     "Mario Lobo Zagallo",
+     "Mário Jorge Zagallo",
+     "Mario Jorge Lobo Zagallo"
+    ]
+   },
+   {
+    "id": "carlos-alberto-parreira",
+    "name": "Carlos Alberto Parreira",
+    "aliases": [
+     "Parreira",
+     "Carlos Alberto Gomes Parreira"
+    ]
+   },
+   {
+    "id": "vicente-feola",
+    "name": "Vicente Feola",
+    "aliases": [
+     "Feola"
+    ]
+   },
+   {
+    "id": "aymore-moreira",
+    "name": "Aymoré Moreira",
+    "aliases": [
+     "Aymoré"
+    ]
+   },
+   {
+    "id": "wrong:tele-santana",
+    "name": "Telê Santana",
+    "wrong": true
+   },
+   {
+    "id": "wrong:tite",
+    "name": "Tite",
+    "wrong": true
+   },
+   {
+    "id": "wrong:dunga",
+    "name": "Dunga",
+    "wrong": true
+   }
+  ],
+  "cases": [
+   {
+    "input": "",
+    "kind": "nomatch"
+   },
+   {
+    "input": "  ",
+    "kind": "nomatch"
+   },
+   {
+    "input": "1958",
+    "kind": "nomatch"
+   },
+   {
+    "input": "AYMORÉ MOREIRA",
+    "kind": "match",
+    "id": "aymore-moreira"
+   },
+   {
+    "input": "Atlantis",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Atletico",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Austria",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Aymoré",
+    "kind": "match",
+    "id": "aymore-moreira",
+    "corrected": true
+   },
+   {
+    "input": "Aymoré MMoreira",
+    "kind": "match",
+    "id": "aymore-moreira",
+    "corrected": true
+   },
+   {
+    "input": "Aymoré Moreira",
+    "kind": "match",
+    "id": "aymore-moreira"
+   },
+   {
+    "input": "Aymoré oreira",
+    "kind": "match",
+    "id": "aymore-moreira",
+    "corrected": true
+   },
+   {
+    "input": "AymoréM oreira",
+    "kind": "match",
+    "id": "aymore-moreira",
+    "corrected": true
+   },
+   {
+    "input": "BRASIL",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Big Phil",
+    "kind": "match",
+    "id": "luiz-felipe-scolari",
+    "corrected": true
+   },
+   {
+    "input": "CARLOS ALBERTO PARREIRA",
+    "kind": "match",
+    "id": "carlos-alberto-parreira"
+   },
+   {
+    "input": "Carlos",
+    "kind": "match",
+    "id": "carlos-alberto-parreira",
+    "corrected": true
+   },
+   {
+    "input": "Carlos Alberrto Parreira",
+    "kind": "match",
+    "id": "carlos-alberto-parreira",
+    "corrected": true
+   },
+   {
+    "input": "Carlos Alberto Gomes Parreira",
+    "kind": "match",
+    "id": "carlos-alberto-parreira",
+    "corrected": true
+   },
+   {
+    "input": "Carlos Alberto Parreira",
+    "kind": "match",
+    "id": "carlos-alberto-parreira"
+   },
+   {
+    "input": "Carlos Albeto Parreira",
+    "kind": "match",
+    "id": "carlos-alberto-parreira",
+    "corrected": true
+   },
+   {
+    "input": "Carlos Albreto Parreira",
+    "kind": "match",
+    "id": "carlos-alberto-parreira",
+    "corrected": true
+   },
+   {
+    "input": "Czech",
+    "kind": "nomatch"
+   },
+   {
+    "input": "DUNGA",
+    "kind": "wrong",
+    "id": "wrong:dunga"
+   },
+   {
+    "input": "Dnuga",
+    "kind": "wrong",
+    "id": "wrong:dunga",
+    "corrected": true
+   },
+   {
+    "input": "Duga",
+    "kind": "wrong",
+    "id": "wrong:dunga",
+    "corrected": true
+   },
+   {
+    "input": "Dunga",
+    "kind": "wrong",
+    "id": "wrong:dunga"
+   },
+   {
+    "input": "Dunnga",
+    "kind": "wrong",
+    "id": "wrong:dunga",
+    "corrected": true
+   },
+   {
+    "input": "Felipão",
+    "kind": "match",
+    "id": "luiz-felipe-scolari",
+    "corrected": true
+   },
+   {
+    "input": "Feola",
+    "kind": "match",
+    "id": "vicente-feola",
+    "corrected": true
+   },
+   {
+    "input": "Fluminese",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Galo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Gerd Mueller",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Inter",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Juninho",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Kleberson",
+    "kind": "nomatch"
+   },
+   {
+    "input": "L. Messi",
+    "kind": "nomatch"
+   },
+   {
+    "input": "LUIZ FELIPE SCOLARI",
+    "kind": "match",
+    "id": "luiz-felipe-scolari"
+   },
+   {
+    "input": "Lionel Mesii",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Luiz",
+    "kind": "match",
+    "id": "luiz-felipe-scolari",
+    "corrected": true
+   },
+   {
+    "input": "Luiz Felie Scolari",
+    "kind": "match",
+    "id": "luiz-felipe-scolari",
+    "corrected": true
+   },
+   {
+    "input": "Luiz Felipe Scolari",
+    "kind": "match",
+    "id": "luiz-felipe-scolari"
+   },
+   {
+    "input": "Luiz Felippe Scolari",
+    "kind": "match",
+    "id": "luiz-felipe-scolari",
+    "corrected": true
+   },
+   {
+    "input": "Luiz Felpie Scolari",
+    "kind": "match",
+    "id": "luiz-felipe-scolari",
+    "corrected": true
+   },
+   {
+    "input": "Mario Jorge Lobo Zagallo",
+    "kind": "match",
+    "id": "mario-zagallo",
+    "corrected": true
+   },
+   {
+    "input": "Mario Lobo Zagallo",
+    "kind": "match",
+    "id": "mario-zagallo",
+    "corrected": true
+   },
+   {
+    "input": "Mario Zagalo",
+    "kind": "match",
+    "id": "mario-zagallo",
+    "corrected": true
+   },
+   {
+    "input": "Matthaeus",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Moreira",
+    "kind": "match",
+    "id": "aymore-moreira",
+    "corrected": true
+   },
+   {
+    "input": "MÁRIO ZAGALLO",
+    "kind": "match",
+    "id": "mario-zagallo"
+   },
+   {
+    "input": "Mário",
+    "kind": "match",
+    "id": "mario-zagallo",
+    "corrected": true
+   },
+   {
+    "input": "Mário Jorge Zagallo",
+    "kind": "match",
+    "id": "mario-zagallo",
+    "corrected": true
+   },
+   {
+    "input": "Mário ZZagallo",
+    "kind": "match",
+    "id": "mario-zagallo",
+    "corrected": true
+   },
+   {
+    "input": "Mário Zagallo",
+    "kind": "match",
+    "id": "mario-zagallo"
+   },
+   {
+    "input": "Mário agallo",
+    "kind": "match",
+    "id": "mario-zagallo",
+    "corrected": true
+   },
+   {
+    "input": "MárioZ agallo",
+    "kind": "match",
+    "id": "mario-zagallo",
+    "corrected": true
+   },
+   {
+    "input": "Neymar Jr",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Parreira",
+    "kind": "match",
+    "id": "carlos-alberto-parreira",
+    "corrected": true
+   },
+   {
+    "input": "Phil Scolari",
+    "kind": "match",
+    "id": "luiz-felipe-scolari",
+    "corrected": true
+   },
+   {
+    "input": "Phillipe Scolari",
+    "kind": "match",
+    "id": "luiz-felipe-scolari",
+    "corrected": true
+   },
+   {
+    "input": "Ronaldo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Ronaldo Nazario",
+    "kind": "nomatch"
+   },
+   {
+    "input": "Santana",
+    "kind": "wrong",
+    "id": "wrong:tele-santana",
+    "corrected": true
+   },
+   {
+    "input": "Scolari",
+    "kind": "match",
+    "id": "luiz-felipe-scolari",
+    "corrected": true
+   },
+   {
+    "input": "TELÊ SANTANA",
+    "kind": "wrong",
+    "id": "wrong:tele-santana"
+   },
+   {
+    "input": "TITE",
+    "kind": "wrong",
+    "id": "wrong:tite"
+   },
+   {
+    "input": "Telê",
+    "kind": "wrong",
+    "id": "wrong:tele-santana",
+    "corrected": true
+   },
+   {
+    "input": "Telê Saantana",
+    "kind": "wrong",
+    "id": "wrong:tele-santana",
+    "corrected": true
+   },
+   {
+    "input": "Telê Santana",
+    "kind": "wrong",
+    "id": "wrong:tele-santana"
+   },
+   {
+    "input": "Telê Sntana",
+    "kind": "wrong",
+    "id": "wrong:tele-santana",
+    "corrected": true
+   },
+   {
+    "input": "Telê aSntana",
+    "kind": "wrong",
+    "id": "wrong:tele-santana",
+    "corrected": true
+   },
+   {
+    "input": "Tite",
+    "kind": "wrong",
+    "id": "wrong:tite"
+   },
+   {
+    "input": "VICENTE FEOLA",
+    "kind": "match",
+    "id": "vicente-feola"
+   },
+   {
+    "input": "Vicenet Feola",
+    "kind": "match",
+    "id": "vicente-feola",
+    "corrected": true
+   },
+   {
+    "input": "Vicent Feola",
+    "kind": "match",
+    "id": "vicente-feola",
+    "corrected": true
+   },
+   {
+    "input": "Vicente",
+    "kind": "match",
+    "id": "vicente-feola",
+    "corrected": true
+   },
+   {
+    "input": "Vicente Feola",
+    "kind": "match",
+    "id": "vicente-feola"
+   },
+   {
+    "input": "Vicentee Feola",
+    "kind": "match",
+    "id": "vicente-feola",
+    "corrected": true
+   },
+   {
+    "input": "Zagallo",
+    "kind": "match",
+    "id": "mario-zagallo",
+    "corrected": true
+   },
+   {
+    "input": "Zagalo",
+    "kind": "match",
+    "id": "mario-zagallo",
+    "corrected": true
+   },
+   {
+    "input": "aymore moreira",
+    "kind": "match",
+    "id": "aymore-moreira"
+   },
+   {
+    "input": "carlos alberto parreira",
+    "kind": "match",
+    "id": "carlos-alberto-parreira"
+   },
+   {
+    "input": "dunga",
+    "kind": "wrong",
+    "id": "wrong:dunga"
+   },
+   {
+    "input": "fc",
+    "kind": "nomatch"
+   },
+   {
+    "input": "felipao",
+    "kind": "match",
+    "id": "luiz-felipe-scolari",
+    "corrected": true
+   },
+   {
+    "input": "luis suarez",
+    "kind": "nomatch"
+   },
+   {
+    "input": "luiz felipe scolari",
+    "kind": "match",
+    "id": "luiz-felipe-scolari"
+   },
+   {
+    "input": "mario zagallo",
+    "kind": "match",
+    "id": "mario-zagallo"
+   },
+   {
+    "input": "messi",
+    "kind": "nomatch"
+   },
+   {
+    "input": "north korea",
+    "kind": "nomatch"
+   },
+   {
+    "input": "ronaldinho gaucho",
+    "kind": "nomatch"
+   },
+   {
+    "input": "sao paolo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "são paulo",
+    "kind": "nomatch"
+   },
+   {
+    "input": "tele santana",
+    "kind": "wrong",
+    "id": "wrong:tele-santana"
+   },
+   {
+    "input": "the",
+    "kind": "nomatch"
+   },
+   {
+    "input": "tite",
+    "kind": "wrong",
+    "id": "wrong:tite"
+   },
+   {
+    "input": "van basten",
+    "kind": "nomatch"
+   },
+   {
+    "input": "vicente feola",
+    "kind": "match",
+    "id": "vicente-feola"
+   },
+   {
+    "input": "west germany",
+    "kind": "nomatch"
+   },
+   {
+    "input": "zzzz",
+    "kind": "nomatch"
+   }
+  ]
+ }
+]

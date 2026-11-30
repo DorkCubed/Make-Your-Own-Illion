@@ -4,14 +4,64 @@
     {
       "name": "brazillion",
       "runtimeExecutable": "go",
-      "runtimeArgs": ["run", "./cmd/illion", "serve", "--dir", "illions/brazillion", "--today", "2026-11-30", "--db", "illion.db", "--addr", ":8080"],
+      "runtimeArgs": [
+        "run",
+        "./cmd/illion",
+        "serve",
+        "--dir",
+        "illions/brazillion",
+        "--today",
+        "2026-11-30",
+        "--db",
+        "illion.db",
+        "--addr",
+        ":8080"
+      ],
       "port": 8080
     },
     {
       "name": "brazillion-review",
       "runtimeExecutable": "go",
-      "runtimeArgs": ["run", "./cmd/illion", "review", "--dir", "illions/brazillion", "--addr", "127.0.0.1:8090"],
+      "runtimeArgs": [
+        "run",
+        "./cmd/illion",
+        "review",
+        "--dir",
+        "illions/brazillion",
+        "--addr",
+        "127.0.0.1:8090"
+      ],
       "port": 8090
+    },
+    {
+      "name": "brazillion-static",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8095",
+        "-d",
+        "site"
+      ],
+      "port": 8095
+    },
+    {
+      "name": "illions-hub",
+      "runtimeExecutable": "go",
+      "runtimeArgs": [
+        "run",
+        "./cmd/illion",
+        "serve",
+        "--dir",
+        "illions",
+        "--data",
+        "data",
+        "--addr",
+        ":8096",
+        "--today",
+        "2026-11-30"
+      ],
+      "port": 8096
     }
   ]
 }
