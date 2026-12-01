@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Answers for pool.
+  tier:     which rarity band the answer is in (see illion.xml)
+  share:    estimated fraction of players who'd give this answer
+  rarity:   % of players who'd give a more popular answer (0 = the most popular)
+  reviewed: set to true once you've checked it; autofill won't change its tier again
+  locked:   set to true to freeze it completely (autofill and player data leave it alone)
+-->
+<answers date="pool" generated="2026-12-01T20:50:58Z" source="pageviews:en.wikipedia pageviews:pt.wikipedia clickstream:pt.wikipedia">
+  <question id="brazil-ballon-dor">
+    <answer id="ronaldo" tier="common" share="0.30843" reviewed="false">
+      <name>Ronaldo</name>
+      <alias>Ronaldo Nazário</alias>
+      <alias>R9</alias>
+      <alias>Ronaldo de Lima</alias>
+      <alias>Ronaldo Fenômeno</alias>
+      <alias>Brazilian Ronaldo</alias>
+      <alias>Ronaldo Luiz Nazario</alias>
+      <alias>Luis Nazario Ronaldo</alias>
+      <alias>Ronaldo Nazário de Lima</alias>
+      <wiki>Ronaldo (Brazilian footballer)</wiki>
+      <signals sitelinks="107">
+        <signal kind="pageviews" project="en.wikipedia" title="Ronaldo (Brazilian footballer)" value="164697"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Ronaldo Nazário" value="33287"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Ronaldo Nazário" value="293"/>
+      </signals>
+    </answer>
+    <answer id="ronaldinho" tier="common" share="0.29196" rarity="30.8" reviewed="false">
+      <name>Ronaldinho</name>
+      <alias>Ronaldinho Gaúcho</alias>
+      <alias>International goals scored by Ronaldinho</alias>
+      <wiki>Ronaldinho</wiki>
+      <signals sitelinks="101">
+        <signal kind="pageviews" project="en.wikipedia" title="Ronaldinho" value="186374"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Ronaldinho Gaúcho" value="42481"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Ronaldinho Gaúcho" value="137"/>
+      </signals>
+    </answer>
+    <answer id="kaka" tier="uncommon" share="0.21362" rarity="60.0" reviewed="false">
+      <name>Kaká</name>
+      <alias>Ricky Kaka</alias>
+      <alias>Ricardo Kaka</alias>
+      <alias>Kaka was too perfect</alias>
+      <alias>Kaká era perfeito demais</alias>
+      <alias>International Goals Scored By Kaka</alias>
+      <wiki>Kaká</wiki>
+      <signals sitelinks="93">
+        <signal kind="pageviews" project="en.wikipedia" title="Kaká" value="84284"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Kaká" value="18362"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Kaká" value="116"/>
+      </signals>
+    </answer>
+    <answer id="rivaldo" tier="rare" share="0.18599" rarity="81.4" reviewed="false">
+      <name>Rivaldo</name>
+      <alias>Rivaldo Vitor Borba Ferreira</alias>
+      <wiki>Rivaldo</wiki>
+      <signals sitelinks="74">
+        <signal kind="pageviews" project="en.wikipedia" title="Rivaldo" value="41129"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Rivaldo" value="13231"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Rivaldo" value="133"/>
+      </signals>
+    </answer>
+  </question>
+  <question id="wc2014-cities">
+    <answer id="sao-paulo" tier="common" share="0.16916" reviewed="false">
+      <name>São Paulo</name>
+      <alias>Sao Paulo city</alias>
+      <alias>Sao Paulo, Brazil</alias>
+      <alias>São Paulo weather</alias>
+      <alias>Sao Paulo, Sao Paulo</alias>
+      <alias>Museums in São Paulo</alias>
+      <alias>Geography of São Paulo</alias>
+      <wiki>São Paulo</wiki>
+      <signals sitelinks="225">
+        <signal kind="pageviews" project="en.wikipedia" title="São Paulo" value="69279"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="São Paulo" value="32831"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="São Paulo" value="16"/>
+      </signals>
+    </answer>
+    <answer id="belo-horizonte" tier="common" share="0.12849" rarity="16.9" reviewed="false">
+      <name>Belo Horizonte</name>
+      <alias>BH</alias>
+      <alias>Belo Horizonte, Brazil</alias>
+      <alias>Geography of Belo Horizonte</alias>
+      <alias>Vista Alegre, Belo Horizonte</alias>
+      <alias>Belo Horizonte, Minas Gerais</alias>
+      <wiki>Belo Horizonte</wiki>
+      <signals sitelinks="122">
+        <signal kind="pageviews" project="en.wikipedia" title="Belo Horizonte" value="18625"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Belo Horizonte" value="14833"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Belo Horizonte" value="15"/>
+      </signals>
+    </answer>
+    <answer id="fortaleza" tier="common" share="0.10784" rarity="29.8" reviewed="false">
+      <name>Fortaleza</name>
+      <alias>Fortaleza, Brazil</alias>
+      <alias>Fortaleza, Ceará</alias>
+      <alias>Fortaleza weather</alias>
+      <alias>Geography of Fortaleza</alias>
+      <wiki>Fortaleza</wiki>
+      <signals sitelinks="111">
+        <signal kind="pageviews" project="en.wikipedia" title="Fortaleza" value="9703"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Fortaleza" value="12087"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Fortaleza" value="11"/>
+      </signals>
+    </answer>
+    <answer id="natal" tier="common" share="0.09453" rarity="40.5" reviewed="false">
+      <name>Natal</name>
+      <alias>Natal City</alias>
+      <alias>Natal, Brazil</alias>
+      <wiki>Natal, Rio Grande do Norte</wiki>
+      <signals sitelinks="88">
+        <signal kind="pageviews" project="en.wikipedia" title="Natal, Rio Grande do Norte" value="4583"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Natal (Rio Grande do Norte)" value="8274"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Natal (Rio Grande do Norte)" value="10"/>
+      </signals>
+    </answer>
+    <answer id="rio-de-janeiro" tier="uncommon" share="0.0908" rarity="50.0" reviewed="false">
+      <name>Rio de Janeiro</name>
+      <alias>Rio</alias>
+      <alias>R Janeiro</alias>
+      <alias>Rio, Brazil</alias>
+      <alias>Rio de Janeiro city</alias>
+      <alias>Dadur, Rio de Janeiro</alias>
+      <alias>Rio de Janeiro, Brazil</alias>
+      <alias>Terreirao do Rio Bonito</alias>
+      <wiki>Rio de Janeiro</wiki>
+      <signals sitelinks="263">
+        <signal kind="pageviews" project="en.wikipedia" title="Rio de Janeiro" value="72555"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Rio de Janeiro" value="27791"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Rio de Janeiro" value="0"/>
+      </signals>
+    </answer>
+    <answer id="cuiaba" tier="uncommon" share="0.09068" rarity="59.1" reviewed="false">
+      <name>Cuiabá</name>
+      <alias>Cuiaba, Brazil</alias>
+      <alias>Geography of Cuiabá</alias>
+      <wiki>Cuiabá</wiki>
+      <signals sitelinks="80">
+        <signal kind="pageviews" project="en.wikipedia" title="Cuiabá" value="3458"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Cuiabá" value="6695"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Cuiabá" value="10"/>
+      </signals>
+    </answer>
+    <answer id="brasilia" tier="uncommon" share="0.06638" rarity="68.1" reviewed="false">
+      <name>Brasília</name>
+      <alias>Brasilia, Brazil</alias>
+      <alias>Brasília weather</alias>
+      <alias>Brasília, Taguatinga</alias>
+      <alias>Geography of Brasília</alias>
+      <alias>Brasilia Distrito Federal</alias>
+      <wiki>Brasília</wiki>
+      <signals sitelinks="203">
+        <signal kind="pageviews" project="en.wikipedia" title="Brasília" value="38858"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Brasília" value="14805"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Brasília" value="0"/>
+      </signals>
+    </answer>
+    <answer id="porto-alegre" tier="uncommon" share="0.05313" rarity="74.8" reviewed="false">
+      <name>Porto Alegre</name>
+      <alias>Porto Alegre, Brazil</alias>
+      <alias>Geography of Porto Alegre</alias>
+      <alias>Nightlife in Porto Alegre</alias>
+      <wiki>Porto Alegre</wiki>
+      <signals sitelinks="112">
+        <signal kind="pageviews" project="en.wikipedia" title="Porto Alegre" value="14392"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Porto Alegre" value="16455"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Porto Alegre" value="0"/>
+      </signals>
+    </answer>
+    <answer id="manaus" tier="rare" share="0.0509" rarity="80.1" reviewed="false">
+      <name>Manaus</name>
+      <alias>Manaus, Brazil</alias>
+      <alias>Manaus weather</alias>
+      <alias>Manaus, Amazonas</alias>
+      <alias>Geography of Manaus</alias>
+      <wiki>Manaus</wiki>
+      <signals sitelinks="115">
+        <signal kind="pageviews" project="en.wikipedia" title="Manaus" value="22386"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Manaus" value="8944"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Manaus" value="0"/>
+      </signals>
+    </answer>
+    <answer id="recife" tier="rare" share="0.05026" rarity="85.2" reviewed="false">
+      <name>Recife</name>
+      <alias>Recife, Brazil</alias>
+      <alias>Recife weather</alias>
+      <alias>Recife cuisine</alias>
+      <alias>Recife, Pernambuco</alias>
+      <alias>Geography of Recife</alias>
+      <alias>American School of Recife</alias>
+      <wiki>Recife</wiki>
+      <signals sitelinks="109">
+        <signal kind="pageviews" project="en.wikipedia" title="Recife" value="15536"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Recife" value="12597"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Recife" value="0"/>
+      </signals>
+    </answer>
+    <answer id="salvador" tier="elite" share="0.04948" rarity="90.2" reviewed="false">
+      <name>Salvador</name>
+      <alias>Salvador Bahia</alias>
+      <alias>Sao salvador brasil</alias>
+      <alias>Sao Salvador da Bahia</alias>
+      <alias>Salvador, Bahia, Brazil</alias>
+      <alias>Salvador, Bahia weather</alias>
+      <alias>Economy of Salvador, Bahia</alias>
+      <wiki>Salvador, Bahia</wiki>
+      <signals sitelinks="121">
+        <signal kind="pageviews" project="en.wikipedia" title="Salvador, Bahia" value="17833"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Salvador" value="10335"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Salvador" value="0"/>
+      </signals>
+    </answer>
+    <answer id="curitiba" tier="elite" share="0.04835" rarity="95.2" reviewed="false">
+      <name>Curitiba</name>
+      <alias>Curitiba, Brazil</alias>
+      <alias>Curitiba, Parana</alias>
+      <alias>Curitiba Master Plan</alias>
+      <alias>Geography of Curitiba</alias>
+      <wiki>Curitiba</wiki>
+      <signals sitelinks="242">
+        <signal kind="pageviews" project="en.wikipedia" title="Curitiba" value="14358"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Curitiba" value="11668"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Curitiba" value="0"/>
+      </signals>
+    </answer>
+  </question>
+  <question id="wc-captains">
+    <answer id="cafu" tier="common" share="0.57727" reviewed="false">
+      <name>Cafu</name>
+      <wiki>Cafu</wiki>
+      <signals sitelinks="63">
+        <signal kind="pageviews" project="en.wikipedia" title="Cafu" value="28845"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Cafu" value="10116"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Cafu" value="235"/>
+      </signals>
+    </answer>
+    <answer id="dunga" tier="uncommon" share="0.16623" rarity="57.7" reviewed="false">
+      <name>Dunga</name>
+      <alias>Carlos Dunga</alias>
+      <alias>Carlos Bledorn Verri Dunga</alias>
+      <wiki>Dunga</wiki>
+      <signals sitelinks="65">
+        <signal kind="pageviews" project="en.wikipedia" title="Dunga" value="11453"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Dunga" value="5569"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Dunga" value="0"/>
+      </signals>
+    </answer>
+    <answer id="carlos-alberto" tier="uncommon" share="0.13116" rarity="74.4" reviewed="false">
+      <name>Carlos Alberto</name>
+      <wiki>Carlos Alberto Torres</wiki>
+      <signals sitelinks="53">
+        <signal kind="pageviews" project="en.wikipedia" title="Carlos Alberto Torres" value="7413"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Carlos Alberto Torres" value="3332"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Carlos Alberto Torres" value="0"/>
+      </signals>
+    </answer>
+    <answer id="bellini" tier="rare" share="0.07493" rarity="87.5" reviewed="false">
+      <name>Bellini</name>
+      <alias>Hilderaldo Luis Bellini</alias>
+      <wiki>Hilderaldo Bellini</wiki>
+      <signals sitelinks="39">
+        <signal kind="pageviews" project="en.wikipedia" title="Hilderaldo Bellini" value="1394"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Bellini (futebolista)" value="1702"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Bellini (futebolista)" value="0"/>
+      </signals>
+    </answer>
+    <answer id="mauro-ramos" tier="deep" share="0.0504" rarity="95.0" reviewed="false">
+      <name>Mauro Ramos</name>
+      <alias>Mauro Ramos de Oliveira</alias>
+      <wiki>Mauro Ramos</wiki>
+      <signals sitelinks="36">
+        <signal kind="pageviews" project="en.wikipedia" title="Mauro Ramos" value="816"/>
+        <signal kind="pageviews" project="pt.wikipedia" title="Mauro Ramos (futebolista)" value="642"/>
+        <signal kind="clickstream" project="pt.wikipedia" title="Mauro Ramos (futebolista)" value="0"/>
+      </signals>
+    </answer>
+  </question>
+</answers>
