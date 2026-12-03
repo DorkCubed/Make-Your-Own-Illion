@@ -93,7 +93,7 @@
     </question>
   </day>
 
-  <pool>
+  <day date="2026-12-03">
     <question id="brazil-ballon-dor">
       <prompt>Name a Brazilian who won the Ballon d'Or</prompt>
       <hint>Up to 2025.</hint>
@@ -135,6 +135,9 @@
         <candidate>Cafu</candidate>
       </candidates>
     </question>
+  </day>
+
+  <pool>
   </pool>
 
 </questions>
